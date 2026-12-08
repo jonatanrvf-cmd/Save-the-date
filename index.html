@@ -44,7 +44,6 @@
         radial-gradient(circle at 85% 18%, rgba(226, 195, 58, 0.14) 0%, transparent 35%);
     }
 
-    /* Barra superior: Pestañas de navegación + Selector de idioma */
     .top-bar {
       width: 100%;
       max-width: 720px;
@@ -111,7 +110,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Nombres principales */
     h1 {
       font-family: 'UnifrakturMaguntia', serif;
       font-weight: 400;
@@ -131,7 +129,6 @@
       padding: 0 0.18em;
     }
 
-    /* Marco doble compacto */
     .photobooth-outer {
       border: 3px solid var(--verde-salvia);
       background-color: var(--bg-marfil);
@@ -164,7 +161,6 @@
       margin: 0 auto 1.5rem auto;
     }
 
-    /* Frase poética */
     .quote {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
@@ -177,7 +173,6 @@
       padding: 0 0.8rem;
     }
 
-    /* Cuenta regresiva */
     .countdown {
       display: flex;
       justify-content: center;
@@ -211,7 +206,6 @@
       margin-top: 0.25rem;
     }
 
-    /* Fecha y lugar */
     .details {
       margin-bottom: 1.6rem;
     }
@@ -234,7 +228,6 @@
       margin-top: 0.35rem;
     }
 
-    /* Dress Code en portada */
     .dress-code-card {
       background: var(--tarjeta-bg);
       border: 1.5px solid rgba(226, 195, 58, 0.65);
@@ -260,7 +253,6 @@
       line-height: 1.5;
     }
 
-    /* Botones */
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -306,7 +298,6 @@
       background-color: rgba(126, 138, 114, 0.12);
     }
 
-    /* Estilos de la pestaña Guía del Viaje */
     .guide-header {
       margin-bottom: 2rem;
     }
@@ -392,7 +383,6 @@
 </head>
 <body>
 
-  <!-- Barra superior de navegación e idioma -->
   <header class="top-bar">
     <nav class="nav-tabs" aria-label="Secciones">
       <button class="tab-btn active" id="nav-home" onclick="switchTab('home')">Inicio</button>
@@ -401,3 +391,15 @@
 
     <div class="lang-switcher" aria-label="Seleccionar idioma">
       <button class="lang-btn active" id="btn-es" onclick="setLanguage('es')">Español</button>
+      <button class="lang-btn" id="btn-pt" onclick="setLanguage('pt')">Português</button>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- PESTAÑA 1: INICIO -->
+    <section id="tab-home" class="tab-content active">
+      <h1>Melissa <span class="ampersand">&amp;</span> Jonatan</h1>
+
+      <div class="photobooth-outer">
+        <div class="photobooth-inner">
