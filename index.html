@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Melissa & Jonatan — 09.01.2027</title>
   
-  <!-- Fuentes Cormorant Garamond (con cursiva) y Manrope -->
+  <!-- Enlace completo y funcional de Google Fonts -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -35,14 +35,46 @@
       line-height: 1.7;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 3rem 1.2rem;
-      /* Acuarelas muy sutiles de fondo inspiradas en tu moodboard */
+      padding: 2rem 1.2rem 3rem 1.2rem;
+      position: relative;
       background-image: 
-        radial-gradient(circle at 15% 15%, rgba(215, 209, 236, 0.45) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(158, 175, 210, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(226, 195, 58, 0.12) 0%, transparent 35%);
+        radial-gradient(circle at 12% 15%, rgba(215, 209, 236, 0.5) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(158, 175, 210, 0.4) 0%, transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(226, 195, 58, 0.14) 0%, transparent 35%);
+    }
+
+    /* Pestañas de idioma (Español / Português) */
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(126, 138, 114, 0.35);
+      border-radius: 50px;
+      padding: 4px;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      padding: 0.45rem 1.1rem;
+      border-radius: 50px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--texto-oscuro);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background-color: var(--verde-salvia);
+      color: var(--bg-marfil);
+      box-shadow: 0 2px 8px rgba(126, 138, 114, 0.25);
     }
 
     .container {
@@ -51,30 +83,29 @@
       text-align: center;
     }
 
-    /* Nombres principales */
+    /* Nombres principales con caligrafía fluida y elegante */
     h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 600;
-      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      font-family: 'Alex Brush', cursive;
+      font-weight: 400;
+      font-size: clamp(3.4rem, 9vw, 5rem);
       color: var(--texto-oscuro);
-      letter-spacing: 0.01em;
-      line-height: 1.1;
-      margin-bottom: 1.8rem;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 10px rgba(78, 86, 69, 0.05);
     }
 
     .ampersand {
-      font-style: italic;
-      font-weight: 400;
       color: var(--dorado-calido);
-      padding: 0 0.1em;
+      font-size: 0.85em;
+      padding: 0 0.15em;
     }
 
-    /* Marco doble adaptado a tu fotocabina horizontal */
+    /* Marco doble horizontal para la fotocabina */
     .photobooth-outer {
       border: 4px solid var(--verde-salvia);
       background-color: var(--bg-marfil);
       padding: 6px;
-      margin: 0 auto 2.5rem auto;
+      margin: 0 auto 2.4rem auto;
       max-width: 580px;
       border-radius: 4px;
       box-shadow: 0 16px 36px rgba(78, 86, 69, 0.1);
@@ -97,24 +128,23 @@
       display: block;
     }
 
-    /* Separador artístico fino */
     .divider {
-      width: 60px;
+      width: 65px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--dorado-calido), transparent);
       margin: 0 auto 1.8rem auto;
     }
 
-    /* Frase única en cursiva y con comillas */
+    /* Frase poética con letra serif cálida en cursiva */
     .quote {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-style: italic;
-      font-weight: 500;
-      font-size: clamp(1.3rem, 3.2vw, 1.55rem);
+      font-weight: 400;
+      font-size: clamp(1.18rem, 3vw, 1.42rem);
       color: var(--texto-oscuro);
-      max-width: 520px;
+      max-width: 530px;
       margin: 0 auto 2.2rem auto;
-      line-height: 1.6;
+      line-height: 1.75;
       padding: 0 0.8rem;
     }
 
@@ -124,9 +154,9 @@
     }
 
     .date {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 600;
-      font-size: 1.45rem;
+      font-family: 'Lora', serif;
+      font-weight: 500;
+      font-size: 1.35rem;
       color: var(--texto-oscuro);
       letter-spacing: 0.03em;
     }
@@ -134,14 +164,14 @@
     .location {
       font-family: 'Manrope', sans-serif;
       font-weight: 400;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       color: var(--verde-salvia);
-      margin-top: 0.2rem;
+      margin-top: 0.25rem;
     }
 
-    /* Botón estilizado */
+    /* Botón */
     .btn {
       display: inline-block;
       background-color: var(--verde-salvia);
@@ -150,8 +180,8 @@
       font-family: 'Manrope', sans-serif;
       font-weight: 500;
       font-size: 0.85rem;
-      letter-spacing: 0.12em;
-      padding: 0.85rem 2.2rem;
+      letter-spacing: 0.14em;
+      padding: 0.9rem 2.3rem;
       border-radius: 50px;
       transition: all 0.3s ease;
       box-shadow: 0 4px 14px rgba(126, 138, 114, 0.25);
@@ -166,34 +196,63 @@
 </head>
 <body>
 
+  <!-- Pestañas de cambio de idioma -->
+  <nav class="lang-switcher" aria-label="Seleccionar idioma">
+    <button class="lang-btn active" id="btn-es" onclick="setLanguage('es')">Español</button>
+    <button class="lang-btn" id="btn-pt" onclick="setLanguage('pt')">Português</button>
+  </nav>
+
   <main class="container">
-    <!-- Nombres sin repetir SAVE THE DATE arriba -->
     <h1>Melissa <span class="ampersand">&amp;</span> Jonatan</h1>
 
-    <!-- Marco doble verde salvia y dorado para tu imagen horizontal -->
     <div class="photobooth-outer">
       <div class="photobooth-inner">
-        <!-- Reemplaza "tu-fotocabina.jpg" con el archivo de tu tira de 4 fotos -->
-        <img src="jpeg (1).jpg" alt="Melissa y Jonatan - Save the Date 09 de enero de 2027">
+        <!-- RECUERDA: Cambia "tu-fotocabina.jpg" por el nombre exacto de tu archivo de imagen -->
+        <img src="jpeg(1).jpg" alt="Melissa & Jonatan - Save the Date 09/01/2027">
       </div>
     </div>
 
     <div class="divider"></div>
 
-    <!-- Frase única, en cursiva y entre comillas -->
-    <blockquote class="quote">
+    <blockquote class="quote" id="quote-text">
       “Fronteras, distancias y caminos diferentes nos llevaron hasta este momento. Porque algunas historias simplemente estaban destinadas a encontrarse.”
     </blockquote>
 
-    <!-- Fecha y ciudad -->
     <div class="details">
-      <p class="date">09 de enero, 2027</p>
-      <p class="location">Cochabamba - Bolivia</p>
+      <p class="date" id="date-text">09 de enero de 2027</p>
+      <p class="location" id="location-text">Cochabamba, Bolivia</p>
     </div>
 
-    <!-- Botón -->
-    <a href="#proximamente" class="btn">Próximamente...</a>
+    <a href="#proximamente" class="btn" id="btn-action">Próximamente...</a>
   </main>
+
+  <script>
+    const translations = {
+      es: {
+        quote: "“Fronteras, distancias y caminos diferentes nos llevaron hasta este momento. Porque algunas historias simplemente estaban destinadas a encontrarse.”",
+        date: "09 de enero de 2027",
+        location: "Cochabamba, Bolivia",
+        btn: "Próximamente..."
+      },
+      pt: {
+        quote: "“Fronteiras, distâncias e caminhos diferentes nos trouxeram até este momento. Porque algumas histórias simplesmente estavam destinadas a se encontrar.”",
+        date: "09 de janeiro de 2027",
+        location: "Cochabamba, Bolívia",
+        btn: "Em breve..."
+      }
+    };
+
+    function setLanguage(lang) {
+      document.getElementById('quote-text').textContent = translations[lang].quote;
+      document.getElementById('date-text').textContent = translations[lang].date;
+      document.getElementById('location-text').textContent = translations[lang].location;
+      document.getElementById('btn-action').textContent = translations[lang].btn;
+
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+      document.documentElement.lang = lang;
+    }
+  </script>
 
 </body>
 </html>
