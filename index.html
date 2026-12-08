@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Melissa & Jonatan — 09.01.2027</title>
   
+  <!-- Fuentes: UnifrakturMaguntia (estilo gótico/medieval) + Cormorant Garamond + Manrope -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -81,16 +82,15 @@
       text-align: center;
     }
 
-    /* Nombres principales */
+    /* Nombres principales estilo Blackletter / Gótico de cuento */
     h1 {
-      font-family: 'Cinzel', serif;
-      font-weight: 500;
-      font-size: clamp(2rem, 5.2vw, 3.1rem);
+      font-family: 'UnifrakturMaguntia', serif;
+      font-weight: 400;
+      font-size: clamp(2.6rem, 7vw, 4.1rem);
       color: var(--texto-oscuro);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      line-height: 1.25;
-      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      margin-bottom: 1.4rem;
     }
 
     .ampersand {
@@ -98,11 +98,11 @@
       font-style: italic;
       font-weight: 400;
       color: var(--dorado-calido);
-      font-size: 1.15em;
-      padding: 0 0.15em;
+      font-size: 0.9em;
+      padding: 0 0.18em;
     }
 
-    /* Marco doble más compacto y ajustado a la tira de fotos */
+    /* Marco doble compacto */
     .photobooth-outer {
       border: 3px solid var(--verde-salvia);
       background-color: var(--bg-marfil);
@@ -127,7 +127,7 @@
 
     .photobooth-inner img {
       width: 100%;
-      aspect-ratio: 16 / 7.2;
+      aspect-ratio: 16 / 7.5;
       object-fit: cover;
       object-position: center;
       display: block;
@@ -211,7 +211,6 @@
       box-shadow: 0 6px 18px rgba(107, 118, 96, 0.35);
     }
 
-    /* Botón secundario para Google Maps */
     .btn-outline {
       background-color: transparent;
       color: var(--texto-oscuro);
@@ -256,7 +255,7 @@
 
     <div class="actions">
       <a href="#proximamente" class="btn" id="btn-action">Próximamente...</a>
-      <a href="https://maps.app.goo.gl/mnp1fDS288NtU1N2A?g_st=aw" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="btn-map">
+      <a href="https://goo.gl" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="btn-map">
         📍 Ver ubicación
       </a>
     </div>
