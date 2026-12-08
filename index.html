@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Melissa & Jonatan — 09.01.2027</title>
   
-  <!-- Enlace completo y funcional a Google Fonts -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
@@ -52,7 +51,7 @@
       border: 1px solid rgba(126, 138, 114, 0.35);
       border-radius: 50px;
       padding: 4px;
-      margin-bottom: 2.2rem;
+      margin-bottom: 1.8rem;
       backdrop-filter: blur(6px);
     }
 
@@ -91,7 +90,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       line-height: 1.25;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.5rem;
     }
 
     .ampersand {
@@ -103,15 +102,15 @@
       padding: 0 0.15em;
     }
 
-    /* Marco doble horizontal para la fotocabina */
+    /* Marco doble más compacto y ajustado a la tira de fotos */
     .photobooth-outer {
-      border: 4px solid var(--verde-salvia);
+      border: 3px solid var(--verde-salvia);
       background-color: var(--bg-marfil);
-      padding: 6px;
-      margin: 0 auto 2.4rem auto;
+      padding: 3px;
+      margin: 0 auto 2rem auto;
       max-width: 580px;
       border-radius: 4px;
-      box-shadow: 0 16px 36px rgba(78, 86, 69, 0.1);
+      box-shadow: 0 14px 32px rgba(78, 86, 69, 0.1);
       transition: transform 0.35s ease;
     }
 
@@ -120,14 +119,17 @@
     }
 
     .photobooth-inner {
-      border: 2px solid var(--dorado-calido);
-      padding: 8px;
+      border: 1.5px solid var(--dorado-calido);
+      padding: 0;
       background-color: var(--bg-marfil);
+      overflow: hidden;
     }
 
     .photobooth-inner img {
       width: 100%;
-      height: auto;
+      aspect-ratio: 16 / 7.2;
+      object-fit: cover;
+      object-position: center;
       display: block;
     }
 
@@ -135,7 +137,7 @@
       width: 65px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--dorado-calido), transparent);
-      margin: 0 auto 1.8rem auto;
+      margin: 0 auto 1.6rem auto;
     }
 
     /* Frase poética fina en cursiva */
@@ -146,14 +148,14 @@
       font-size: clamp(1.3rem, 3.2vw, 1.58rem);
       color: var(--texto-oscuro);
       max-width: 530px;
-      margin: 0 auto 2.2rem auto;
+      margin: 0 auto 2rem auto;
       line-height: 1.65;
       padding: 0 0.8rem;
     }
 
     /* Fecha y lugar */
     .details {
-      margin-bottom: 2rem;
+      margin-bottom: 1.9rem;
     }
 
     .date {
@@ -254,7 +256,7 @@
 
     <div class="actions">
       <a href="#proximamente" class="btn" id="btn-action">Próximamente...</a>
-      <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="btn-map">
+      <a href="https://maps.app.goo.gl/mnp1fDS288NtU1N2A?g_st=aw" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="btn-map">
         📍 Ver ubicación
       </a>
     </div>
