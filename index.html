@@ -1,103 +1,199 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melissa & Jonatan — 09.01.2027</title>
+  
+  <!-- Fuentes Cormorant Garamond (con cursiva) y Manrope -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
-<title>Melissa & Jonatan | Save the Date</title>
+  <style>
+    :root {
+      --bg-marfil: #F5F1EA;
+      --verde-salvia: #7E8A72;
+      --verde-hover: #6B7660;
+      --texto-oscuro: #4E5645;
+      --dorado-calido: #E2C33A;
+      --azul-lavanda: #9EAFD2;
+      --lila-suave: #D7D1EC;
+    }
 
-<style>
-body{
-    margin:0;
-    font-family:Georgia, serif;
-    background:#f7f4ee;
-    color:#3d3d3d;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.hero{
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:20px;
-}
+    body {
+      background-color: var(--bg-marfil);
+      color: var(--texto-oscuro);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem 1.2rem;
+      /* Acuarelas muy sutiles de fondo inspiradas en tu moodboard */
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(215, 209, 236, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(158, 175, 210, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(226, 195, 58, 0.12) 0%, transparent 35%);
+    }
 
-h1{
-    font-size:3rem;
-    margin-bottom:10px;
-}
+    .container {
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+    }
 
-h2{
-    font-weight:normal;
-    margin-bottom:30px;
-}
+    /* Nombres principales */
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      color: var(--texto-oscuro);
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      margin-bottom: 1.8rem;
+    }
 
-.frase{
-    max-width:700px;
-    font-size:1.2rem;
-    line-height:1.8;
-    margin-bottom:40px;
-}
+    .ampersand {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--dorado-calido);
+      padding: 0 0.1em;
+    }
 
-.boton{
-    display:inline-block;
-    padding:15px 30px;
-    background:#6a7d6b;
-    color:white;
-    text-decoration:none;
-    border-radius:40px;
-}
+    /* Marco doble adaptado a tu fotocabina horizontal */
+    .photobooth-outer {
+      border: 4px solid var(--verde-salvia);
+      background-color: var(--bg-marfil);
+      padding: 6px;
+      margin: 0 auto 2.5rem auto;
+      max-width: 580px;
+      border-radius: 4px;
+      box-shadow: 0 16px 36px rgba(78, 86, 69, 0.1);
+      transition: transform 0.35s ease;
+    }
 
-.fecha{
-    margin-top:20px;
-    font-size:1.2rem;
-}
-</style>
+    .photobooth-outer:hover {
+      transform: translateY(-3px);
+    }
 
+    .photobooth-inner {
+      border: 2px solid var(--dorado-calido);
+      padding: 8px;
+      background-color: var(--bg-marfil);
+    }
+
+    .photobooth-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Separador artístico fino */
+    .divider {
+      width: 60px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--dorado-calido), transparent);
+      margin: 0 auto 1.8rem auto;
+    }
+
+    /* Frase única en cursiva y con comillas */
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.3rem, 3.2vw, 1.55rem);
+      color: var(--texto-oscuro);
+      max-width: 520px;
+      margin: 0 auto 2.2rem auto;
+      line-height: 1.6;
+      padding: 0 0.8rem;
+    }
+
+    /* Fecha y lugar */
+    .details {
+      margin-bottom: 1.8rem;
+    }
+
+    .date {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.45rem;
+      color: var(--texto-oscuro);
+      letter-spacing: 0.03em;
+    }
+
+    .location {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--verde-salvia);
+      margin-top: 0.2rem;
+    }
+
+    /* Botón estilizado */
+    .btn {
+      display: inline-block;
+      background-color: var(--verde-salvia);
+      color: var(--bg-marfil);
+      text-decoration: none;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(126, 138, 114, 0.25);
+    }
+
+    .btn:hover {
+      background-color: var(--verde-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(107, 118, 96, 0.35);
+    }
+  </style>
 </head>
-
 <body>
 
-<section class="hero">
+  <main class="container">
+    <!-- Nombres sin repetir SAVE THE DATE arriba -->
+    <h1>Melissa <span class="ampersand">&amp;</span> Jonatan</h1>
 
-<h1>Melissa & Jonatan</h1>
+    <!-- Marco doble verde salvia y dorado para tu imagen horizontal -->
+    <div class="photobooth-outer">
+      <div class="photobooth-inner">
+        <!-- Reemplaza "tu-fotocabina.jpg" con el archivo de tu tira de 4 fotos -->
+        <img src="tu-fotocabina.jpg" alt="Melissa y Jonatan - Save the Date 09 de enero de 2027">
+      </div>
+    </div>
 
-<h2>SAVE THE DATE</h2>
+    <div class="divider"></div>
 
-<img src="jpeg (1).jpg"
-     alt="Melissa y Jonatan"
-     style="
-     width:100%;
-     max-width:500px;
-     border-radius:20px;
-     box-shadow:0 10px 30px rgba(0,0,0,0.15);
-     margin:30px 0;">
+    <!-- Frase única, en cursiva y entre comillas -->
+    <blockquote class="quote">
+      “Fronteras, distancias y caminos diferentes nos llevaron hasta este momento. Porque algunas historias simplemente estaban destinadas a encontrarse.”
+    </blockquote>
 
-<p class="frase">
-Fronteras, distancias y caminos diferentes nos llevaron hasta este momento.
-<br><br>
-Porque algunas historias simplemente estaban destinadas a encontrarse.
-</p>
-<p class="frase">
-Fronteras, distancias y caminos diferentes nos llevaron hasta este momento.
-<br><br>
-Porque algunas historias simplemente estaban destinadas a encontrarse.
-</p>
+    <!-- Fecha y ciudad -->
+    <div class="details">
+      <p class="date">09 de enero de 2027</p>
+      <p class="location">Cochabamba, Bolivia</p>
+    </div>
 
-<div class="fecha">
-09 de enero de 2027<br>
-Cochabamba, Bolivia
-</div>
-
-<br>
-
-<a href="#" class="boton">
-Próximamente...
-</a>
-
-</section>
+    <!-- Botón -->
+    <a href="#proximamente" class="btn">Próximamente...</a>
+  </main>
 
 </body>
 </html>
