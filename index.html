@@ -113,10 +113,11 @@
       box-shadow: -5px 5px 15px rgba(78, 86, 69, 0.22);
     }
 
-    .tab-1 { background-color: #7E8A72; color: #F5F1EA; }
-    .tab-2 { background-color: #E2C33A; color: #4E5645; }
-    .tab-3 { background-color: #9EAFD2; color: #4E5645; }
-    .tab-4 { background-color: #D7D1EC; color: #4E5645; }
+.tab-1 { background-color: #4E5645; color: #F5F1EA; } /* Verde bosque oscuro */
+.tab-2 { background-color: #6B7660; color: #F5F1EA; } /* Verde musgo medio */
+.tab-3 { background-color: #7E8A72; color: #F5F1EA; } /* Verde salvia principal */
+.tab-4 { background-color: #96A38A; color: #F5F1EA; } /* Verde salvia claro */
+
 
     /* Vistas separadas */
     .container {
@@ -319,11 +320,12 @@
 
   <!-- 4 Post-its mini desplegables en el borde derecho -->
   <nav class="postit-nav" aria-label="Secciones">
-    <button class="postit-tab tab-1 active" onclick="openTab('inicio', this)">🏠 <span id="t-inicio">Inicio</span></button>
-    <button class="postit-tab tab-2" onclick="openTab('programa', this)">🕰️ <span id="t-prog">Programa</span></button>
-    <button class="postit-tab tab-3" onclick="openTab('viaje', this)">✈️ <span id="t-viaje">Consejos de viaje</span></button>
-    <button class="postit-tab tab-4" onclick="openTab('taxis', this)">🚕 <span id="t-taxis">Taxis/InDrive</span></button>
-  </nav>
+  <button class="postit-tab tab-1" onclick="openTab('deseos', this)">🎁 <span id="t-deseos">Lista de deseos</span></button>
+  <button class="postit-tab tab-2" onclick="openTab('programa', this)">🕰️ <span id="t-prog">Programa</span></button>
+  <button class="postit-tab tab-3" onclick="openTab('viaje', this)">✈️ <span id="t-viaje">Consejos de viaje</span></button>
+  <button class="postit-tab tab-4" onclick="openTab('taxis', this)">🚕 <span id="t-taxis">Taxis/InDrive</span></button>
+</nav>
+
 
   <main class="container">
     
@@ -359,8 +361,17 @@
         </a>
       </div>
     </div>
+    <!-- PÁGINA: LISTA DE DESEOS -->
+    <div id="deseos" class="tab-panel">
+      <div class="info-box">
+        <h2 id="h-deseos">🎁 Lista de deseos</h2>
+        <p id="d-1" style="text-align: center; border: none;">Vuestra presencia en Cochabamba es nuestro mejor regalo. Si además desean tener un detalle con nosotros para esta nueva etapa, pronto compartiremos aquí nuestras opciones.</p>
+      </div>
+      <button class="btn btn-outline" id="back-0" onclick="openTab('inicio', null)">← Volver al inicio</button>
+    </div>
 
     <div id="programa" class="tab-panel">
+      
       <div class="info-box">
         <h2 id="h-prog">🕰️ Programa de la Boda</h2>
         <p id="p-1"><strong>16:00 hrs</strong> — Recepción y bienvenida</p>
@@ -368,7 +379,8 @@
         <p id="p-3"><strong>18:00 hrs</strong> — Cóctel y fotografías</p>
         <p id="p-4"><strong>20:00 hrs</strong> — Cena y celebración</p>
       </div>
-      <button class="btn btn-outline" id="back-1" onclick="openTab('inicio', document.getElementById('t-inicio').parentElement)">← Volver al inicio</button>
+     <button class="btn btn-outline" id="back-1" onclick="openTab('inicio', null)">← Volver al inicio</button>
+
     </div>
 
     <div id="viaje" class="tab-panel">
