@@ -265,70 +265,162 @@ body {
 </head>
 <body>
 
-  <nav class="lang-switcher" aria-label="Seleccionar idioma">
-    <button class="lang-btn active" id="btn-es" onclick="setLanguage('es')">Español</button>
-    <button class="lang-btn" id="btn-pt" onclick="setLanguage('pt')">Português</button>
-  </nav>
+  <nav class="postit-nav" aria-label="Secciones">
+  <button class="postit-tab tab-1 active" onclick="openTab('inicio', this)" id="t-inicio">Inicio</button>
+  <button class="postit-tab tab-2" onclick="openTab('programa', this)" id="t-prog">Programa</button>
+  <button class="postit-tab tab-3" onclick="openTab('viaje', this)" id="t-viaje">Consejos de viaje</button>
+  <button class="postit-tab tab-4" onclick="openTab('taxis', this)" id="t-taxis">Taxis/InDrive</button>
+</nav>
+  
+ <main class="container">
+    <div id="inicio" class="tab-panel active">
+      <h1>Melissa <span class="ampersand">&amp;</span> Jonatan</h1>
 
-  <main class="container">
-    <h1>Melissa <span class="ampersand">&amp;</span> Jonatan</h1>
+      <div class="photobooth-outer">
+        <div class="photobooth-inner">
+          <img src="jpeg (1).jpg" alt="Melissa & Jonatan - Save the Date 09/01/2027">
+        </div>
+      </div>
 
-    <div class="photobooth-outer">
-      <div class="photobooth-inner">
-        <img src="jpeg (1).jpg" alt="Melissa & Jonatan - Save the Date 09/01/2027">
+      <div class="divider"></div>
+
+      <blockquote class="quote" id="quote-text">
+        “Fronteras, distancias y caminos diferentes nos llevaron hasta este momento. Porque algunas historias simplemente estaban destinadas a encontrarse.”
+      </blockquote>
+
+      <div class="details">
+        <p class="date" id="date-text">09 de enero, 2027</p>
+        <p class="location" id="location-text">Cochabamba - Bolivia</p>
+      </div>
+
+      <div class="dress-code" id="dc-text">
+        ✦ Dress Code: <strong>Cocktail</strong> ✦
+      </div>
+
+      <div class="actions">
+        <a href="#proximamente" class="btn" id="btn-action">Próximamente...</a>
+        <a href="https://goo.gl" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="btn-map">
+          📍 Ver ubicación
+        </a>
       </div>
     </div>
 
-    <div class="divider"></div>
-
-    <blockquote class="quote" id="quote-text">
-      “Fronteras, distancias y caminos diferentes nos llevaron hasta este momento. Porque algunas historias simplemente estaban destinadas a encontrarse.”
-    </blockquote>
-
-    <div class="details">
-      <p class="date" id="date-text">09 de enero, 2027</p>
-      <p class="location" id="location-text">Cochabamba - Bolivia</p>
+    <!-- PANEL 2: PROGRAMA -->
+    <div id="programa" class="tab-panel">
+      <div class="info-box">
+        <h2 id="h-prog">🕰️ Programa de la Boda</h2>
+        <p id="p-1"><strong>16:00 hrs</strong> — Recepción y bienvenida</p>
+        <p id="p-2"><strong>16:30 hrs</strong> — Ceremonia y votos</p>
+        <p id="p-3"><strong>18:00 hrs</strong> — Cóctel y fotografías</p>
+        <p id="p-4"><strong>20:00 hrs</strong> — Cena y celebración</p>
+      </div>
     </div>
 
-    <div class="dress-code" id="dc-text">
-      ✦ Dress Code: <strong>Cocktail</strong> ✦
+    <!-- PANEL 3: CONSEJOS DE VIAJE -->
+    <div id="viaje" class="tab-panel">
+      <div class="info-box">
+        <h2 id="h-viaje">✈️ Consejos de viaje</h2>
+        <ul>
+          <li id="v-1"><strong>Clima (enero):</strong> Verano cálido de día (24°C) y fresco de noche. Traer abrigo liviano.</li>
+          <li id="v-2"><strong>Altura:</strong> 2.550 m s. n. m. (clima muy amigable; hidratarse bien el primer día).</li>
+          <li id="v-3"><strong>Hospedaje sugerido:</strong> Zonas de Cala Cala, Recoleta o Zona Norte.</li>
+          <li id="v-4"><strong>Moneda:</strong> Boliviano (BOB). Llevar algo de efectivo para traslados.</li>
+        </ul>
+      </div>
     </div>
 
-    <div class="actions">
-      <a href="#proximamente" class="btn" id="btn-action">Próximamente...</a>
-      <a href="https://goo.gl" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="btn-map">
-        📍 Ver ubicación
-      </a>
+    <!-- PANEL 4: TAXIS/INDRIVE -->
+    <div id="taxis" class="tab-panel">
+      <div class="info-box">
+        <h2 id="h-taxis">🚕 Taxis / InDrive</h2>
+        <ul>
+          <li id="tx-1"><strong>Aplicaciones:</strong> InDrive y Yango funcionan muy bien y muestran la tarifa antes de subir.</li>
+          <li id="tx-2"><strong>Radio Taxi Móvil Cristo:</strong> +591 4 4222222 (24 hrs)</li>
+          <li id="tx-3"><strong>Radio Taxi Imperial:</strong> +591 4 4404040 (24 hrs)</li>
+        </ul>
+      </div>
     </div>
   </main>
 
   <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.postit-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
     const translations = {
       es: {
+        tInicio: "Inicio", tProg: "Programa", tViaje: "Consejos de viaje", tTaxis: "Taxis/InDrive",
         quote: "“Fronteras, distancias y caminos diferentes nos llevaron hasta este momento. Porque algunas historias simplemente estaban destinadas a encontrarse.”",
-        date: "09 de enero, 2027",
-        location: "Cochabamba - Bolivia",
+        date: "09 de enero, 2027", location: "Cochabamba - Bolivia",
         dc: "✦ Dress Code: <strong>Cocktail</strong> ✦",
-        btn: "Próximamente...",
-        map: "📍 Ver ubicación"
+        btn: "Próximamente...", map: "📍 Ver ubicación",
+        hProg: "🕰️ Programa de la Boda",
+        p1: "<strong>16:00 hrs</strong> — Recepción y bienvenida",
+        p2: "<strong>16:30 hrs</strong> — Ceremonia y votos",
+        p3: "<strong>18:00 hrs</strong> — Cóctel y fotografías",
+        p4: "<strong>20:00 hrs</strong> — Cena y celebración",
+        hViaje: "✈️ Consejos de viaje",
+        v1: "<strong>Clima (enero):</strong> Verano cálido de día (24°C) y fresco de noche. Traer abrigo liviano.",
+        v2: "<strong>Altura:</strong> 2.550 m s. n. m. (clima muy amigable; hidratarse bien el primer día).",
+        v3: "<strong>Hospedaje sugerido:</strong> Zonas de Cala Cala, Recoleta o Zona Norte.",
+        v4: "<strong>Moneda:</strong> Boliviano (BOB). Llevar algo de efectivo para traslados.",
+        hTaxis: "🚕 Taxis / InDrive",
+        tx1: "<strong>Aplicaciones:</strong> InDrive y Yango funcionan muy bien y muestran la tarifa antes de subir.",
+        tx2: "<strong>Radio Taxi Móvil Cristo:</strong> +591 4 4222222 (24 hrs)",
+        tx3: "<strong>Radio Taxi Imperial:</strong> +591 4 4404040 (24 hrs)"
       },
       pt: {
+        tInicio: "Início", tProg: "Programação", tViaje: "Dicas de viagem", tTaxis: "Táxis/InDrive",
         quote: "“Fronteiras, distâncias e caminhos diferentes nos trouxeram até este momento. Porque algumas histórias simplesmente estavam destinadas a se encontrar.”",
-        date: "09 de janeiro, 2027",
-        location: "Cochabamba - Bolívia",
+        date: "09 de janeiro, 2027", location: "Cochabamba - Bolívia",
         dc: "✦ Dress Code: <strong>Cocktail</strong> ✦",
-        btn: "Em breve...",
-        map: "📍 Ver localização"
+        btn: "Em breve...", map: "📍 Ver localização",
+        hProg: "🕰️ Programação do Casamento",
+        p1: "<strong>16:00 hrs</strong> — Recepção e boas-vindas",
+        p2: "<strong>16:30 hrs</strong> — Cerimônia e votos",
+        p3: "<strong>18:00 hrs</strong> — Coquetel e fotos",
+        p4: "<strong>20:00 hrs</strong> — Jantar e festa",
+        hViaje: "✈️ Dicas de viagem",
+        v1: "<strong>Clima (janeiro):</strong> Verão quente de dia (24°C) e fresco à noite. Traga um casaco leve.",
+        v2: "<strong>Altitude:</strong> 2.550 m de altitude (clima agradável; beba bastante água no primeiro dia).",
+        v3: "<strong>Hospedagem sugerida:</strong> Regiões de Cala Cala, Recoleta ou Zona Norte.",
+        v4: "<strong>Moeda:</strong> Boliviano (BOB). Leve algum dinheiro em espécie para traslados.",
+        hTaxis: "🚕 Táxis / InDrive",
+        tx1: "<strong>Aplicativos:</strong> InDrive e Yango funcionam muito bem e mostram o valor antes de embarcar.",
+        tx2: "<strong>Rádio Táxi Móvil Cristo:</strong> +591 4 4222222 (24h)",
+        tx3: "<strong>Rádio Táxi Imperial:</strong> +591 4 4404040 (24h)"
       }
     };
 
     function setLanguage(lang) {
-      document.getElementById('quote-text').textContent = translations[lang].quote;
-      document.getElementById('date-text').textContent = translations[lang].date;
-      document.getElementById('location-text').textContent = translations[lang].location;
-      document.getElementById('dc-text').innerHTML = translations[lang].dc;
-      document.getElementById('btn-action').textContent = translations[lang].btn;
-      document.getElementById('btn-map').textContent = translations[lang].map;
+      const t = translations[lang];
+      document.getElementById('t-inicio').textContent = t.tInicio;
+      document.getElementById('t-prog').textContent = t.tProg;
+      document.getElementById('t-viaje').textContent = t.tViaje;
+      document.getElementById('t-taxis').textContent = t.tTaxis;
+      document.getElementById('quote-text').textContent = t.quote;
+      document.getElementById('date-text').textContent = t.date;
+      document.getElementById('location-text').textContent = t.location;
+      document.getElementById('dc-text').innerHTML = t.dc;
+      document.getElementById('btn-action').textContent = t.btn;
+      document.getElementById('btn-map').textContent = t.map;
+      document.getElementById('h-prog').textContent = t.hProg;
+      document.getElementById('p-1').innerHTML = t.p1;
+      document.getElementById('p-2').innerHTML = t.p2;
+      document.getElementById('p-3').innerHTML = t.p3;
+      document.getElementById('p-4').innerHTML = t.p4;
+      document.getElementById('h-viaje').textContent = t.hViaje;
+      document.getElementById('v-1').innerHTML = t.v1;
+      document.getElementById('v-2').innerHTML = t.v2;
+      document.getElementById('v-3').innerHTML = t.v3;
+      document.getElementById('v-4').innerHTML = t.v4;
+      document.getElementById('h-taxis').textContent = t.hTaxis;
+      document.getElementById('tx-1').innerHTML = t.tx1;
+      document.getElementById('tx-2').innerHTML = t.tx2;
+      document.getElementById('tx-3').innerHTML = t.tx3;
 
       document.getElementById('btn-es').classList.toggle('active', lang === 'es');
       document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
@@ -338,3 +430,4 @@ body {
 
 </body>
 </html>
+
