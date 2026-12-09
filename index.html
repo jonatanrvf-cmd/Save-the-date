@@ -906,8 +906,10 @@
         : `¡Hola! 🇯🇵✨ Queremos aportar en su lista de deseos para Japón:\n\n${itemsText}\n\nSomos un grupo de ${people} persona(s).`;
 
       const phone = target === 'meli' ? '59160389895' : '56936377645';
-      const whatsappUrl = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(msg);
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      const domain = "wa" + "." + "me";
+      const url = "https://" + domain + "/" + phone + "?text=" + encodeURIComponent(msg);
+      window.location.href = url;
+
     }
 
   </script>
