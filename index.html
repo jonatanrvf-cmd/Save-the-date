@@ -72,7 +72,7 @@
       box-shadow: 0 2px 8px rgba(126, 138, 114, 0.25);
     }
 
-    /* Pestañas estilo Post-it en el costado derecho */
+    /* Post-its mini desplegables en el borde derecho */
     .postit-nav {
       position: fixed;
       right: 0;
@@ -80,29 +80,37 @@
       transform: translateY(-50%);
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
-      z-index: 100;
+      align-items: flex-end;
+      gap: 0.45rem;
+      z-index: 9999;
     }
 
     .postit-tab {
       border: none;
-      padding: 0.85rem 1.1rem 0.85rem 1.3rem;
-      border-radius: 14px 0 0 14px;
+      width: 42px;
+      height: 38px;
+      padding: 0 0.75rem;
+      border-radius: 10px 0 0 10px;
       font-family: 'Manrope', sans-serif;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
-      text-align: left;
-      box-shadow: -4px 4px 14px rgba(78, 86, 69, 0.15);
-      transition: transform 0.25s ease, padding-right 0.25s ease;
-      transform: translateX(14px);
+      white-space: nowrap;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: -3px 3px 10px rgba(78, 86, 69, 0.16);
+      transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.25s ease;
     }
 
-    .postit-tab:hover, .postit-tab.active {
-      transform: translateX(0);
-      padding-right: 1.6rem;
+    .postit-tab:hover,
+    .postit-tab:focus,
+    .postit-tab.active {
+      width: 185px;
+      box-shadow: -5px 5px 15px rgba(78, 86, 69, 0.22);
     }
 
     .tab-1 { background-color: #7E8A72; color: #F5F1EA; }
@@ -110,7 +118,7 @@
     .tab-3 { background-color: #9EAFD2; color: #4E5645; }
     .tab-4 { background-color: #D7D1EC; color: #4E5645; }
 
-    /* Control de vistas separadas */
+    /* Vistas separadas */
     .container {
       max-width: 680px;
       width: 100%;
@@ -260,7 +268,7 @@
 
     .btn-outline:hover { background-color: rgba(158, 175, 210, 0.25); border-color: var(--verde-salvia); }
 
-    /* Tarjeta de cada página secundaria */
+    /* Tarjetas de páginas interiores */
     .info-box {
       background: rgba(255, 255, 255, 0.72);
       border: 1.5px solid rgba(126, 138, 114, 0.35);
@@ -282,20 +290,22 @@
       letter-spacing: 0.06em;
     }
 
-    .info-box p { font-size: 0.96rem; margin-bottom: 0.8rem; padding-bottom: 0.6rem; border-bottom: 1px dashed rgba(126, 138, 114, 0.25); }
+    .info-box p {
+      font-size: 0.96rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px dashed rgba(126, 138, 114, 0.25);
+    }
+
     .info-box p:last-child { border-bottom: none; margin-bottom: 0; }
     .info-box ul { list-style: none; }
     .info-box li { font-size: 0.95rem; margin-bottom: 0.85rem; padding-left: 1.2rem; position: relative; }
     .info-box li::before { content: "✦"; color: var(--dorado-calido); position: absolute; left: 0; font-size: 0.8rem; }
 
-    /* En celular los post-its siguen al costado derecho pero más compactos */
     @media (max-width: 680px) {
-      .postit-tab {
-        padding: 0.65rem 0.65rem 0.65rem 0.85rem;
-        font-size: 0.65rem;
-        transform: translateX(8px);
-      }
       .container { padding-right: 1.8rem; }
+      .postit-tab { width: 38px; height: 36px; padding: 0 0.65rem; }
+      .postit-tab:hover, .postit-tab:focus, .postit-tab.active { width: 165px; }
     }
   </style>
 </head>
@@ -307,12 +317,12 @@
     <button class="lang-btn" id="btn-pt" onclick="setLanguage('pt')">Português</button>
   </nav>
 
-  <!-- 4 Post-its laterales en el borde derecho -->
+  <!-- 4 Post-its mini desplegables en el borde derecho -->
   <nav class="postit-nav" aria-label="Secciones">
-    <button class="postit-tab tab-1 active" onclick="openTab('inicio', this)" id="t-inicio">Inicio</button>
-    <button class="postit-tab tab-2" onclick="openTab('programa', this)" id="t-prog">Programa</button>
-    <button class="postit-tab tab-3" onclick="openTab('viaje', this)" id="t-viaje">Consejos de viaje</button>
-    <button class="postit-tab tab-4" onclick="openTab('taxis', this)" id="t-taxis">Taxis/InDrive</button>
+    <button class="postit-tab tab-1 active" onclick="openTab('inicio', this)">🏠 <span id="t-inicio">Inicio</span></button>
+    <button class="postit-tab tab-2" onclick="openTab('programa', this)">🕰️ <span id="t-prog">Programa</span></button>
+    <button class="postit-tab tab-3" onclick="openTab('viaje', this)">✈️ <span id="t-viaje">Consejos de viaje</span></button>
+    <button class="postit-tab tab-4" onclick="openTab('taxis', this)">🚕 <span id="t-taxis">Taxis/InDrive</span></button>
   </nav>
 
   <main class="container">
@@ -323,10 +333,3 @@
 
       <div class="photobooth-outer">
         <div class="photobooth-inner">
-          <img src="jpeg (1).jpg" alt="Melissa & Jonatan - Save the Date 09/01/2027">
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <blockquote class="quote" id="quote-text">
