@@ -380,6 +380,111 @@
     gap: 0.7rem;
   }
 }
+    /* Estilos Lista de Deseos y Aporte Grupal */
+.wish-intro {
+  font-size: 0.92rem;
+  color: var(--texto-oscuro);
+  margin-bottom: 1.4rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.wish-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.4rem;
+}
+
+.wish-item {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid rgba(126, 138, 114, 0.3);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.wish-item:hover {
+  border-color: var(--verde-salvia);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.wish-item.selected {
+  border: 2px solid var(--dorado-calido);
+  background: rgba(226, 195, 58, 0.14);
+}
+
+.wish-title {
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--texto-oscuro);
+}
+
+.wish-prices {
+  font-size: 0.76rem;
+  color: var(--verde-salvia);
+  margin-top: 0.2rem;
+}
+
+.wish-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--verde-salvia);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: transparent;
+  flex-shrink: 0;
+}
+
+.wish-item.selected .wish-check {
+  background-color: var(--verde-salvia);
+  color: var(--bg-marfil);
+}
+
+/* Calculadora de Grupo */
+.group-calc {
+  background: rgba(126, 138, 114, 0.12);
+  border: 1.5px solid var(--verde-salvia);
+  border-radius: 12px;
+  padding: 1.1rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.group-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+  flex-wrap: wrap;
+}
+
+.group-input {
+  width: 65px;
+  padding: 0.35rem;
+  border-radius: 8px;
+  border: 1px solid var(--verde-salvia);
+  text-align: center;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  color: var(--texto-oscuro);
+}
+
+.per-person-box {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--texto-oscuro);
+  margin-top: 0.5rem;
+}
+
   </style>
 </head>
 <body>
@@ -453,12 +558,127 @@
       </div>
     </div>
 
-    <!-- PÁGINA: LISTA DE DESEOS -->
+       <!-- PÁGINA: LISTA DE DESEOS (LUNA DE MIEL EN JAPÓN) -->
     <div id="deseos" class="tab-panel">
-      <div class="info-box">
-        <h2 id="h-deseos">🎁 Lista de deseos</h2>
-        <p id="d-1" style="text-align: center; border: none;">Vuestra presencia en Cochabamba es nuestro mejor regalo. Si además desean tener un detalle con nosotros para esta nueva etapa, pronto compartiremos aquí nuestras opciones.</p>
+      <div class="info-box" style="max-width: 620px;">
+        <h2 id="h-deseos">🇯🇵 Luna de Miel en Japón</h2>
+        <p class="wish-intro" id="d-intro">
+          Viajar hasta Cochabamba desde Chile o Brasil ya es un esfuerzo enorme; vuestra presencia es nuestro mayor regalo. Como luego volaremos a Santiago, Japón e Iquique, no podremos llevar regalos físicos. Si desean tener un detalle sin compromiso, pueden elegir una experiencia de nuestro viaje (solos o armando un grupo para dividir el costo):
+        </p>
+
+        <div class="wish-grid" id="wish-list-container">
+          <div class="wish-item" onclick="toggleWish(this, 'Shinkansen Tokio → Osaka', 196)">
+            <div>
+              <div class="wish-title">🚄 Tren Shinkansen Nozomi: Tokio → Osaka</div>
+              <div class="wish-prices">~$196 USD · ~$186.000 CLP · ~R$ 1.137 · ~1.364 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Shinkansen Osaka → Hiroshima', 142)">
+            <div>
+              <div class="wish-title">🚄 Tren Shinkansen Nozomi: Osaka → Hiroshima</div>
+              <div class="wish-prices">~$142 USD · ~$135.000 CLP · ~R$ 824 · ~988 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Shinkansen Hiroshima → Nagoya', 192)">
+            <div>
+              <div class="wish-title">🚄 Tren Shinkansen Nozomi: Hiroshima → Nagoya</div>
+              <div class="wish-prices">~$192 USD · ~$182.000 CLP · ~R$ 1.114 · ~1.336 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Shinkansen Nagoya → Kioto', 79)">
+            <div>
+              <div class="wish-title">🚄 Tren Shinkansen Nozomi: Nagoya → Kioto</div>
+              <div class="wish-prices">~$79 USD · ~$75.000 CLP · ~R$ 458 · ~550 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Shinkansen Kioto → Tokio', 189)">
+            <div>
+              <div class="wish-title">🚄 Tren Shinkansen Nozomi: Kioto → Tokio</div>
+              <div class="wish-prices">~$189 USD · ~$180.000 CLP · ~R$ 1.096 · ~1.315 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Excursión Monte Fuji (2 pers.)', 120)">
+            <div>
+              <div class="wish-title">🗻 Excursión al Monte Fuji (2 personas)</div>
+              <div class="wish-prices">~$120 USD · ~$114.000 CLP · ~R$ 696 · ~835 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Entradas Tokyo DisneySea (2 pers.)', 133)">
+            <div>
+              <div class="wish-title">🎢 Entradas Tokyo DisneySea (2 personas)</div>
+              <div class="wish-prices">~$133 USD · ~$126.000 CLP · ~R$ 771 · ~926 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Entradas Ghibli Park (2 pers.)', 97)">
+            <div>
+              <div class="wish-title">🌿 Entradas Ghibli Park (2 personas)</div>
+              <div class="wish-prices">~$97 USD · ~$92.000 CLP · ~R$ 563 · ~675 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Entradas Edo Wonderland (2 pers.)', 77)">
+            <div>
+              <div class="wish-title">🥷 Entradas Edo Wonderland (2 personas)</div>
+              <div class="wish-prices">~$77 USD · ~$73.000 CLP · ~R$ 447 · ~536 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Acuario Kaiyukan Osaka (2 pers.)', 36)">
+            <div>
+              <div class="wish-title">🦈 Acuario Kaiyukan en Osaka (2 personas)</div>
+              <div class="wish-prices">~$36 USD · ~$34.000 CLP · ~R$ 209 · ~251 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Ryokan con Onsen en Kioto', 367)">
+            <div>
+              <div class="wish-title">♨️ Noche en Ryokan con Onsen en Kioto</div>
+              <div class="wish-prices">~$367 USD · ~$349.000 CLP · ~R$ 2.129 · ~2.554 Bs</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+
+          <div class="wish-item" onclick="toggleWish(this, 'Gastos varios / Cenas en Japón', 0)">
+            <div>
+              <div class="wish-title">🍜 Gastos varios / Cena y ramen en Japón</div>
+              <div class="wish-prices">Aporte libre (cualquier monto suma)</div>
+            </div>
+            <div class="wish-check">✓</div>
+          </div>
+        </div>
+
+        <!-- Calculadora para dividir en grupo -->
+        <div class="group-calc">
+          <div style="font-weight: 500; font-size: 0.9rem;" id="grp-title">👥 ¿Regalan en grupo? Dividan el monto:</div>
+          <div class="group-controls">
+            <label for="group-size" style="font-size: 0.85rem;" id="grp-label">Número de personas:</label>
+            <input type="number" id="group-size" class="group-input" value="1" min="1" max="20" onchange="recalcGroup()" oninput="recalcGroup()">
+          </div>
+          <div class="per-person-box" id="group-result">Selecciona uno o más deseos arriba para calcular</div>
+          
+          <button class="btn" style="margin-top: 1rem; width: 100%;" onclick="sendWishWhatsApp()" id="btn-send-wish">
+            💌 Avisar a los novios por WhatsApp
+          </button>
+        </div>
       </div>
+
       <button class="btn btn-outline" id="back-0" onclick="openTab('inicio', null)">← Volver al inicio</button>
     </div>
 
@@ -632,6 +852,60 @@
       document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
       document.documentElement.lang = lang;
     }
+            let selectedWishes = [];
+
+    function toggleWish(el, name, usdPrice) {
+      el.classList.toggle('selected');
+      const idx = selectedWishes.findIndex(w => w.name === name);
+      if (idx > -1) selectedWishes.splice(idx, 1);
+      else selectedWishes.push({ name, usd: usdPrice });
+      recalcGroup();
+    }
+
+    function recalcGroup() {
+      const res = document.getElementById('group-result');
+      const people = Math.max(1, parseInt(document.getElementById('group-size').value) || 1);
+      const isPt = document.documentElement.lang === 'pt';
+
+      if (selectedWishes.length === 0) {
+        res.textContent = isPt ? "Selecione um ou mais desejos acima para calcular" : "Selecciona uno o más deseos arriba para calcular";
+        return;
+      }
+
+      const totalUsd = selectedWishes.reduce((sum, w) => sum + w.usd, 0);
+      if (totalUsd === 0) {
+        res.textContent = isPt ? "Aporte livre selecionado ✨" : "Aporte libre seleccionado ✨";
+        return;
+      }
+
+      const ppUsd = Math.round(totalUsd / people);
+      const ppClp = Math.round((ppUsd * 950) / 1000) * 1000;
+      const ppBrl = Math.round(ppUsd * 5.8);
+      const ppBob = Math.round(ppUsd * 6.96);
+
+      res.innerHTML = isPt
+        ? `Por pessoa (${people} p.): <strong>~$${ppUsd} USD</strong> · ~$${ppClp.toLocaleString('es-CL')} CLP · ~R$ ${ppBrl} · ~${ppBob} Bs`
+        : `Por persona (${people} p.): <strong>~$${ppUsd} USD</strong> · ~$${ppClp.toLocaleString('es-CL')} CLP · ~R$ ${ppBrl} · ~${ppBob} Bs`;
+    }
+
+        function sendWishWhatsApp(target) {
+      const isPt = document.documentElement.lang === 'pt';
+      if (selectedWishes.length === 0) {
+        alert(isPt ? "Por favor, selecione pelo menos um item da lista." : "Por favor, selecciona al menos un deseo de la lista.");
+        return;
+      }
+      const people = Math.max(1, parseInt(document.getElementById('group-size').value) || 1);
+      const itemsText = selectedWishes.map(w => "• " + w.name).join("\n");
+      const msg = isPt
+        ? `Olá! 🇯🇵✨ Queremos participar na lista de desejos da lua de mel no Japão:\n\n${itemsText}\n\nSomos um grupo de ${people} pessoa(s).`
+        : `¡Hola! 🇯🇵✨ Queremos aportar en su lista de deseos para Japón:\n\n${itemsText}\n\nSomos un grupo de ${people} persona(s).`;
+
+      const phone = target === 'meli' ? '59160389895' : '56936377645';
+      const url = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(msg);
+      window.open(url, '_blank');
+    }
+
+
   </script>
 
 </body>
