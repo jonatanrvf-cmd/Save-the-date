@@ -673,10 +673,15 @@
           </div>
           <div class="per-person-box" id="group-result">Selecciona uno o más deseos arriba para calcular</div>
           
-          <button class="btn" style="margin-top: 1rem; width: 100%;" onclick="sendWishWhatsApp()" id="btn-send-wish">
-            💌 Avisar a los novios por WhatsApp
-          </button>
-        </div>
+             <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1rem;">
+            <button type="button" class="btn" style="flex: 1; min-width: 210px;" onclick="sendWishWhatsApp('jona')" id="btn-wa-jona">
+              💌 Avisar a Jonatan (Chile)
+            </button>
+            <button type="button" class="btn btn-outline" style="flex: 1; min-width: 210px;" onclick="sendWishWhatsApp('meli')" id="btn-wa-meli">
+              💌 Avisar a Melissa (Bolivia)
+            </button>
+          </div>
+
       </div>
 
       <button class="btn btn-outline" id="back-0" onclick="openTab('inicio', null)">← Volver al inicio</button>
@@ -888,7 +893,7 @@
         : `Por persona (${people} p.): <strong>~$${ppUsd} USD</strong> · ~$${ppClp.toLocaleString('es-CL')} CLP · ~R$ ${ppBrl} · ~${ppBob} Bs`;
     }
 
-        function sendWishWhatsApp(target) {
+            function sendWishWhatsApp(target) {
       const isPt = document.documentElement.lang === 'pt';
       if (selectedWishes.length === 0) {
         alert(isPt ? "Por favor, selecione pelo menos um item da lista." : "Por favor, selecciona al menos un deseo de la lista.");
@@ -901,10 +906,9 @@
         : `¡Hola! 🇯🇵✨ Queremos aportar en su lista de deseos para Japón:\n\n${itemsText}\n\nSomos un grupo de ${people} persona(s).`;
 
       const phone = target === 'meli' ? '59160389895' : '56936377645';
-      const url = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(msg);
-      window.open(url, '_blank');
+      const whatsappUrl = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(msg);
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     }
-
 
   </script>
 
