@@ -20,11 +20,7 @@
       --lila-suave: #D7D1EC;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-marfil);
@@ -39,19 +35,21 @@
       align-items: center;
       padding: 2rem 1.2rem 3rem 1.2rem;
       background-image: 
-        radial-gradient(circle at 12% 15%, rgba(215, 209, 236, 0.5) 0%, transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(158, 175, 210, 0.4) 0%, transparent 45%),
-        radial-gradient(circle at 85% 18%, rgba(226, 195, 58, 0.14) 0%, transparent 35%);
+        radial-gradient(circle at 10% 12%, rgba(215, 209, 236, 0.72) 0%, transparent 48%),
+        radial-gradient(circle at 90% 88%, rgba(158, 175, 210, 0.58) 0%, transparent 48%),
+        radial-gradient(circle at 85% 15%, rgba(226, 195, 58, 0.18) 0%, transparent 38%);
     }
 
+    /* Selector Español / Português */
     .lang-switcher {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(126, 138, 114, 0.35);
+      background: rgba(215, 209, 236, 0.35);
+      border: 1.5px solid var(--azul-lavanda);
       border-radius: 50px;
       padding: 4px;
       margin-bottom: 1.8rem;
       backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(158, 175, 210, 0.18);
     }
 
     .lang-btn {
@@ -74,10 +72,57 @@
       box-shadow: 0 2px 8px rgba(126, 138, 114, 0.25);
     }
 
+    /* Pestañas estilo Post-it en el costado derecho */
+    .postit-nav {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      z-index: 100;
+    }
+
+    .postit-tab {
+      border: none;
+      padding: 0.85rem 1.1rem 0.85rem 1.3rem;
+      border-radius: 14px 0 0 14px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: -4px 4px 14px rgba(78, 86, 69, 0.15);
+      transition: transform 0.25s ease, padding-right 0.25s ease;
+      transform: translateX(14px);
+    }
+
+    .postit-tab:hover, .postit-tab.active {
+      transform: translateX(0);
+      padding-right: 1.6rem;
+    }
+
+    .tab-1 { background-color: #7E8A72; color: #F5F1EA; }
+    .tab-2 { background-color: #E2C33A; color: #4E5645; }
+    .tab-3 { background-color: #9EAFD2; color: #4E5645; }
+    .tab-4 { background-color: #D7D1EC; color: #4E5645; }
+
+    /* Control de vistas separadas */
     .container {
       max-width: 680px;
       width: 100%;
       text-align: center;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     h1 {
@@ -143,9 +188,7 @@
       padding: 0 0.8rem;
     }
 
-    .details {
-      margin-bottom: 1.5rem;
-    }
+    .details { margin-bottom: 1.5rem; }
 
     .date {
       font-family: 'Cinzel', serif;
@@ -167,8 +210,8 @@
 
     .dress-code {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(226, 195, 58, 0.7);
+      background: rgba(158, 175, 210, 0.18);
+      border: 1.5px solid var(--dorado-calido);
       border-radius: 50px;
       padding: 0.45rem 1.4rem;
       font-size: 0.85rem;
@@ -201,78 +244,80 @@
       padding: 0.9rem 2rem;
       border-radius: 50px;
       border: 1.5px solid var(--verde-salvia);
+      cursor: pointer;
       transition: all 0.3s ease;
       box-shadow: 0 4px 14px rgba(126, 138, 114, 0.25);
     }
 
-    .btn:hover {
-      background-color: var(--verde-hover);
-      border-color: var(--verde-hover);
-      transform: translateY(-2px);
-    }
+    .btn:hover { background-color: var(--verde-hover); transform: translateY(-2px); }
 
     .btn-outline {
-      background-color: transparent;
+      background-color: rgba(255, 255, 255, 0.65);
       color: var(--texto-oscuro);
-      border: 1.5px solid var(--verde-salvia);
+      border: 1.5px solid var(--azul-lavanda);
       box-shadow: none;
     }
 
-    .btn-outline:hover {
-      background-color: rgba(126, 138, 114, 0.12);
+    .btn-outline:hover { background-color: rgba(158, 175, 210, 0.25); border-color: var(--verde-salvia); }
+
+    /* Tarjeta de cada página secundaria */
+    .info-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(126, 138, 114, 0.35);
+      border-radius: 16px;
+      padding: 2.2rem 1.8rem;
+      text-align: left;
+      max-width: 540px;
+      margin: 0 auto 1.8rem auto;
+      box-shadow: 0 12px 30px rgba(78, 86, 69, 0.08);
+      backdrop-filter: blur(6px);
     }
-    /* 1. Fondo con acuarelas lila y lavanda más presentes */
-body {
-  background-color: #F5F1EA;
-  background-image: 
-    radial-gradient(circle at 10% 12%, rgba(215, 209, 236, 0.72) 0%, transparent 48%),
-    radial-gradient(circle at 90% 88%, rgba(158, 175, 210, 0.58) 0%, transparent 48%),
-    radial-gradient(circle at 85% 15%, rgba(226, 195, 58, 0.18) 0%, transparent 38%);
-}
 
-/* 2. Pestañas de idioma con toque lila/lavanda */
-.lang-switcher {
-  background: rgba(215, 209, 236, 0.32);
-  border: 1.5px solid #9EAFD2;
-  box-shadow: 0 4px 12px rgba(158, 175, 210, 0.18);
-}
+    .info-box h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      color: var(--texto-oscuro);
+      margin-bottom: 1.2rem;
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
 
-.lang-btn.active {
-  background-color: #7E8A72;
-  color: #F5F1EA;
-}
+    .info-box p { font-size: 0.96rem; margin-bottom: 0.8rem; padding-bottom: 0.6rem; border-bottom: 1px dashed rgba(126, 138, 114, 0.25); }
+    .info-box p:last-child { border-bottom: none; margin-bottom: 0; }
+    .info-box ul { list-style: none; }
+    .info-box li { font-size: 0.95rem; margin-bottom: 0.85rem; padding-left: 1.2rem; position: relative; }
+    .info-box li::before { content: "✦"; color: var(--dorado-calido); position: absolute; left: 0; font-size: 0.8rem; }
 
-/* 3. Etiqueta Dress Code con acento lavanda y dorado */
-.dress-code {
-  background: rgba(158, 175, 210, 0.18);
-  border: 1.5px solid #E2C33A;
-  color: #4E5645;
-  font-weight: 400;
-}
-
-/* 4. Botón secundario (Ubicación) con contraste suave */
-.btn-outline {
-  background-color: rgba(255, 255, 255, 0.65);
-  color: #4E5645;
-  border: 1.5px solid #9EAFD2;
-}
-
-.btn-outline:hover {
-  background-color: rgba(158, 175, 210, 0.25);
-  border-color: #7E8A72;
-}
+    /* En celular los post-its siguen al costado derecho pero más compactos */
+    @media (max-width: 680px) {
+      .postit-tab {
+        padding: 0.65rem 0.65rem 0.65rem 0.85rem;
+        font-size: 0.65rem;
+        transform: translateX(8px);
+      }
+      .container { padding-right: 1.8rem; }
+    }
   </style>
 </head>
 <body>
 
+  <!-- Selector Español / Português -->
+  <nav class="lang-switcher" aria-label="Seleccionar idioma">
+    <button class="lang-btn active" id="btn-es" onclick="setLanguage('es')">Español</button>
+    <button class="lang-btn" id="btn-pt" onclick="setLanguage('pt')">Português</button>
+  </nav>
+
+  <!-- 4 Post-its laterales en el borde derecho -->
   <nav class="postit-nav" aria-label="Secciones">
-  <button class="postit-tab tab-1 active" onclick="openTab('inicio', this)" id="t-inicio">Inicio</button>
-  <button class="postit-tab tab-2" onclick="openTab('programa', this)" id="t-prog">Programa</button>
-  <button class="postit-tab tab-3" onclick="openTab('viaje', this)" id="t-viaje">Consejos de viaje</button>
-  <button class="postit-tab tab-4" onclick="openTab('taxis', this)" id="t-taxis">Taxis/InDrive</button>
-</nav>
-  
- <main class="container">
+    <button class="postit-tab tab-1 active" onclick="openTab('inicio', this)" id="t-inicio">Inicio</button>
+    <button class="postit-tab tab-2" onclick="openTab('programa', this)" id="t-prog">Programa</button>
+    <button class="postit-tab tab-3" onclick="openTab('viaje', this)" id="t-viaje">Consejos de viaje</button>
+    <button class="postit-tab tab-4" onclick="openTab('taxis', this)" id="t-taxis">Taxis/InDrive</button>
+  </nav>
+
+  <main class="container">
+    
+    <!-- PÁGINA 1: INICIO -->
     <div id="inicio" class="tab-panel active">
       <h1>Melissa <span class="ampersand">&amp;</span> Jonatan</h1>
 
@@ -285,149 +330,3 @@ body {
       <div class="divider"></div>
 
       <blockquote class="quote" id="quote-text">
-        “Fronteras, distancias y caminos diferentes nos llevaron hasta este momento. Porque algunas historias simplemente estaban destinadas a encontrarse.”
-      </blockquote>
-
-      <div class="details">
-        <p class="date" id="date-text">09 de enero, 2027</p>
-        <p class="location" id="location-text">Cochabamba - Bolivia</p>
-      </div>
-
-      <div class="dress-code" id="dc-text">
-        ✦ Dress Code: <strong>Cocktail</strong> ✦
-      </div>
-
-      <div class="actions">
-        <a href="#proximamente" class="btn" id="btn-action">Próximamente...</a>
-        <a href="https://goo.gl" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="btn-map">
-          📍 Ver ubicación
-        </a>
-      </div>
-    </div>
-
-    <!-- PANEL 2: PROGRAMA -->
-    <div id="programa" class="tab-panel">
-      <div class="info-box">
-        <h2 id="h-prog">🕰️ Programa de la Boda</h2>
-        <p id="p-1"><strong>16:00 hrs</strong> — Recepción y bienvenida</p>
-        <p id="p-2"><strong>16:30 hrs</strong> — Ceremonia y votos</p>
-        <p id="p-3"><strong>18:00 hrs</strong> — Cóctel y fotografías</p>
-        <p id="p-4"><strong>20:00 hrs</strong> — Cena y celebración</p>
-      </div>
-    </div>
-
-    <!-- PANEL 3: CONSEJOS DE VIAJE -->
-    <div id="viaje" class="tab-panel">
-      <div class="info-box">
-        <h2 id="h-viaje">✈️ Consejos de viaje</h2>
-        <ul>
-          <li id="v-1"><strong>Clima (enero):</strong> Verano cálido de día (24°C) y fresco de noche. Traer abrigo liviano.</li>
-          <li id="v-2"><strong>Altura:</strong> 2.550 m s. n. m. (clima muy amigable; hidratarse bien el primer día).</li>
-          <li id="v-3"><strong>Hospedaje sugerido:</strong> Zonas de Cala Cala, Recoleta o Zona Norte.</li>
-          <li id="v-4"><strong>Moneda:</strong> Boliviano (BOB). Llevar algo de efectivo para traslados.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- PANEL 4: TAXIS/INDRIVE -->
-    <div id="taxis" class="tab-panel">
-      <div class="info-box">
-        <h2 id="h-taxis">🚕 Taxis / InDrive</h2>
-        <ul>
-          <li id="tx-1"><strong>Aplicaciones:</strong> InDrive y Yango funcionan muy bien y muestran la tarifa antes de subir.</li>
-          <li id="tx-2"><strong>Radio Taxi Móvil Cristo:</strong> +591 4 4222222 (24 hrs)</li>
-          <li id="tx-3"><strong>Radio Taxi Imperial:</strong> +591 4 4404040 (24 hrs)</li>
-        </ul>
-      </div>
-    </div>
-  </main>
-
-  <script>
-    function openTab(tabId, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.postit-tab').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    const translations = {
-      es: {
-        tInicio: "Inicio", tProg: "Programa", tViaje: "Consejos de viaje", tTaxis: "Taxis/InDrive",
-        quote: "“Fronteras, distancias y caminos diferentes nos llevaron hasta este momento. Porque algunas historias simplemente estaban destinadas a encontrarse.”",
-        date: "09 de enero, 2027", location: "Cochabamba - Bolivia",
-        dc: "✦ Dress Code: <strong>Cocktail</strong> ✦",
-        btn: "Próximamente...", map: "📍 Ver ubicación",
-        hProg: "🕰️ Programa de la Boda",
-        p1: "<strong>16:00 hrs</strong> — Recepción y bienvenida",
-        p2: "<strong>16:30 hrs</strong> — Ceremonia y votos",
-        p3: "<strong>18:00 hrs</strong> — Cóctel y fotografías",
-        p4: "<strong>20:00 hrs</strong> — Cena y celebración",
-        hViaje: "✈️ Consejos de viaje",
-        v1: "<strong>Clima (enero):</strong> Verano cálido de día (24°C) y fresco de noche. Traer abrigo liviano.",
-        v2: "<strong>Altura:</strong> 2.550 m s. n. m. (clima muy amigable; hidratarse bien el primer día).",
-        v3: "<strong>Hospedaje sugerido:</strong> Zonas de Cala Cala, Recoleta o Zona Norte.",
-        v4: "<strong>Moneda:</strong> Boliviano (BOB). Llevar algo de efectivo para traslados.",
-        hTaxis: "🚕 Taxis / InDrive",
-        tx1: "<strong>Aplicaciones:</strong> InDrive y Yango funcionan muy bien y muestran la tarifa antes de subir.",
-        tx2: "<strong>Radio Taxi Móvil Cristo:</strong> +591 4 4222222 (24 hrs)",
-        tx3: "<strong>Radio Taxi Imperial:</strong> +591 4 4404040 (24 hrs)"
-      },
-      pt: {
-        tInicio: "Início", tProg: "Programação", tViaje: "Dicas de viagem", tTaxis: "Táxis/InDrive",
-        quote: "“Fronteiras, distâncias e caminhos diferentes nos trouxeram até este momento. Porque algumas histórias simplesmente estavam destinadas a se encontrar.”",
-        date: "09 de janeiro, 2027", location: "Cochabamba - Bolívia",
-        dc: "✦ Dress Code: <strong>Cocktail</strong> ✦",
-        btn: "Em breve...", map: "📍 Ver localização",
-        hProg: "🕰️ Programação do Casamento",
-        p1: "<strong>16:00 hrs</strong> — Recepção e boas-vindas",
-        p2: "<strong>16:30 hrs</strong> — Cerimônia e votos",
-        p3: "<strong>18:00 hrs</strong> — Coquetel e fotos",
-        p4: "<strong>20:00 hrs</strong> — Jantar e festa",
-        hViaje: "✈️ Dicas de viagem",
-        v1: "<strong>Clima (janeiro):</strong> Verão quente de dia (24°C) e fresco à noite. Traga um casaco leve.",
-        v2: "<strong>Altitude:</strong> 2.550 m de altitude (clima agradável; beba bastante água no primeiro dia).",
-        v3: "<strong>Hospedagem sugerida:</strong> Regiões de Cala Cala, Recoleta ou Zona Norte.",
-        v4: "<strong>Moeda:</strong> Boliviano (BOB). Leve algum dinheiro em espécie para traslados.",
-        hTaxis: "🚕 Táxis / InDrive",
-        tx1: "<strong>Aplicativos:</strong> InDrive e Yango funcionam muito bem e mostram o valor antes de embarcar.",
-        tx2: "<strong>Rádio Táxi Móvil Cristo:</strong> +591 4 4222222 (24h)",
-        tx3: "<strong>Rádio Táxi Imperial:</strong> +591 4 4404040 (24h)"
-      }
-    };
-
-    function setLanguage(lang) {
-      const t = translations[lang];
-      document.getElementById('t-inicio').textContent = t.tInicio;
-      document.getElementById('t-prog').textContent = t.tProg;
-      document.getElementById('t-viaje').textContent = t.tViaje;
-      document.getElementById('t-taxis').textContent = t.tTaxis;
-      document.getElementById('quote-text').textContent = t.quote;
-      document.getElementById('date-text').textContent = t.date;
-      document.getElementById('location-text').textContent = t.location;
-      document.getElementById('dc-text').innerHTML = t.dc;
-      document.getElementById('btn-action').textContent = t.btn;
-      document.getElementById('btn-map').textContent = t.map;
-      document.getElementById('h-prog').textContent = t.hProg;
-      document.getElementById('p-1').innerHTML = t.p1;
-      document.getElementById('p-2').innerHTML = t.p2;
-      document.getElementById('p-3').innerHTML = t.p3;
-      document.getElementById('p-4').innerHTML = t.p4;
-      document.getElementById('h-viaje').textContent = t.hViaje;
-      document.getElementById('v-1').innerHTML = t.v1;
-      document.getElementById('v-2').innerHTML = t.v2;
-      document.getElementById('v-3').innerHTML = t.v3;
-      document.getElementById('v-4').innerHTML = t.v4;
-      document.getElementById('h-taxis').textContent = t.hTaxis;
-      document.getElementById('tx-1').innerHTML = t.tx1;
-      document.getElementById('tx-2').innerHTML = t.tx2;
-      document.getElementById('tx-3').innerHTML = t.tx3;
-
-      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
-      document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
-      document.documentElement.lang = lang;
-    }
-  </script>
-
-</body>
-</html>
-
