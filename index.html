@@ -218,12 +218,15 @@
       margin-top: 0.35rem;
     }
 
-    .dress-code {
+    @property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.dress-code {
   display: inline-block;
-  background: linear-gradient(135deg, rgba(226, 195, 58, 0.22), rgba(245, 241, 234, 0.9));
-  border: 1.5px solid #E2C33A;
-  outline: 1px solid rgba(226, 195, 58, 0.45);
-  outline-offset: 3px; /* Crea el efecto de doble línea fina */
+  position: relative;
   border-radius: 50px;
   padding: 0.55rem 1.8rem;
   font-size: 0.88rem;
@@ -232,21 +235,26 @@
   text-transform: uppercase;
   color: #4E5645;
   margin-bottom: 1.9rem;
-  box-shadow: 0 4px 15px rgba(226, 195, 58, 0.18);
-  animation: dressCodeGlow 3.2s ease-in-out infinite;
-
+  border: 2px solid transparent;
+  background: 
+    linear-gradient(135deg, #FBF6E6, #F5F1EA) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      #E2C33A 0%,
+      #E2C33A 68%,
+      #4E5645 80%,
+      #7E8A72 88%,
+      #E2C33A 100%
+    ) border-box;
+  box-shadow: 0 4px 15px rgba(226, 195, 58, 0.22);
+  animation: borderTravel 4s linear infinite;
 }
-    @keyframes dressCodeGlow {
-  0%, 100% {
-    box-shadow: 0 4px 15px rgba(226, 195, 58, 0.15);
-    filter: brightness(1);
-  }
-  50% {
-    box-shadow: 0 0 22px rgba(226, 195, 58, 0.55);
-    filter: brightness(1.06);
+
+@keyframes borderTravel {
+  to {
+    --border-angle: 360deg;
   }
 }
-
 
     .actions {
       display: flex;
