@@ -613,6 +613,16 @@
     72%, 100% { transform: translateX(36px); opacity: 0; }
   }
 }
+/* Ola sutil en los 4 post-its al cargar la página para invitar a explorar */
+.tab-1 { animation: wavePeek 1.2s ease-in-out 0.6s 1; }
+.tab-2 { animation: wavePeek 1.2s ease-in-out 0.8s 1; }
+.tab-3 { animation: wavePeek 1.2s ease-in-out 1.0s 1; }
+.tab-4 { animation: wavePeek 1.2s ease-in-out 1.2s 1; }
+
+@keyframes wavePeek {
+  0%, 100% { transform: translateX(0); }
+  45% { transform: translateX(-14px); } /* Se asoma suavemente hacia la izquierda */
+}
 
   </style>
 </head>
@@ -650,14 +660,6 @@
   <button class="postit-tab tab-3" onclick="openTab('viaje', this)">✈️ <span id="t-viaje">Consejos de viaje</span></button>
   <button class="postit-tab tab-4" onclick="openTab('taxis', this)">🚕 <span id="t-taxis">Taxis/InDrive</span></button>
 </nav>
-    <div class="wish-pointer-wrap" id="wish-pointer" aria-hidden="true">
-    <span class="wish-arrow">➔</span>
-    <span class="confetti-piece c1"></span>
-    <span class="confetti-piece c2"></span>
-    <span class="confetti-piece c3"></span>
-    <span class="confetti-piece c4"></span>
-    <span class="confetti-piece c5"></span>
-  </div>
 
   <button class="floating-back" id="btn-float-back" onclick="openTab('inicio', null)" aria-label="Volver al inicio">←</button>
 
