@@ -644,6 +644,73 @@
   0%, 35%, 100% { transform: translateX(0); }
   16% { transform: translateX(-14px); } /* Se asoma suavemente y descansa ~2s */
 }
+/* Etiquetas de participantes y estado bloqueado */
+.wish-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.guest-badge {
+  background: rgba(126, 138, 114, 0.18);
+  color: var(--texto-oscuro);
+  border: 1px solid rgba(126, 138, 114, 0.4);
+  font-size: 0.72rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 50px;
+  font-weight: 500;
+}
+
+.locked-badge {
+  background: #4E5645;
+  color: #E2C33A;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 50px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.wish-item.locked {
+  opacity: 0.65;
+  background: rgba(235, 232, 225, 0.6);
+  border-style: dashed;
+}
+
+.claim-panel {
+  background: #FBF9F5;
+  border: 1.5px solid var(--dorado-calido);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+  text-align: left;
+  display: none;
+}
+
+.claim-panel.active {
+  display: block;
+}
+
+.claim-input {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--verde-salvia);
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0.7rem 0;
+}
+
+.lock-check-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--texto-oscuro);
+  cursor: pointer;
+  margin-bottom: 0.8rem;
+}
 
   </style>
 </head>
@@ -727,103 +794,129 @@
           Viajar desde tan lejos para venir a nuestra boda ya es un esfuerzo enorme; vuestra presencia es nuestro Matrimonio es nuestro mayor regalo. Sólo nos casaremos en Bolivia, despues viajaremos a Santiago, luego Tokio y de regreso volveremos a Iquique - Chile, por lo que no podremos llevar regalos físicos (por limite en equipajes). Si desean tener un detalle con nosotros (sin compromiso) lo mejor es que sea monetario. Para eso pueden elegir una experiencia de nuestra Luna de miel (solos o armando un grupo para dividir el costo):
         </p>
 
-                        <div class="wish-grid" id="wish-list-container">
-          <div class="wish-item" onclick="toggleWish(this, 'Shinkansen Tokio → Osaka', 196)">
+                 <!-- Panel que se abre al pinchar un deseo para poner nombre y bloquear -->
+        <div class="claim-panel" id="claim-panel">
+          <div style="font-weight: 600; font-size: 0.9rem; color: var(--texto-oscuro);" id="claim-selected-title">Deseo seleccionado</div>
+          <input type="text" id="claim-guest-name" class="claim-input" placeholder="Tu nombre o nombres del grupo (ej: Familia Soto)">
+          <label class="lock-check-label">
+            <input type="checkbox" id="claim-lock-box">
+            <span>🔒 Cerrar / bloquear este regalo (ya cubrimos el monto total)</span>
+          </label>
+          <div style="display: flex; gap: 0.5rem;">
+            <button type="button" class="btn" style="padding: 0.5rem 1.1rem; font-size: 0.78rem;" onclick="saveWishClaim()">Guardar etiqueta</button>
+            <button type="button" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.78rem;" onclick="closeClaimPanel()">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="wish-grid" id="wish-list-container">
+          <div class="wish-item" id="item-w1" onclick="openClaimPanel('w1', 'Shinkansen Tokio → Osaka', 196)">
             <div>
               <div class="wish-title" id="w-1">🚄 Tren Shinkansen Nozomi: Tokio → Osaka</div>
               <div class="wish-prices">~$196 USD · ~$186.000 CLP · ~R$ 1.158 · ~2.293 Bs</div>
+              <div class="wish-tags" id="tags-w1"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Shinkansen Osaka → Hiroshima', 142)">
+          <div class="wish-item" id="item-w2" onclick="openClaimPanel('w2', 'Shinkansen Osaka → Hiroshima', 142)">
             <div>
               <div class="wish-title" id="w-2">🚄 Tren Shinkansen Nozomi: Osaka → Hiroshima</div>
               <div class="wish-prices">~$142 USD · ~$135.000 CLP · ~R$ 839 · ~1.661 Bs</div>
+              <div class="wish-tags" id="tags-w2"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Shinkansen Hiroshima → Nagoya', 192)">
+          <div class="wish-item" id="item-w3" onclick="openClaimPanel('w3', 'Shinkansen Hiroshima → Nagoya', 192)">
             <div>
               <div class="wish-title" id="w-3">🚄 Tren Shinkansen Nozomi: Hiroshima → Nagoya</div>
               <div class="wish-prices">~$192 USD · ~$182.000 CLP · ~R$ 1.134 · ~2.246 Bs</div>
+              <div class="wish-tags" id="tags-w3"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Shinkansen Nagoya → Kioto', 79)">
+          <div class="wish-item" id="item-w4" onclick="openClaimPanel('w4', 'Shinkansen Nagoya → Kioto', 79)">
             <div>
               <div class="wish-title" id="w-4">🚄 Tren Shinkansen Nozomi: Nagoya → Kioto</div>
               <div class="wish-prices">~$79 USD · ~$75.000 CLP · ~R$ 467 · ~924 Bs</div>
+              <div class="wish-tags" id="tags-w4"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Shinkansen Kioto → Tokio', 189)">
+          <div class="wish-item" id="item-w5" onclick="openClaimPanel('w5', 'Shinkansen Kioto → Tokio', 189)">
             <div>
               <div class="wish-title" id="w-5">🚄 Tren Shinkansen Nozomi: Kioto → Tokio</div>
               <div class="wish-prices">~$189 USD · ~$180.000 CLP · ~R$ 1.117 · ~2.211 Bs</div>
+              <div class="wish-tags" id="tags-w5"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Excursión Monte Fuji (2 pers.)', 120)">
+          <div class="wish-item" id="item-w6" onclick="openClaimPanel('w6', 'Excursión Monte Fuji (2 pers.)', 120)">
             <div>
               <div class="wish-title" id="w-6">🗻 Excursión al Monte Fuji (2 personas)</div>
               <div class="wish-prices">~$120 USD · ~$114.000 CLP · ~R$ 709 · ~1.404 Bs</div>
+              <div class="wish-tags" id="tags-w6"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Entradas Tokyo DisneySea (2 pers.)', 133)">
+          <div class="wish-item" id="item-w7" onclick="openClaimPanel('w7', 'Entradas Tokyo DisneySea (2 pers.)', 133)">
             <div>
               <div class="wish-title" id="w-7">🎢 Entradas Tokyo DisneySea (2 personas)</div>
               <div class="wish-prices">~$133 USD · ~$126.000 CLP · ~R$ 786 · ~1.556 Bs</div>
+              <div class="wish-tags" id="tags-w7"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Entradas Ghibli Park (2 pers.)', 97)">
+          <div class="wish-item" id="item-w8" onclick="openClaimPanel('w8', 'Entradas Ghibli Park (2 pers.)', 97)">
             <div>
               <div class="wish-title" id="w-8">🌿 Entradas Ghibli Park (2 personas)</div>
               <div class="wish-prices">~$97 USD · ~$92.000 CLP · ~R$ 573 · ~1.135 Bs</div>
+              <div class="wish-tags" id="tags-w8"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Entradas Edo Wonderland (2 pers.)', 77)">
+          <div class="wish-item" id="item-w9" onclick="openClaimPanel('w9', 'Entradas Edo Wonderland (2 pers.)', 77)">
             <div>
               <div class="wish-title" id="w-9">🥷 Entradas Edo Wonderland (2 personas)</div>
               <div class="wish-prices">~$77 USD · ~$73.000 CLP · ~R$ 455 · ~901 Bs</div>
+              <div class="wish-tags" id="tags-w9"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Acuario Kaiyukan Osaka (2 pers.)', 36)">
+          <div class="wish-item" id="item-w10" onclick="openClaimPanel('w10', 'Acuario Kaiyukan Osaka (2 pers.)', 36)">
             <div>
               <div class="wish-title" id="w-10">🦈 Acuario Kaiyukan en Osaka (2 personas)</div>
               <div class="wish-prices">~$36 USD · ~$34.000 CLP · ~R$ 213 · ~421 Bs</div>
+              <div class="wish-tags" id="tags-w10"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Ryokan con Onsen en Kioto', 367)">
+          <div class="wish-item" id="item-w11" onclick="openClaimPanel('w11', 'Ryokan con Onsen en Kioto', 367)">
             <div>
               <div class="wish-title" id="w-11">♨️ Noche en Ryokan con Onsen en Kioto</div>
               <div class="wish-prices">~$367 USD · ~$349.000 CLP · ~R$ 2.169 · ~4.294 Bs</div>
+              <div class="wish-tags" id="tags-w11"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
 
-          <div class="wish-item" onclick="toggleWish(this, 'Gastos varios / Cenas en Japón', 0)">
+          <div class="wish-item" id="item-w12" onclick="openClaimPanel('w12', 'Gastos varios / Cenas en Japón', 0)">
             <div>
               <div class="wish-title" id="w-12">🍜 Gastos varios / Cena y ramen en Japón</div>
-              <div class="wish-prices" id="w-12-sub">Aporte libre (cualquier monto suma)</div>
+              <div class="wish-prices" id="w-12-sub">Aporte libre (siempre abierto para sumarse)</div>
+              <div class="wish-tags" id="tags-w12"></div>
             </div>
             <div class="wish-check">✓</div>
           </div>
-        </div>
+        </div> 
 
         <!-- Calculadora para dividir en grupo -->
         <div class="group-calc">
@@ -1130,6 +1223,102 @@
       window.location.href = url;
 
     }
+    const FIREBASE_DB_URL = "https://boda-melissa-jonatan-default-rtdb." + "firebaseio.com";
+    let activeWishId = null;
+    let wishesState = {};
+
+    async function loadWishesFromDB() {
+      try {
+        const res = await fetch(FIREBASE_DB_URL + "/deseos.json");
+        const data = await res.json();
+        wishesState = data || {};
+        renderWishBadges();
+      } catch (e) { console.error("Error cargando lista:", e); }
+    }
+
+    function renderWishBadges() {
+      for (let i = 1; i <= 12; i++) {
+        const id = "w" + i;
+        const itemEl = document.getElementById("item-" + id);
+        const tagsEl = document.getElementById("tags-" + id);
+        if (!itemEl || !tagsEl) continue;
+
+        const info = wishesState[id] || { names: [], locked: false };
+        tagsEl.innerHTML = "";
+
+        if (info.names && info.names.length > 0) {
+          info.names.forEach(n => {
+            const span = document.createElement("span");
+            span.className = "guest-badge";
+            span.textContent = "🎁 " + n;
+            tagsEl.appendChild(span);
+          });
+        }
+
+        if (info.locked) {
+          itemEl.classList.add("locked");
+          const lockSpan = document.createElement("span");
+          lockSpan.className = "locked-badge";
+          lockSpan.textContent = "🔒 Reservado";
+          tagsEl.appendChild(lockSpan);
+        } else {
+          itemEl.classList.remove("locked");
+        }
+      }
+    }
+
+    function openClaimPanel(id, name, usdPrice) {
+      const info = wishesState[id] || { names: [], locked: false };
+      if (info.locked && id !== "w12") {
+        alert("Este regalo ya fue reservado por completo. ¡Puedes elegir otro o sumarte a Gastos varios!");
+        return;
+      }
+
+      activeWishId = id;
+      document.getElementById("claim-selected-title").textContent = "Anotarse en: " + name;
+      document.getElementById("claim-guest-name").value = "";
+      document.getElementById("claim-lock-box").checked = false;
+      document.getElementById("claim-lock-box").parentElement.style.display = (id === "w12") ? "none" : "flex";
+      document.getElementById("claim-panel").classList.add("active");
+      document.getElementById("claim-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (!selectedWishes.some(w => w.name === name)) {
+        selectedWishes.push({ name, usd: usdPrice });
+        recalcGroup();
+      }
+    }
+
+    function closeClaimPanel() {
+      document.getElementById("claim-panel").classList.remove("active");
+      activeWishId = null;
+    }
+
+    async function saveWishClaim() {
+      const guestName = document.getElementById("claim-guest-name").value.trim();
+      const shouldLock = document.getElementById("claim-lock-box").checked;
+      if (!guestName) {
+        alert("Por favor escribe tu nombre o el del grupo.");
+        return;
+      }
+
+      const current = wishesState[activeWishId] || { names: [], locked: false };
+      current.names = current.names || [];
+      current.names.push(guestName);
+      if (shouldLock && activeWishId !== "w12") current.locked = true;
+      wishesState[activeWishId] = current;
+
+      renderWishBadges();
+      closeClaimPanel();
+
+      await fetch(FIREBASE_DB_URL + "/deseos/" + activeWishId + ".json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(current)
+      });
+    }
+
+    loadWishesFromDB();
+    setInterval(loadWishesFromDB, 15000);
 
   </script>
 
