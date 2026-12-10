@@ -233,7 +233,20 @@
   color: #4E5645;
   margin-bottom: 1.9rem;
   box-shadow: 0 4px 15px rgba(226, 195, 58, 0.18);
+  animation: dressCodeGlow 3.2s ease-in-out infinite;
+
 }
+    @keyframes dressCodeGlow {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(226, 195, 58, 0.15);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(226, 195, 58, 0.55);
+    filter: brightness(1.06);
+  }
+}
+
 
     .actions {
       display: flex;
