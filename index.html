@@ -482,7 +482,35 @@
   color: var(--texto-oscuro);
   margin-top: 0.5rem;
 }
+/* Botón flotante minimalista de volver (esquina inferior derecha) */
+.floating-back {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--verde-salvia);
+  color: var(--bg-marfil);
+  border: 1.5px solid var(--dorado-calido);
+  font-size: 1.2rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9998;
+  box-shadow: 0 4px 14px rgba(78, 86, 69, 0.25);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
 
+.floating-back:hover {
+  background-color: var(--verde-hover);
+  transform: scale(1.08);
+}
+
+.floating-back.visible {
+  display: flex;
+}
   </style>
 </head>
 <body>
@@ -519,7 +547,7 @@
   <button class="postit-tab tab-3" onclick="openTab('viaje', this)">✈️ <span id="t-viaje">Consejos de viaje</span></button>
   <button class="postit-tab tab-4" onclick="openTab('taxis', this)">🚕 <span id="t-taxis">Taxis/InDrive</span></button>
 </nav>
-
+  <button class="floating-back" id="btn-float-back" onclick="openTab('inicio', null)" aria-label="Volver al inicio">←</button>
 
   <main class="container">
     
@@ -729,13 +757,17 @@
 
       <script>
     // 1. Función para cambiar entre pestañas y volver al inicio
-    function openTab(tabId, btn) {
+   function openTab(tabId, btn) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.postit-tab').forEach(b => b.classList.remove('active'));
   
   const target = document.getElementById(tabId);
   if (target) target.classList.add('active');
-  if (btn) btn.blur(); // Quita el foco para que el post-it se esconda solo
+  if (btn) btn.blur();
+
+  const floatBack = document.getElementById('btn-float-back');
+  if (floatBack) {
+    floatBack.classList.toggle('visible', tabId !== 'inicio');
+  }
   
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
