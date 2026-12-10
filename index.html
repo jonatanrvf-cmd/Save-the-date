@@ -106,9 +106,7 @@
       transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.25s ease;
     }
 
-    .postit-tab:hover,
-    .postit-tab:focus,
-    .postit-tab.active {
+        .postit-tab:hover {
       width: 185px;
       box-shadow: -5px 5px 15px rgba(78, 86, 69, 0.22);
     }
@@ -313,7 +311,8 @@
     @media (max-width: 680px) {
       .container { padding-right: 1.8rem; }
       .postit-tab { width: 38px; height: 36px; padding: 0 0.65rem; }
-      .postit-tab:hover, .postit-tab:focus, .postit-tab.active { width: 165px; }
+     .postit-tab:hover { width: 165px; }
+
     }
   /* Barra superior: Contador a la izquierda + Idiomas a la derecha */
 .top-header {
@@ -732,15 +731,15 @@
       <script>
     // 1. Función para cambiar entre pestañas y volver al inicio
     function openTab(tabId, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.postit-tab').forEach(b => b.classList.remove('active'));
-      
-      const target = document.getElementById(tabId);
-      if (target) target.classList.add('active');
-      if (btn) btn.classList.add('active');
-      
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.postit-tab').forEach(b => b.classList.remove('active'));
+  
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add('active');
+  if (btn) btn.blur(); // Quita el foco para que el post-it se esconda solo
+  
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
     // 2. Cuenta regresiva hasta el 09 de enero de 2027 a las 16:00 (hora Bolivia)
     const weddingDate = new Date("2027-01-09T16:00:00-04:00").getTime();
