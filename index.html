@@ -511,6 +511,109 @@
 .floating-back.visible {
   display: flex;
 }
+    /* Flecha viajera que golpea la Lista de deseos + serpentinas */
+.wish-pointer-wrap {
+  position: fixed;
+  right: 48px;
+  top: calc(50% - 76px);
+  width: 75px;
+  height: 36px;
+  pointer-events: none;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.3s ease;
+}
+
+.wish-pointer-wrap.hidden {
+  opacity: 0;
+}
+
+.wish-arrow {
+  color: var(--dorado-calido);
+  font-size: 1.35rem;
+  font-weight: bold;
+  text-shadow: 0 2px 6px rgba(78, 86, 69, 0.28);
+  animation: arrowStrike 2.6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+@keyframes arrowStrike {
+  0% { transform: translateX(0) scale(0.8); opacity: 0; }
+  20% { opacity: 1; }
+  52% { transform: translateX(48px) scale(1.1); opacity: 1; } /* Golpea el regalo */
+  60% { transform: translateX(42px) scale(0.95); opacity: 0.9; }
+  72%, 100% { transform: translateX(48px); opacity: 0; }
+}
+
+/* Micro-serpentinas que explotan al impacto (en el 52% del ciclo) */
+.confetti-piece {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  width: 6px;
+  height: 3px;
+  border-radius: 2px;
+  opacity: 0;
+}
+
+.c1 { background: #E2C33A; animation: pop1 2.6s ease-out infinite; }
+.c2 { background: #7E8A72; animation: pop2 2.6s ease-out infinite; }
+.c3 { background: #9EAFD2; animation: pop3 2.6s ease-out infinite; }
+.c4 { background: #E2C33A; animation: pop4 2.6s ease-out infinite; }
+.c5 { background: #4E5645; animation: pop5 2.6s ease-out infinite; }
+
+@keyframes pop1 {
+  0%, 50% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  54% { opacity: 1; }
+  85%, 100% { transform: translate(-22px, -22px) rotate(140deg); opacity: 0; }
+}
+@keyframes pop2 {
+  0%, 50% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  54% { opacity: 1; }
+  85%, 100% { transform: translate(-28px, -6px) rotate(-120deg); opacity: 0; }
+}
+@keyframes pop3 {
+  0%, 50% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  54% { opacity: 1; }
+  85%, 100% { transform: translate(-24px, 18px) rotate(160deg); opacity: 0; }
+}
+@keyframes pop4 {
+  0%, 50% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  54% { opacity: 1; }
+  85%, 100% { transform: translate(-10px, -26px) rotate(-90deg); opacity: 0; }
+}
+@keyframes pop5 {
+  0%, 50% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  54% { opacity: 1; }
+  85%, 100% { transform: translate(-12px, 24px) rotate(110deg); opacity: 0; }
+}
+
+/* Pequeño rebote del botón de regalo al recibir el impacto */
+.tab-1 {
+  animation: giftBounce 2.6s ease-in-out infinite;
+}
+
+@keyframes giftBounce {
+  0%, 50%, 68%, 100% { transform: scale(1); }
+  55% { transform: scale(1.12); }
+  61% { transform: scale(0.96); }
+}
+
+@media (max-width: 680px) {
+  .wish-pointer-wrap {
+    right: 42px;
+    top: calc(50% - 72px);
+    width: 62px;
+  }
+  @keyframes arrowStrike {
+    0% { transform: translateX(0) scale(0.8); opacity: 0; }
+    20% { opacity: 1; }
+    52% { transform: translateX(36px) scale(1.05); opacity: 1; }
+    60% { transform: translateX(31px) scale(0.95); opacity: 0.9; }
+    72%, 100% { transform: translateX(36px); opacity: 0; }
+  }
+}
+
   </style>
 </head>
 <body>
@@ -547,6 +650,15 @@
   <button class="postit-tab tab-3" onclick="openTab('viaje', this)">✈️ <span id="t-viaje">Consejos de viaje</span></button>
   <button class="postit-tab tab-4" onclick="openTab('taxis', this)">🚕 <span id="t-taxis">Taxis/InDrive</span></button>
 </nav>
+    <div class="wish-pointer-wrap" id="wish-pointer" aria-hidden="true">
+    <span class="wish-arrow">➔</span>
+    <span class="confetti-piece c1"></span>
+    <span class="confetti-piece c2"></span>
+    <span class="confetti-piece c3"></span>
+    <span class="confetti-piece c4"></span>
+    <span class="confetti-piece c5"></span>
+  </div>
+
   <button class="floating-back" id="btn-float-back" onclick="openTab('inicio', null)" aria-label="Volver al inicio">←</button>
 
   <main class="container">
