@@ -1086,7 +1086,7 @@
       recalcGroup();
     }
 
-    function recalcGroup() {
+        function recalcGroup() {
       const res = document.getElementById('group-result');
       const people = Math.max(1, parseInt(document.getElementById('group-size').value) || 1);
       const isPt = document.documentElement.lang === 'pt';
@@ -1104,12 +1104,12 @@
 
       const ppUsd = Math.round(totalUsd / people);
       const ppClp = Math.round((ppUsd * 950) / 1000) * 1000;
-      const ppBrl = Math.round(ppUsd * 5.8);
-      const ppBob = Math.round(ppUsd * 6.96);
+      const ppBob = Math.round(ppUsd * 11.7);
+      const ppBrl = Math.round(ppBob / 1.98);
 
       res.innerHTML = isPt
-        ? `Por pessoa (${people} p.): <strong>~$${ppUsd} USD</strong> · ~$${ppClp.toLocaleString('es-CL')} CLP · ~R$ ${ppBrl} · ~${ppBob} Bs`
-        : `Por persona (${people} p.): <strong>~$${ppUsd} USD</strong> · ~$${ppClp.toLocaleString('es-CL')} CLP · ~R$ ${ppBrl} · ~${ppBob} Bs`;
+        ? `Por pessoa (${people} p.): <strong>~$${ppUsd} USD</strong> · ~$${ppClp.toLocaleString('es-CL')} CLP · ~R$ ${ppBrl.toLocaleString('pt-BR')} · ~${ppBob.toLocaleString('es-BO')} Bs`
+        : `Por persona (${people} p.): <strong>~$${ppUsd} USD</strong> · ~$${ppClp.toLocaleString('es-CL')} CLP · ~R$ ${ppBrl.toLocaleString('pt-BR')} · ~${ppBob.toLocaleString('es-BO')} Bs`;
     }
 
             function sendWishWhatsApp(target) {
