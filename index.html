@@ -930,7 +930,6 @@
 }
 
 /* Animación de oleaje continuo en los post-its laterales */
-<style>
   @keyframes oleajePostIt {
     0%, 100% {
       transform: translateX(0px) rotate(0deg);
@@ -945,6 +944,8 @@
     animation-duration: 3s !important;
     animation-timing-function: ease-in-out !important;
     animation-iteration-count: infinite !important;
+    transition: transform 0.25s ease !important;
+    transform-origin: right center;
   }
 
   .post-it-nav .post-it-tab.tab-1 { animation-delay: 0s !important; }
@@ -953,7 +954,7 @@
   .post-it-nav .post-it-tab.tab-4 { animation-delay: 1.05s !important; }
 
   .post-it-nav .post-it-tab:hover {
-    animation-play-state: paused !important;
+    animation: none !important;
     transform: translateX(-18px) scale(1.04) !important;
   }
 
