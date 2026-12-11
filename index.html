@@ -1652,106 +1652,9 @@
       window.location.href = url;
 
     }
-    const FIREBASE_DB_URL = "https://boda-melissa-jonatan-default-rtdb." + "firebaseio.com";
-    let activeWishId = null;
-    let wishesState = {};
-
-    async function loadWishesFromDB() {
-      try {
-        const res = await fetch(FIREBASE_DB_URL + "/deseos.json");
-        const data = await res.json();
-        wishesState = data || {};
-        renderWishBadges();
-      } catch (e) { console.error("Error cargando lista:", e); }
-    }
-
-    function renderWishBadges() {
-      for (let i = 1; i <= 12; i++) {
-        const id = "w" + i;
-        const itemEl = document.getElementById("item-" + id);
-        const tagsEl = document.getElementById("tags-" + id);
-        if (!itemEl || !tagsEl) continue;
-
-        const info = wishesState[id] || { names: [], locked: false };
-        tagsEl.innerHTML = "";
-
-        if (info.names && info.names.length > 0) {
-          info.names.forEach(n => {
-            const span = document.createElement("span");
-            span.className = "guest-badge";
-            span.textContent = "🎁 " + n;
-            tagsEl.appendChild(span);
-          });
-        }
-
-        if (info.locked) {
-          itemEl.classList.add("locked");
-          const lockSpan = document.createElement("span");
-          lockSpan.className = "locked-badge";
-          lockSpan.textContent = "🔒 Reservado";
-          tagsEl.appendChild(lockSpan);
-        } else {
-          itemEl.classList.remove("locked");
-        }
-      }
-    }
-
-    function openClaimPanel(id, name, usdPrice) {
-      const info = wishesState[id] || { names: [], locked: false };
-      if (info.locked && id !== "w12") {
-        alert("Este regalo ya fue reservado por completo. ¡Puedes elegir otro o sumarte a Gastos varios!");
-        return;
-      }
-
-      activeWishId = id;
-      document.getElementById("claim-selected-title").textContent = "Anotarse en: " + name;
-      document.getElementById("claim-guest-name").value = "";
-      document.getElementById("claim-lock-box").checked = false;
-      document.getElementById("claim-lock-box").parentElement.style.display = (id === "w12") ? "none" : "flex";
-      document.getElementById("claim-panel").classList.add("active");
-      document.getElementById("claim-panel").scrollIntoView({ behavior: "smooth", block: "center" });
-
-      if (!selectedWishes.some(w => w.name === name)) {
-        selectedWishes.push({ name, usd: usdPrice });
-        recalcGroup();
-      }
-    }
-
-    function closeClaimPanel() {
-      document.getElementById("claim-panel").classList.remove("active");
-      activeWishId = null;
-    }
-
-    async function saveWishClaim() {
-      const guestName = document.getElementById("claim-guest-name").value.trim();
-      const shouldLock = document.getElementById("claim-lock-box").checked;
-      if (!guestName) {
-        alert("Por favor escribe tu nombre o el del grupo.");
-        return;
-      }
-
-      const current = wishesState[activeWishId] || { names: [], locked: false };
-      current.names = current.names || [];
-      current.names.push(guestName);
-      if (shouldLock && activeWishId !== "w12") current.locked = true;
-      wishesState[activeWishId] = current;
-
-      renderWishBadges();
-      closeClaimPanel();
-
-      await fetch(FIREBASE_DB_URL + "/deseos/" + activeWishId + ".json", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(current)
-      });
-    }
-
-    loadWishesFromDB();
-    setInterval(loadWishesFromDB, 15000);
-    const FIREBASE_DB_URL = "https://boda-melissa-jonatan-default-rtdb." + "firebaseio.com";
+        const FIREBASE_DB_URL = "https://boda-melissa-jonatan-default-rtdb." + "firebaseio.com";
     const TOTAL_WISHES = 30;
 
-    // Límites exactos: ilimitado en w1, 2 en ambos libros (w10 y w17), 1 en los grandes (w26..w30), 3 en el resto
     function getMaxUnits(id) {
       if (id === "w1") return Infinity;
       if (id === "w10" || id === "w17") return 2;
@@ -1761,24 +1664,24 @@
     }
 
     const WISH_VARIANTS = {
-      w2: ["1.º Para platos", "2.º Para ollas quemadas", "3.º Para vasos delicados"],
-      w3: ["1.º Imanes de refri", "2.º Juego de cubiertos", "3.º Set de tuppers herméticos"],
-      w4: ["1.º Tazas XXL de café", "2.º Vasos para jugo", "3.º Vasos altos para visitas"],
-      w5: ["1.º Gaveta de frutas", "2.º Bandeja de lácteos", "3.º Contenedor de snacks"],
-      w6: ["1.º Sartén de los huevos estrellados", "2.º Sartén para sellar carnes", "3.º Sartén para las verduras"],
-      w7: ["1.º Olla sopera grande", "2.º Olla mediana arrocera", "3.º Cacerola para salsas"],
-      w8: ["1.º Hervidor eléctrico rápido", "2.º Termo gigante", "3.º Set de individuales elegantes"],
-      w9: ["1.º Condimentos básicos", "2.º Hierbas aromáticas", "3.º Picantes secretos"],
-      w10: ["1.º Tomo I: Almuerzos sin humo", "2.º Tomo II: Postres comestibles"],
-      w12: ["1.º Aroma vainilla", "2.º Aroma bosque", "3.º Aroma café recién hecho"],
-      w13: ["1.º Moldes de hielo gigantes", "2.º Posavasos anti-manchas", "3.º Colgadores reforzados"],
-      w14: ["1.º Ropa blanca", "2.º Ropa de color", "3.º Prendas delicadas"],
-      w15: ["1.º Localizador de llaves", "2.º Canasto organizador", "3.º Lámpara de emergencia"],
-      w16: ["1.º Para la sala", "2.º Para el balcón", "3.º Para el escritorio"],
-      w17: ["1.º Tomo I: Nivel Principiante", "2.º Tomo II: Vive Feliz (Nivel Máster)"],
-      w18: ["1.º Tabla de picar gigante", "2.º Copas de vino", "3.º Balanza de cocina"],
-      w20: ["1.º Juego para ella", "2.º Juego para él", "3.º Juego para playa y piscina"],
-      w21: ["1.º Sábanas de algodón fresco", "2.º Sábanas de invierno", "3.º Almohadas nube"]
+      w2: new Array("1.º Para platos", "2.º Para ollas quemadas", "3.º Para vasos delicados"),
+      w3: new Array("1.º Imanes de refri", "2.º Juego de cubiertos", "3.º Set de tuppers herméticos"),
+      w4: new Array("1.º Tazas XXL de café", "2.º Vasos para jugo", "3.º Vasos altos para visitas"),
+      w5: new Array("1.º Gaveta de frutas", "2.º Bandeja de lácteos", "3.º Contenedor de snacks"),
+      w6: new Array("1.º Sartén de los huevos estrellados", "2.º Sartén para sellar carnes", "3.º Sartén para las verduras"),
+      w7: new Array("1.º Olla sopera grande", "2.º Olla mediana arrocera", "3.º Cacerola para salsas"),
+      w8: new Array("1.º Hervidor eléctrico rápido", "2.º Termo gigante", "3.º Set de individuales elegantes"),
+      w9: new Array("1.º Condimentos básicos", "2.º Hierbas aromáticas", "3.º Picantes secretos"),
+      w10: new Array("1.º Tomo I: Almuerzos sin humo", "2.º Tomo II: Postres comestibles"),
+      w12: new Array("1.º Aroma vainilla", "2.º Aroma bosque", "3.º Aroma café recién hecho"),
+      w13: new Array("1.º Moldes de hielo gigantes", "2.º Posavasos anti-manchas", "3.º Colgadores reforzados"),
+      w14: new Array("1.º Ropa blanca", "2.º Ropa de color", "3.º Prendas delicadas"),
+      w15: new Array("1.º Localizador de llaves", "2.º Canasto organizador", "3.º Lámpara de emergencia"),
+      w16: new Array("1.º Para la sala", "2.º Para el balcón", "3.º Para el escritorio"),
+      w17: new Array("1.º Tomo I: Nivel Principiante", "2.º Tomo II: Vive Feliz (Nivel Máster)"),
+      w18: new Array("1.º Tabla de picar gigante", "2.º Copas de vino", "3.º Balanza de cocina"),
+      w20: new Array("1.º Juego para ella", "2.º Juego para él", "3.º Juego para playa y piscina"),
+      w21: new Array("1.º Sábanas de algodón fresco", "2.º Sábanas de invierno", "3.º Almohadas nube")
     };
 
     let wishesState = {};
@@ -1786,6 +1689,38 @@
     let activeWishName = "";
     let activeWishPrice = 0;
     let claimMode = "solo";
+
+    function filterWishes(category, btnEl) {
+      document.querySelectorAll(".wish-tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const container = document.getElementById("wish-list-container");
+      const headers = container.querySelectorAll(".wish-category-header");
+      const items = container.querySelectorAll(".wish-item");
+
+      if (category === "all") {
+        headers.forEach(h => h.style.display = "block");
+        items.forEach(item => item.style.display = "flex");
+        return;
+      }
+
+      headers.forEach(h => h.style.display = "none");
+
+      const ranges = {
+        "cat-libre": { min: 1, max: 1 },
+        "cat-cocina": { min: 2, max: 11 },
+        "cat-casa": { min: 12, max: 19 },
+        "cat-bano": { min: 20, max: 21 },
+        "cat-electro": { min: 22, max: 25 },
+        "cat-estelar": { min: 26, max: 30 }
+      };
+
+      const range = ranges[category] || { min: 1, max: 30 };
+      items.forEach(item => {
+        const num = parseInt(item.id.replace("item-w", ""), 10);
+        item.style.display = (num >= range.min && num <= range.max) ? "flex" : "none";
+      });
+    }
 
     async function loadWishesFromDB() {
       try {
@@ -1807,8 +1742,8 @@
         if (!itemEl || !tagsEl) continue;
 
         const maxUnits = getMaxUnits(id);
-        const info = wishesState[id] || { names: [], locked: false };
-        const names = info.names || [];
+        const info = wishesState[id] || { names: new Array(), locked: false };
+        const names = info.names || new Array();
         const given = names.length;
         const remaining = maxUnits === Infinity ? Infinity : Math.max(0, maxUnits - given);
         const isClosed = (id !== "w1") && (info.locked || given >= maxUnits);
@@ -1860,12 +1795,12 @@
       if (mode === "solo") {
         btnSolo.classList.add("active");
         btnGrupo.classList.remove("active");
-        splitBox.style.display = "none";
+        splitBox.classList.remove("visible");
         nameInput.placeholder = "Tu nombre (ej: Carlos Pérez)";
       } else {
         btnGrupo.classList.add("active");
         btnSolo.classList.remove("active");
-        splitBox.style.display = "flex";
+        splitBox.classList.add("visible");
         nameInput.placeholder = "Nombres del grupo o familia (ej: Ana, Luis y Sofía)";
         updateInlineSplit();
       }
@@ -1882,8 +1817,8 @@
 
     function openClaimPanel(id, name, price) {
       const maxUnits = getMaxUnits(id);
-      const info = wishesState[id] || { names: [], locked: false };
-      const given = (info.names || []).length;
+      const info = wishesState[id] || { names: new Array(), locked: false };
+      const given = (info.names || new Array()).length;
       const isClosed = (id !== "w1") && (info.locked || given >= maxUnits);
 
       if (isClosed) {
@@ -1893,8 +1828,9 @@
 
       activeWishId = id;
       activeWishName = name;
-      activeWishPrice = price || 0;
-      document.getElementById("claim-selected-title").textContent = "Anotarse en: " + name + (price > 0 ? ` (${price} Bs)` : "");
+      activeWishPrice = Number(price) || 0;
+      document.getElementById("claim-selected-title").textContent =
+        "Anotarse en: " + name + (activeWishPrice > 0 ? ` (${activeWishPrice} Bs)` : "");
 
       const variantInfoEl = document.getElementById("claim-variant-info");
       const modeSwitchEl = document.getElementById("claim-mode-switch");
@@ -1903,7 +1839,7 @@
       if (id === "w1") {
         variantInfoEl.textContent = "Aporte libre sin límite de participantes.";
         modeSwitchEl.style.display = "none";
-        splitBoxEl.style.display = "none";
+        splitBoxEl.classList.remove("visible");
       } else {
         const nextVariant = (WISH_VARIANTS[id] && WISH_VARIANTS[id][given])
           ? ` — Te corresponde: ${WISH_VARIANTS[id][given]}`
@@ -1936,6 +1872,7 @@
       const msgEl = document.getElementById("thank-you-msg");
 
       titleEl.textContent = `💛 ¡Gracias, ${guestName}!`;
+      titleEl.textContent = `💛 ¡Gracias, ${guestName}!`;
       msgEl.innerHTML = `Melissa y Jonatan agradecen de corazón su aporte en <strong>"${wishName}"</strong> (${contributionType}) para comenzar esta nueva etapa juntos.`;
 
       banner.classList.add("active");
@@ -1955,8 +1892,8 @@
       }
 
       const maxUnits = getMaxUnits(activeWishId);
-      const current = wishesState[activeWishId] || { names: [], locked: false };
-      current.names = current.names || [];
+      const current = wishesState[activeWishId] || { names: new Array(), locked: false };
+      current.names = current.names || new Array();
 
       if (activeWishId !== "w1" && current.names.length >= maxUnits) {
         alert("Lo sentimos, este regalo acaba de agotarse.");
@@ -1969,12 +1906,11 @@
       const savedWishId = activeWishId;
       const savedWishName = activeWishName;
 
-      // Tipo de aporte sin valores monetarios
       let contributionType = "";
       let labelToSave = guestName;
 
       if (savedWishId === "w1") {
- contributionType = "aporte libre para detalles del hogar";
+        contributionType = "aporte libre para detalles del hogar";
       } else {
         const variantText = (WISH_VARIANTS[savedWishId] && WISH_VARIANTS[savedWishId][assignedIdx])
           ? WISH_VARIANTS[savedWishId][assignedIdx].replace(/^\d+\.º\s*/, "")
@@ -2008,7 +1944,7 @@
 
     loadWishesFromDB();
     setInterval(loadWishesFromDB, 15000);
-  </script>
+</script>
 
 </body>
 </html>
