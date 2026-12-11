@@ -938,134 +938,414 @@
        <!-- PÁGINA: LISTA DE DESEOS (LUNA DE MIEL EN JAPÓN) -->
     <div id="deseos" class="tab-panel">
       <div class="info-box" style="max-width: 620px;">
-        <h2 id="h-deseos">🇯🇵 Luna de Miel en Japón</h2>
+        <h2 id="h-deseos">Proyecto; Armando nuestro hogar</h2>
         <p class="wish-intro" id="d-intro">
           Viajar desde tan lejos para venir a nuestra boda ya es un esfuerzo enorme; vuestra presencia es nuestro Matrimonio es nuestro mayor regalo. Sólo nos casaremos en Bolivia, despues viajaremos a Santiago, luego Tokio y de regreso volveremos a Iquique - Chile, por lo que no podremos llevar regalos físicos (por limite en equipajes). Si desean tener un detalle con nosotros (sin compromiso) lo mejor es que sea monetario. Para eso pueden elegir una experiencia de nuestra Luna de miel (solos o armando un grupo para dividir el costo):
         </p>
 
-                 <!-- Panel que se abre al pinchar un deseo para poner nombre y bloquear -->
+                        <!-- Banner de agradecimiento al registrar cualquier aporte (sin valores monetarios) -->
+        <div class="thank-you-banner" id="thank-you-banner">
+          <div class="thank-you-title" id="thank-you-title">💛 ¡Muchísimas gracias por su cariño!</div>
+          <div class="thank-you-msg" id="thank-you-msg"></div>
+          <button type="button" class="thank-you-close" onclick="closeThankYouBanner()">Cerrar mensaje</button>
+        </div>
+
+        <!-- Panel que se abre al pinchar un deseo con selector Solo / Grupal -->
         <div class="claim-panel" id="claim-panel">
-          <div style="font-weight: 600; font-size: 0.9rem; color: var(--texto-oscuro);" id="claim-selected-title">Deseo seleccionado</div>
-          <input type="text" id="claim-guest-name" class="claim-input" placeholder="Tu nombre o nombres del grupo (ej: Familia Soto)">
+          <div style="font-weight: 700; font-size: 0.95rem; color: var(--texto-oscuro);" id="claim-selected-title">Deseo seleccionado</div>
+          <div style="font-size: 0.78rem; color: #5C6454; margin-top: 0.2rem;" id="claim-variant-info"></div>
+
+          <!-- Botones Solo vs Grupal (se ocultan en el aporte libre) -->
+          <div class="mode-switch" id="claim-mode-switch">
+            <button type="button" class="mode-btn active" id="btn-mode-solo" onclick="setClaimMode('solo')">🙋‍♂️ Regalar solo</button>
+            <button type="button" class="mode-btn" id="btn-mode-grupo" onclick="setClaimMode('grupo')">👥 Regalar en grupo</button>
+          </div>
+
+          <!-- Calculadora integrada (aparece al elegir "Regalar en grupo") -->
+          <div class="claim-split-box" id="claim-split-box" style="display: none;">
+            <div class="claim-split-controls">
+              <span>Dividir entre</span>
+              <input type="number" id="claim-split-people" class="claim-split-input" min="2" max="20" value="2" oninput="updateInlineSplit()">
+              <span>personas</span>
+            </div>
+            <div class="claim-split-result" id="claim-split-result">Total por persona: 0 Bs</div>
+          </div>
+
+          <input type="text" id="claim-guest-name" class="claim-input" placeholder="Tu nombre (ej: Carlos Pérez)">
           <label class="lock-check-label">
             <input type="checkbox" id="claim-lock-box">
-            <span>🔒 Cerrar / bloquear este regalo (ya cubrimos el monto total)</span>
+            <span>🔒 Cerrar / bloquear este regalo por completo</span>
           </label>
           <div style="display: flex; gap: 0.5rem;">
-            <button type="button" class="btn" style="padding: 0.5rem 1.1rem; font-size: 0.78rem;" onclick="saveWishClaim()">Guardar etiqueta</button>
-            <button type="button" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.78rem;" onclick="closeClaimPanel()">Cancelar</button>
+            <button type="button" class="btn-action" style="padding: 0.45rem 1rem; font-size: 0.8rem;" onclick="saveWishClaim()">Guardar nombre</button>
+            <button type="button" class="btn-action" style="padding: 0.45rem 1rem; font-size: 0.8rem; background: transparent; color: var(--texto-oscuro); border: 1px solid var(--verde-salvia);" onclick="closeClaimPanel()">Cancelar</button>
           </div>
         </div>
 
         <div class="wish-grid" id="wish-list-container">
-          <div class="wish-item" id="item-w1" onclick="openClaimPanel('w1', 'Shinkansen Tokio → Osaka', 196)">
+          <!-- 1. APORTE LIBRE -->
+          <div class="wish-category-header" style="margin-top: 0;">
+            <div class="wish-category-title">✨ 1. Aporte Libre (Siempre disponible)</div>
+            <div class="wish-category-sub">Para detalles de última hora en la casa.</div>
+          </div>
+
+          <div class="wish-item" id="item-w1" onclick="openClaimPanel('w1', 'Fondo Emergencias del hogar y gustos varios', 0)">
             <div>
-              <div class="wish-title" id="w-1">🚄 Tren Shinkansen Nozomi: Tokio → Osaka</div>
-              <div class="wish-prices">~$196 USD · ~$186.000 CLP · ~R$ 1.158 · ~2.293 Bs</div>
+              <div class="wish-title">✨ Fondo "Emergencias del hogar, focos quemados y gustos varios"</div>
+              <div class="wish-desc">Para detalles de última hora en la casa (siempre disponible).</div>
+              <div class="wish-stock" id="stock-w1">Ilimitado</div>
               <div class="wish-tags" id="tags-w1"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">Libre</div>
           </div>
 
-          <div class="wish-item" id="item-w2" onclick="openClaimPanel('w2', 'Shinkansen Osaka → Hiroshima', 142)">
+          <!-- 2. COCINA Y COMEDOR -->
+          <div class="wish-category-header">
+            <div class="wish-category-title">🍳 2. Cocina y Comedor (Básicos: 95 a 420 Bs)</div>
+            <div class="wish-category-sub">Todo lo indispensable para sobrevivir al primer mes sin pedir delivery todos los días.</div>
+          </div>
+
+          <div class="wish-item" id="item-w2" onclick="openClaimPanel('w2', 'Kit de esponjas Operación ollas brillantes', 95)">
             <div>
-              <div class="wish-title" id="w-2">🚄 Tren Shinkansen Nozomi: Osaka → Hiroshima</div>
-              <div class="wish-prices">~$142 USD · ~$135.000 CLP · ~R$ 839 · ~1.661 Bs</div>
+              <div class="wish-title">🧽 Kit de esponjas "Operación ollas brillantes"</div>
+              <div class="wish-desc">El verdadero héroe anónimo después de cada cena romántica.</div>
+              <div class="wish-variants-hint">1.º Para platos · 2.º Para ollas quemadas · 3.º Para vasos delicados</div>
+              <div class="wish-stock" id="stock-w2">Disponibles: 3/3 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w2"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">95 Bs</div>
           </div>
 
-          <div class="wish-item" id="item-w3" onclick="openClaimPanel('w3', 'Shinkansen Hiroshima → Nagoya', 192)">
+          <div class="wish-item" id="item-w3" onclick="openClaimPanel('w3', 'Pack básico de cocina Orden, comida y cero olvidos', 155)">
             <div>
-              <div class="wish-title" id="w-3">🚄 Tren Shinkansen Nozomi: Hiroshima → Nagoya</div>
-              <div class="wish-prices">~$192 USD · ~$182.000 CLP · ~R$ 1.134 · ~2.246 Bs</div>
+              <div class="wish-title">🥡 Pack básico de cocina "Orden, comida y cero olvidos"</div>
+              <div class="wish-desc">Trío infalible para mantener la cocina bajo control desde el día uno.</div>
+              <div class="wish-variants-hint">1.º Imanes de refri ("lista urgente") · 2.º Juego de cubiertos · 3.º Set de tuppers herméticos</div>
+              <div class="wish-stock" id="stock-w3">Disponibles: 3/3 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w3"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">155 Bs</div>
           </div>
 
-          <div class="wish-item" id="item-w4" onclick="openClaimPanel('w4', 'Shinkansen Nagoya → Kioto', 79)">
+          <div class="wish-item" id="item-w4" onclick="openClaimPanel('w4', 'Tazas y vasos Sobrevivientes de desayunos con sueño', 165)">
             <div>
-              <div class="wish-title" id="w-4">🚄 Tren Shinkansen Nozomi: Nagoya → Kioto</div>
-              <div class="wish-prices">~$79 USD · ~$75.000 CLP · ~R$ 467 · ~924 Bs</div>
+              <div class="wish-title">☕ Tazas y vasos "Sobrevivientes de desayunos con sueño"</div>
+              <div class="wish-desc">Resistentes a mañanas de lunes y brindis con visitas.</div>
+              <div class="wish-variants-hint">1.º Tazas XXL de café · 2.º Vasos para jugo · 3.º Vasos altos para visitas</div>
+              <div class="wish-stock" id="stock-w4">Disponibles: 3/3 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w4"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">165 Bs</div>
           </div>
 
-          <div class="wish-item" id="item-w5" onclick="openClaimPanel('w5', 'Shinkansen Kioto → Tokio', 189)">
+          <div class="wish-item" id="item-w5" onclick="openClaimPanel('w5', 'Organizador de refrigerador Tetris nivel experto', 175)">
             <div>
-              <div class="wish-title" id="w-5">🚄 Tren Shinkansen Nozomi: Kioto → Tokio</div>
-              <div class="wish-prices">~$189 USD · ~$180.000 CLP · ~R$ 1.117 · ~2.211 Bs</div>
+              <div class="wish-title">🧊 Organizador de refrigerador "Tetris nivel experto"</div>
+              <div class="wish-desc">Para que no se pierda nada al fondo de la nevera.</div>
+              <div class="wish-variants-hint">1.º Gaveta de frutas · 2.º Bandeja de lácteos · 3.º Contenedor de snacks</div>
+              <div class="wish-stock" id="stock-w5">Disponibles: 3/3 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w5"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">175 Bs</div>
           </div>
 
-          <div class="wish-item" id="item-w6" onclick="openClaimPanel('w6', 'Excursión Monte Fuji (2 pers.)', 120)">
+          <div class="wish-item" id="item-w6" onclick="openClaimPanel('w6', 'Sartén antiadherente A prueba de chefs principiantes', 180)">
             <div>
-              <div class="wish-title" id="w-6">🗻 Excursión al Monte Fuji (2 personas)</div>
-              <div class="wish-prices">~$120 USD · ~$114.000 CLP · ~R$ 709 · ~1.404 Bs</div>
+              <div class="wish-title">🍳 Sartén antiadherente "A prueba de chefs principiantes"</div>
+              <div class="wish-desc">Para que el desayuno no termine pegado como cemento armado.</div>
+              <div class="wish-variants-hint">1.º Sartén de los huevos estrellados · 2.º Sartén para sellar carnes · 3.º Sartén para las verduras</div>
+              <div class="wish-stock" id="stock-w6">Disponibles: 3/3 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w6"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">180 Bs</div>
           </div>
 
-          <div class="wish-item" id="item-w7" onclick="openClaimPanel('w7', 'Entradas Tokyo DisneySea (2 pers.)', 133)">
+          <div class="wish-item" id="item-w7" onclick="openClaimPanel('w7', 'Set de ollas Para cocinar como la abuela', 195)">
             <div>
-              <div class="wish-title" id="w-7">🎢 Entradas Tokyo DisneySea (2 personas)</div>
-              <div class="wish-prices">~$133 USD · ~$126.000 CLP · ~R$ 786 · ~1.556 Bs</div>
+              <div class="wish-title">🍲 Set de ollas "Para cocinar como la abuela sin quemar el fondo"</div>
+              <div class="wish-desc">Indispensables para sopas, arroces y salsas caseras.</div>
+              <div class="wish-variants-hint">1.º Olla sopera grande · 2.º Olla mediana arrocera · 3.º Cacerola para salsas</div>
+              <div class="wish-stock" id="stock-w7">Disponibles: 3/3 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w7"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">195 Bs</div>
           </div>
 
-          <div class="wish-item" id="item-w8" onclick="openClaimPanel('w8', 'Entradas Ghibli Park (2 pers.)', 97)">
+          <div class="wish-item" id="item-w8" onclick="openClaimPanel('w8', 'Pack hora del té Tardes de lluvia y buena charla', 200)">
             <div>
-              <div class="wish-title" id="w-8">🌿 Entradas Ghibli Park (2 personas)</div>
-              <div class="wish-prices">~$97 USD · ~$92.000 CLP · ~R$ 573 · ~1.135 Bs</div>
+              <div class="wish-title">🫖 Pack hora del té "Tardes de lluvia y buena charla"</div>
+              <div class="wish-desc">Todo listo para recibir visitas con algo calentito.</div>
+              <div class="wish-variants-hint">1.º Hervidor eléctrico rápido · 2.º Termo gigante de varios litros · 3.º Set de individuales elegantes</div>
+              <div class="wish-stock" id="stock-w8">Disponibles: 3/3 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w8"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">200 Bs</div>
           </div>
 
-          <div class="wish-item" id="item-w9" onclick="openClaimPanel('w9', 'Entradas Edo Wonderland (2 pers.)', 77)">
+          <div class="wish-item" id="item-w9" onclick="openClaimPanel('w9', 'Especiero giratorio Chef con pinta de profesional', 220)">
             <div>
-              <div class="wish-title" id="w-9">🥷 Entradas Edo Wonderland (2 personas)</div>
-              <div class="wish-prices">~$77 USD · ~$73.000 CLP · ~R$ 455 · ~901 Bs</div>
+              <div class="wish-title">🧂 Especiero giratorio "Chef con pinta de profesional"</div>
+              <div class="wish-desc">Aunque solo sepamos usar sal, pimienta y orégano, se ve increíble.</div>
+              <div class="wish-variants-hint">1.º Condimentos básicos · 2.º Hierbas aromáticas · 3.º Picantes secretos</div>
+              <div class="wish-stock" id="stock-w9">Disponibles: 3/3 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w9"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">220 Bs</div>
           </div>
 
-          <div class="wish-item" id="item-w10" onclick="openClaimPanel('w10', 'Acuario Kaiyukan Osaka (2 pers.)', 36)">
+                   <div class="wish-item" id="item-w10" onclick="openClaimPanel('w10', 'Recetario de emergencia Del desastre culinario al aplauso', 240)">
             <div>
-              <div class="wish-title" id="w-10">🦈 Acuario Kaiyukan en Osaka (2 personas)</div>
-              <div class="wish-prices">~$36 USD · ~$34.000 CLP · ~R$ 213 · ~421 Bs</div>
+              <div class="wish-title">📖 Recetario de emergencia "Del desastre culinario al aplauso"</div>
+              <div class="wish-desc">Recetario de supervivencia para dejar de pedir comida por aplicación.</div>
+              <div class="wish-variants-hint">1.º Tomo I: Almuerzos sin humo · 2.º Tomo II: Postres comestibles</div>
+              <div class="wish-stock" id="stock-w10">Disponibles: 2/2 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w10"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">240 Bs</div>
           </div>
 
-          <div class="wish-item" id="item-w11" onclick="openClaimPanel('w11', 'Ryokan con Onsen en Kioto', 367)">
+          <div class="wish-item" id="item-w11" onclick="openClaimPanel('w11', 'Set de platos y loza Para dejar de comer directo de la olla', 420)">
             <div>
-              <div class="wish-title" id="w-11">♨️ Noche en Ryokan con Onsen en Kioto</div>
-              <div class="wish-prices">~$367 USD · ~$349.000 CLP · ~R$ 2.169 · ~4.294 Bs</div>
+              <div class="wish-title">🍽️ Set de platos y loza "Para dejar de comer directo de la olla"</div>
+              <div class="wish-desc">Vajilla completa de 16–20 piezas para estrenar mesa con todo a juego.</div>
+              <div class="wish-group-hint">👥 Solo o en grupo (desde 210 Bs c/u entre 2)</div>
+              <div class="wish-stock" id="stock-w11">Disponibles: 3/3 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w11"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">420 Bs</div>
           </div>
 
-          <div class="wish-item" id="item-w12" onclick="openClaimPanel('w12', 'Gastos varios / Cenas en Japón', 0)">
+          <!-- 3. ORDEN, LIMPIEZA Y SUPERVIVENCIA EN CASA -->
+          <div class="wish-category-header">
+            <div class="wish-category-title">🏡 3. Orden, Limpieza y Supervivencia en Casa (110 a 360 Bs)</div>
+            <div class="wish-category-sub">Detalles prácticos, humor matrimonial y rescate para el día a día.</div>
+          </div>
+
+          <div class="wish-item" id="item-w12" onclick="openClaimPanel('w12', 'Vela aromática Huele a casa limpia', 110)">
             <div>
-              <div class="wish-title" id="w-12">🍜 Gastos varios / Cena y ramen en Japón</div>
-              <div class="wish-prices" id="w-12-sub">Aporte libre (siempre abierto para sumarse)</div>
+              <div class="wish-title">🕯️ Vela aromática "Huele a casa limpia aunque no hayamos barrido"</div>
+              <div class="wish-desc">Truco infalible cuando llegan visitas sin avisar.</div>
+              <div class="wish-variants-hint">1.º Aroma vainilla · 2.º Aroma bosque · 3.º Aroma café recién hecho</div>
+              <div class="wish-stock" id="stock-w12">Disponibles: 3/3 · Regalados: 0</div>
               <div class="wish-tags" id="tags-w12"></div>
             </div>
-            <div class="wish-check">✓</div>
+            <div class="wish-price">110 Bs</div>
           </div>
-        </div> 
+
+          <div class="wish-item" id="item-w13" onclick="openClaimPanel('w13', 'Combo práctico Detalles que siempre faltan en casa', 125)">
+            <div>
+              <div class="wish-title">🧊 Combo práctico "Detalles que siempre faltan en casa"</div>
+              <div class="wish-desc">Esas pequeñas cosas que uno nota que faltan justo cuando las necesita.</div>
+              <div class="wish-variants-hint">1.º Moldes de hielo gigantes · 2.º Posavasos anti-manchas · 3.º Colgadores de ropa reforzados</div>
+              <div class="wish-stock" id="stock-w13">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w13"></div>
+            </div>
+            <div class="wish-price">125 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w14" onclick="openClaimPanel('w14', 'Bolsa de lavandería Escudo protector', 140)">
+            <div>
+              <div class="wish-title">🧺 Bolsa de lavandería "Escudo protector de ropa delicada"</div>
+              <div class="wish-desc">Evita que los suéteres salgan tamaño muñeca después del lavado.</div>
+              <div class="wish-variants-hint">1.º Ropa blanca · 2.º Ropa de color · 3.º Prendas delicadas</div>
+              <div class="wish-stock" id="stock-w14">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w14"></div>
+            </div>
+            <div class="wish-price">140 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w15" onclick="openClaimPanel('w15', 'Kit de supervivencia Crisis domésticas resueltas', 260)">
+            <div>
+              <div class="wish-title">🆘 Kit de supervivencia "Crisis domésticas resueltas"</div>
+              <div class="wish-desc">Rescate inmediato para llaves perdidas, visitas sorpresa y cortes de luz.</div>
+              <div class="wish-variants-hint">1.º Localizador de llaves perdidas · 2.º Canasto organizador de ropa · 3.º Lámpara de emergencia</div>
+              <div class="wish-stock" id="stock-w15">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w15"></div>
+            </div>
+            <div class="wish-price">260 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w16" onclick="openClaimPanel('w16', 'Planta resistente a dueños distraídos', 280)">
+            <div>
+              <div class="wish-title">🪴 Planta resistente a dueños distraídos</div>
+              <div class="wish-desc">Sobrevive a sequías extremas, olvidos de riego y cambios de humor.</div>
+              <div class="wish-variants-hint">1.º Para la sala · 2.º Para el balcón · 3.º Para el escritorio</div>
+              <div class="wish-stock" id="stock-w16">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w16"></div>
+            </div>
+            <div class="wish-price">280 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w17" onclick="openClaimPanel('w17', 'Manual El arte milenario de decirle Sí mi amor a la jefa', 290)">
+            <div>
+              <div class="wish-title">📘 Manual "El arte milenario de decirle 'Sí, mi amor' a la jefa" (Perfecto para el novio)</div>
+              <div class="wish-desc">Enciclopedia matrimonial con respuestas aprobadas para mantener la paz mundial.</div>
+              <div class="wish-variants-hint">1.º Tomo I: Nivel Principiante · 2.º Tomo II: Vive Feliz (Nivel Máster)</div>
+              <div class="wish-stock" id="stock-w17">Disponibles: 2/2 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w17"></div>
+            </div>
+            <div class="wish-price">290 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w18" onclick="openClaimPanel('w18', 'Kit gourmet anfitrión Picoteo, brindis y cero culpas', 350)">
+            <div>
+              <div class="wish-title">🍷 Kit gourmet anfitrión "Picoteo, brindis y cero culpas"</div>
+              <div class="wish-desc">Todo lo necesario para recibir amigos y pesar las calorías después.</div>
+              <div class="wish-variants-hint">1.º Tabla de picar gigante · 2.º Copas de vino para celebrar · 3.º Balanza de cocina ("la dieta empieza el lunes")</div>
+              <div class="wish-stock" id="stock-w18">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w18"></div>
+            </div>
+            <div class="wish-price">350 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w19" onclick="openClaimPanel('w19', 'Caja de herramientas Sí amor yo lo arreglo', 360)">
+            <div>
+              <div class="wish-title">🛠️ Caja de herramientas "Sí, amor, yo lo arreglo"</div>
+              <div class="wish-desc">Para colgar cuadros derechos al tercer intento (o tapar los agujeros anteriores).</div>
+              <div class="wish-stock" id="stock-w19">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w19"></div>
+            </div>
+            <div class="wish-price">360 Bs</div>
+          </div>
+
+          <!-- 4. DORMITORIO Y BAÑO -->
+          <div class="wish-category-header">
+            <div class="wish-category-title">🛌 4. Dormitorio y Baño (390 a 400 Bs)</div>
+            <div class="wish-category-sub">Para descansar bien después de armar la casa.</div>
+          </div>
+
+          <div class="wish-item" id="item-w20" onclick="openClaimPanel('w20', 'Juego de toallas extra esponjosas Modo spa en casa', 390)">
+            <div>
+              <div class="wish-title">🛁 Juego de toallas extra esponjosas "Modo spa en casa"</div>
+              <div class="wish-desc">Abrazan mejor que una frazada en invierno.</div>
+              <div class="wish-variants-hint">1.º Juego para ella · 2.º Juego para él · 3.º Juego para playa y piscina</div>
+              <div class="wish-stock" id="stock-w20">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w20"></div>
+            </div>
+            <div class="wish-price">390 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w21" onclick="openClaimPanel('w21', 'Combo descanso 5 minutitos más', 400)">
+            <div>
+              <div class="wish-title">🛌 Combo descanso "5 minutitos más"</div>
+              <div class="wish-desc">Tan suaves que apagar la alarma del lunes será deporte extremo.</div>
+              <div class="wish-variants-hint">1.º Sábanas de algodón fresco · 2.º Sábanas de invierno abrigado · 3.º Almohadas nube anti-tortícolis</div>
+              <div class="wish-stock" id="stock-w21">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w21"></div>
+            </div>
+            <div class="wish-price">400 Bs</div>
+          </div>
+          <!-- 5. ELECTRODOMÉSTICOS Y AYUDANTES DEL HOGAR -->
+          <div class="wish-category-header">
+            <div class="wish-category-title">⚡ 5. Electrodomésticos y Ayudantes del Hogar (550 a 990 Bs)</div>
+            <div class="wish-category-sub">Puedes regalarlos solo o dividirlos entre varios amigos.</div>
+          </div>
+
+          <div class="wish-item" id="item-w22" onclick="openClaimPanel('w22', 'Cafetera salva-mañanas', 550)">
+            <div>
+              <div class="wish-title">☕ Cafetera salva-mañanas "No me hables antes del primer sorbo"</div>
+              <div class="wish-desc">Garantiza paz mundial en el desayuno todos los días del año.</div>
+              <div class="wish-group-hint">👥 Solo o en grupo (desde 275 Bs c/u entre 2)</div>
+              <div class="wish-stock" id="stock-w22">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w22"></div>
+            </div>
+            <div class="wish-price">550 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w23" onclick="openClaimPanel('w23', 'Arrocera eléctrica multifunción', 620)">
+            <div>
+              <div class="wish-title">🍚 Arrocera eléctrica multifunción "Arroz perfecto sin pegarse ni quemarse"</div>
+              <div class="wish-desc">Acompañamiento garantizado sin estar vigilando la olla cada dos minutos.</div>
+              <div class="wish-group-hint">👥 Solo o en grupo (desde 310 Bs c/u entre 2)</div>
+              <div class="wish-stock" id="stock-w23">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w23"></div>
+            </div>
+            <div class="wish-price">620 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w24" onclick="openClaimPanel('w24', 'Plancha a vapor vertical Adiós arrugas', 850)">
+            <div>
+              <div class="wish-title">🔥 Plancha a vapor vertical "Adiós a la ropa arrugada en 2 minutos"</div>
+              <div class="wish-desc">Porque nadie tiene tiempo (ni paciencia) para sacar la tabla de planchar.</div>
+              <div class="wish-group-hint">👥 Solo o en grupo (desde 284 Bs c/u entre 3)</div>
+              <div class="wish-stock" id="stock-w24">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w24"></div>
+            </div>
+            <div class="wish-price">850 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w25" onclick="openClaimPanel('w25', 'Freidora de aire Chef sin esfuerzo', 990)">
+            <div>
+              <div class="wish-title">🍟 Freidora de aire "Chef sin esfuerzo"</div>
+              <div class="wish-desc">Para cocinar rico sin quemar la cocina ni lavar tres ollas.</div>
+              <div class="wish-group-hint">👥 Solo o en grupo (desde 330 Bs c/u entre 3)</div>
+              <div class="wish-stock" id="stock-w25">Disponibles: 3/3 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w25"></div>
+            </div>
+            <div class="wish-price">990 Bs</div>
+          </div>
+
+          <!-- 6. LOS GRANDES DEL HOGAR -->
+          <div class="wish-category-header">
+            <div class="wish-category-title">🌟 6. Los Grandes del Hogar — Regalos Estelares (1.650 a 3.780 Bs)</div>
+            <div class="wish-category-sub">Precios reales de tienda: ideales para regalar entre varios amigos o padrinos (1 unidad c/u).</div>
+          </div>
+
+          <div class="wish-item" id="item-w26" onclick="openClaimPanel('w26', 'Aspiradora robot La mascota que sí limpia', 1650)">
+            <div>
+              <div class="wish-title">🧹 Aspiradora robot "La mascota que sí limpia"</div>
+              <div class="wish-desc">Trabaja en silencio mientras nosotros fingimos que estamos ordenando.</div>
+              <div class="wish-group-hint">👥 Solo o en grupo (desde 550 Bs c/u entre 3)</div>
+              <div class="wish-stock" id="stock-w26">Disponible: 1/1 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w26"></div>
+            </div>
+            <div class="wish-price">1.650 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w27" onclick="openClaimPanel('w27', 'Sofá cama Anti-castigos en el sillón', 2200)">
+            <div>
+              <div class="wish-title">🛋️ Sofá cama "Anti-castigos en el sillón"</div>
+              <div class="wish-desc">Por si algún día toca dormir en la sala, que sea con comodidad de hotel.</div>
+              <div class="wish-group-hint">👥 Solo o en grupo (desde 550 Bs c/u entre 4)</div>
+              <div class="wish-stock" id="stock-w27">Disponible: 1/1 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w27"></div>
+            </div>
+            <div class="wish-price">2.200 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w28" onclick="openClaimPanel('w28', 'Lavadora automática Fin de las montañas de ropa sucia', 3480)">
+            <div>
+              <div class="wish-title">🧺 Lavadora automática "Fin de las montañas de ropa sucia"</div>
+              <div class="wish-desc">Nuestra aliada definitiva para no volver a lavar nada a mano jamás.</div>
+              <div class="wish-group-hint">👥 Solo o en grupo (desde 870 Bs c/u entre 4)</div>
+              <div class="wish-stock" id="stock-w28">Disponible: 1/1 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w28"></div>
+            </div>
+            <div class="wish-price">3.480 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w29" onclick="openClaimPanel('w29', 'Smart TV 50 pulgadas para maratones de series', 3690)">
+            <div>
+              <div class="wish-title">📺 Smart TV 50" para maratones de series "Sin pelear por el control"</div>
+              <div class="wish-desc">Pantalla gigante para noches de película, frazada y delivery.</div>
+              <div class="wish-group-hint">👥 Solo o en grupo (desde 923 Bs c/u entre 4)</div>
+              <div class="wish-stock" id="stock-w29">Disponible: 1/1 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w29"></div>
+            </div>
+            <div class="wish-price">3.690 Bs</div>
+          </div>
+
+          <div class="wish-item" id="item-w30" onclick="openClaimPanel('w30', 'Refrigerador Donde por fin cabrá toda la comida', 3780)">
+            <div>
+              <div class="wish-title">🧊 Refrigerador "Donde por fin cabrá toda la comida de la semana"</div>
+              <div class="wish-desc">Espacio de sobra para frutas, bebidas heladas y tuppers del domingo.</div>
+              <div class="wish-group-hint">👥 Solo o en grupo (desde 945 Bs c/u entre 4)</div>
+              <div class="wish-stock" id="stock-w30">Disponible: 1/1 · Regalados: 0</div>
+              <div class="wish-tags" id="tags-w30"></div>
+            </div>
+            <div class="wish-price">3.780 Bs</div>
+          </div>
+        </div>
 
         <!-- Calculadora para dividir en grupo -->
         <div class="group-calc">
