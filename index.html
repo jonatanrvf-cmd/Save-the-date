@@ -2115,6 +2115,31 @@ const WISHES_PT = {
   w24: new Array("1.º Plancha a vapor vertical", "2.º Tabla compacta", "3.º Quitapelusas eléctrico"),
   w25: new Array("1.º Freidora de aire digital", "2.º Moldes de silicona", "3.º Pinzas y accesorios")
 };
+        const WISH_VARIANTS_PT = {
+  w2: ["1.º Para pratos", "2.º Para panelas queimadas", "3.º Para copos delicados"],
+  w3: ["1.º Ímãs de geladeira", "2.º Jogo de talheres", "3.º Kit de potes herméticos"],
+  w4: ["1.º Canecas XXL de café", "2.º Copos para suco", "3.º Copos altos para visitas"],
+  w5: ["1.º Gaveta de frutas", "2.º Bandeja de laticínios", "3.º Pote de snacks"],
+  w6: ["1.º Frigideira dos ovos", "2.º Frigideira para carnes", "3.º Frigideira para legumes"],
+  w7: ["1.º Panela de sopa grande", "2.º Panela de arroz", "3.º Caçarola para molhos"],
+  w8: ["1.º Chaleira elétrica", "2.º Garrafa térmica", "3.º Jogo de americanos"],
+  w9: ["1.º Temperos básicos", "2.º Ervas aromáticas", "3.º Pimentas secretas"],
+  w10: ["1.º Vol. I: Almoços sem fumaça", "2.º Vol. II: Sobremesas"],
+  w12: ["1.º Aroma baunilha", "2.º Aroma bosque", "3.º Aroma café fresco"],
+  w13: ["1.º Formas de gelo", "2.º Porta-copos", "3.º Cabides reforçados"],
+  w14: ["1.º Roupas brancas", "2.º Roupas coloridas", "3.º Peças delicadas"],
+  w15: ["1.º Localizador de chaves", "2.º Cesto de roupas", "3.º Lanterna de emergência"],
+  w16: ["1.º Para a sala", "2.º Para a varanda", "3.º Para a escrivaninha"],
+  w17: ["1.º Vol. I: Iniciante", "2.º Vol. II: Nível Master"],
+  w18: ["1.º Tábua de frios gigante", "2.º Taças de vinho", "3.º Balança de cozinha"],
+  w20: ["1.º Jogo para ela", "2.º Jogo para ele", "3.º Jogo para praia e piscina"],
+  w21: ["1.º Lençóis de algodão fresco", "2.º Lençóis de inverno", "3.º Travesseiros nuvem"],
+  w22: ["1.º Cafeteira espresso / filtro", "2.º Moedor de café", "3.º Kit canecas e café gourmet"],
+  w23: ["1.º Panela elétrica de arroz", "2.º Cozi-vapore de legumes", "3.º Panela multiuso"],
+  w24: ["1.º Passadeira a vapor vertical", "2.º Tábua compacta", "3.º Papa-bolinhas elétrico"],
+  w25: ["1.º Air Fryer digital", "2.º Formas de silicone", "3.º Pegadores e acessórios"]
+};
+
     let wishesState = {};
     let activeWishId = null;
     let activeWishName = "";
@@ -2284,23 +2309,36 @@ function selectWishVariant(btnEl, variantName) {
   }
 }
 function openClaimPanel(id, name, price) {
+  const isPt = (window.currentLang === 'pt');
   const maxUnits = getMaxUnits(id);
   const info = wishesState[id] || { names: [], locked: false };
   const namesArr = info.names || [];
   const given = namesArr.length;
 
   if (id !== "w1" && info.locked && !IS_ADMIN_NOVIOS) {
-    alert("🔒 Este regalo ya cuenta con depósito confirmado y está cerrado.");
+    alert(isPt
+      ? "🔒 Este presente já tem depósito confirmado e está fechado."
+      : "🔒 Este regalo ya cuenta con depósito confirmado y está cerrado.");
     return;
   }
 
   activeWishId = id;
-  activeWishName = name;
+  // Toma el nombre traducido si está en portugués
+  const displayTitle = (isPt && WISHES_PT[id] && WISHES_PT[id].title)
+    ? WISHES_PT[id].title.replace(/^[^\w\s"]+\s*/, "")
+    : name;
+  activeWishName = displayTitle;
   activeWishPrice = Number(price) || 0;
   selectedVariantText = "";
 
   document.getElementById("claim-selected-title").textContent =
-    (info.locked ? "🔒 [DEPÓSITO CONFIRMADO] " : "") + name + (activeWishPrice > 0 ? ` (${activeWishPrice} Bs)` : "");
+    (info.locked ? "🔒 [DEPÓSITO CONFIRMADO] " : "") + displayTitle + (activeWishPrice > 0 ? ` (${activeWishPrice} Bs)` : "");
+
+  // Asegura que el placeholder del nombre cambie según el idioma activo
+  const guestInput = document.getElementById("claim-guest-name");
+  if (guestInput) {
+    guestInput.placeholder = isPt ? "Seu nome (ex: Carlos Silva)" : "Tu nombre (ej: Carlos Pérez)";
+  }
 
   const variantInfoEl = document.getElementById("claim-variant-info");
   const optionsTabsEl = document.getElementById("claim-options-tabs");
@@ -2312,13 +2350,20 @@ function openClaimPanel(id, name, price) {
   if (retractListEl) {
     if (namesArr.length > 0) {
       retractListEl.style.display = "block";
-      let html = `<div style="font-size:0.76rem; font-weight:700; color:#5C6454; margin-bottom:0.35rem;">📋 ${info.locked ? "Regalo cerrado (depósito recibido):" : "Reservas actuales (esperando depósito):"}</div>`;
+      const headerTxt = info.locked
+        ? (isPt ? "Presente fechado (depósito recebido):" : "Regalo cerrado (depósito recibido):")
+        : (isPt ? "Reservas atuais (aguardando depósito):" : "Reservas actuales (esperando depósito):");
+      let html = `<div style="font-size:0.76rem; font-weight:700; color:#5C6454; margin-bottom:0.35rem;">📋 ${headerTxt}</div>`;
+
       namesArr.forEach((entry, idx) => {
+        const btnLabel = IS_ADMIN_NOVIOS
+          ? "🗑️ Liberar"
+          : (isPt ? "❌ Cancelar reserva" : "❌ Retractarme");
         html += `
           <div style="display:flex; justify-content:space-between; align-items:center; background:#f4f7f5; border:1px solid #d8e2dc; border-radius:8px; padding:0.35rem 0.6rem; margin-bottom:0.3rem; font-size:0.78rem;">
             <span>👤 ${entry}</span>
             <div style="display:flex; gap:0.3rem;">
-              ${!info.locked ? `<button type="button" onclick="retractWishClaim('${id}', ${idx})" style="background:#e63946; color:#fff; border:none; border-radius:6px; padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer;">${IS_ADMIN_NOVIOS ? "🗑️ Liberar" : "❌ Retractarme"}</button>` : ""}
+              ${!info.locked ? `<button type="button" onclick="retractWishClaim('${id}', ${idx})" style="background:#e63946; color:#fff; border:none; border-radius:6px; padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer;">${btnLabel}</button>` : ""}
             </div>
           </div>`;
       });
@@ -2339,16 +2384,21 @@ function openClaimPanel(id, name, price) {
 
   const isFullOrLocked = (id !== "w1" && (given >= maxUnits || info.locked));
 
-  // Renderizar pestañas de opciones si el regalo tiene variantes y aún hay cupos
+  // Renderizar pestañas de opciones en el idioma activo
   if (optionsTabsEl) {
-    const variantsList = WISH_VARIANTS[id];
+    const variantsList = (isPt && WISH_VARIANTS_PT[id]) ? WISH_VARIANTS_PT[id] : WISH_VARIANTS[id];
+    const esVariants = WISH_VARIANTS[id] || [];
+
     if (variantsList && variantsList.length > 0 && !isFullOrLocked) {
       optionsTabsEl.style.display = "flex";
-      optionsTabsEl.innerHTML = `<div style="width:100%; font-size:0.75rem; font-weight:700; color:#5C6454; margin-bottom:0.15rem;">Elige qué opción deseas regalar:</div>`;
+      const chooseTitle = isPt ? "Escolha qual opção deseja presentear:" : "Elige qué opción deseas regalar:";
+      optionsTabsEl.innerHTML = `<div style="width:100%; font-size:0.75rem; font-weight:700; color:#5C6454; margin-bottom:0.15rem;">${chooseTitle}</div>`;
 
-      variantsList.forEach((optText) => {
+      variantsList.forEach((optText, idx) => {
         const cleanOpt = optText.replace(/^\d+\.º\s*/, "");
-        const isTaken = namesArr.some(n => n.includes(cleanOpt));
+        const cleanEsOpt = (esVariants[idx] || "").replace(/^\d+\.º\s*/, "");
+        const isTaken = namesArr.some(n => n.includes(cleanOpt) || (cleanEsOpt && n.includes(cleanEsOpt)));
+
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "variant-tab-btn";
@@ -2371,26 +2421,30 @@ function openClaimPanel(id, name, price) {
   }
 
   if (id === "w1") {
-    variantInfoEl.textContent = "Aporte libre sin límite de participantes.";
+    variantInfoEl.textContent = isPt
+      ? "Contribuição livre sem limite de participantes."
+      : "Aporte libre sin límite de participantes.";
     modeSwitchEl.style.display = "none";
     splitBoxEl.classList.remove("visible");
   } else if (isFullOrLocked) {
     variantInfoEl.textContent = info.locked
-      ? "🔒 Regalo cerrado por depósito confirmado."
-      : "⏳ Cupos reservados. Si te equivocaste al elegir, puedes retractarte arriba.";
+      ? (isPt ? "🔒 Presente fechado por depósito confirmado." : "🔒 Regalo cerrado por depósito confirmado.")
+      : (isPt ? "⏳ Vagas reservadas. Se escolheu errado, pode cancelar sua reserva acima." : "⏳ Cupos reservados. Si te equivocaste al elegir, puedes retractarte arriba.");
     modeSwitchEl.style.display = "none";
     splitBoxEl.style.display = "none";
   } else {
     variantInfoEl.textContent = maxUnits === 1
-      ? "Regalo único (1 disponible)"
-      : `Quedan ${maxUnits - given} de ${maxUnits} disponibles`;
+      ? (isPt ? "Presente único (1 disponível)" : "Regalo único (1 disponible)")
+      : (isPt ? `Restam ${maxUnits - given} de ${maxUnits} disponíveis` : `Quedan ${maxUnits - given} de ${maxUnits} disponibles`);
     modeSwitchEl.style.display = "flex";
     document.getElementById("claim-split-people").value = 2;
     setClaimMode("solo");
   }
 
-  document.getElementById("claim-guest-name").style.display = isFullOrLocked ? "none" : "block";
-  document.getElementById("claim-guest-name").value = "";
+  if (guestInput) {
+    guestInput.style.display = isFullOrLocked ? "none" : "block";
+    guestInput.value = "";
+  }
   const saveBtn = document.getElementById("btn-save-claim");
   if (saveBtn) saveBtn.style.display = isFullOrLocked ? "none" : "inline-block";
 
@@ -2406,12 +2460,15 @@ function closeClaimPanel() {
 }
 
 function showThankYouBanner(guestName, wishName, contributionType) {
+  const isPt = (window.currentLang === 'pt');
   const banner = document.getElementById("thank-you-banner");
   const titleEl = document.getElementById("thank-you-title");
   const msgEl = document.getElementById("thank-you-msg");
 
-  titleEl.textContent = `💛 ¡Gracias, ${guestName}!`;
-  msgEl.innerHTML = `Melissa y Jonatan agradecen de corazón su reserva en <strong>"${wishName}"</strong> (${contributionType}). No olvides enviarnos tu comprobante por WhatsApp para confirmar tu regalo.`;
+  titleEl.textContent = isPt ? `💛 Muito obrigado, ${guestName}!` : `💛 ¡Gracias, ${guestName}!`;
+  msgEl.innerHTML = isPt
+    ? `Melissa e Jonatan agradecem de coração sua reserva em <strong>"${wishName}"</strong> (${contributionType}). Não se esqueça de nos enviar o comprovante pelo WhatsApp para confirmar seu presente.`
+    : `Melissa y Jonatan agradecen de corazón su reserva en <strong>"${wishName}"</strong> (${contributionType}). No olvides enviarnos tu comprobante por WhatsApp para confirmar tu regalo.`;
 
   banner.classList.add("active");
   banner.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -2422,9 +2479,12 @@ function closeThankYouBanner() {
 }
 
 async function saveWishClaim() {
+  const isPt = (window.currentLang === 'pt');
   const guestName = document.getElementById("claim-guest-name").value.trim();
   if (!guestName) {
-    alert("Por favor escribe tu nombre o los nombres del grupo.");
+    alert(isPt
+      ? "Por favor, escreva seu nome ou os nomes do grupo."
+      : "Por favor escribe tu nombre o los nombres del grupo.");
     return;
   }
 
@@ -2433,7 +2493,9 @@ async function saveWishClaim() {
   current.names = current.names || [];
 
   if (activeWishId !== "w1" && (current.locked || current.names.length >= maxUnits)) {
-    alert("Lo sentimos, este regalo ya está reservado o cerrado.");
+    alert(isPt
+      ? "Desculpe, este presente já está reservado ou fechado."
+      : "Lo sentimos, este regalo ya está reservado o cerrado.");
     renderWishBadges();
     closeClaimPanel();
     return;
@@ -2447,14 +2509,20 @@ async function saveWishClaim() {
   let labelToSave = guestName;
 
   if (savedWishId === "w1") {
-    contributionType = "aporte libre para detalles del hogar";
+    contributionType = isPt ? "contribuição livre para detalhes do lar" : "aporte libre para detalles del hogar";
   } else if (claimMode === "grupo") {
     const people = Math.max(2, parseInt(document.getElementById("claim-split-people").value, 10) || 2);
-    labelToSave = `${guestName} (en grupo de ${people}${chosenOption})`;
-    contributionType = `aporte grupal entre ${people} personas${chosenOption}`;
+    labelToSave = isPt
+      ? `${guestName} (em grupo de ${people}${chosenOption})`
+      : `${guestName} (en grupo de ${people}${chosenOption})`;
+        contributionType = isPt
+      ? `apoio em grupo entre ${people} pessoas${chosenOption}`
+      : `aporte grupal entre ${people} personas${chosenOption}`;
   } else {
     labelToSave = selectedVariantText ? `${guestName} (${selectedVariantText})` : guestName;
-    contributionType = `aporte individual${chosenOption}`;
+    contributionType = isPt
+      ? `apoio individual${chosenOption}`
+      : `aporte individual${chosenOption}`;
   }
 
   current.names.push(labelToSave);
@@ -2470,19 +2538,25 @@ async function saveWishClaim() {
     body: JSON.stringify(current)
   });
 }
-        async function retractWishClaim(id, index) {
+
+async function retractWishClaim(id, index) {
+  const isPt = (window.currentLang === 'pt');
   const info = wishesState[id];
   if (!info || !info.names || !info.names[index]) return;
 
   if (info.locked && !IS_ADMIN_NOVIOS) {
-    alert("🔒 Este regalo ya tiene depósito confirmado y no se puede anular.");
+    alert(isPt
+      ? "🔒 Este presente já tem depósito confirmado e não pode ser cancelado."
+      : "🔒 Este regalo ya tiene depósito confirmado y no se puede anular.");
     return;
   }
 
   const removedName = info.names[index];
   const msg = IS_ADMIN_NOVIOS
     ? `👑 Modo Administrador: ¿Liberar la reserva de "${removedName}" y devolver el cupo?`
-    : `¿Seguro que deseas retractarte y liberar tu reserva (${removedName})?`;
+    : (isPt
+      ? `Tem certeza de que deseja cancelar e liberar sua reserva (${removedName})?`
+      : `¿Seguro que deseas retractarte y liberar tu reserva (${removedName})?`);
 
   if (!confirm(msg)) return;
 
@@ -2498,9 +2572,10 @@ async function saveWishClaim() {
     body: JSON.stringify(info)
   });
 
-  alert("✅ Reserva anulada. El regalo vuelve a estar disponible.");
+  alert(isPt
+    ? "✅ Reserva cancelada. O presente está disponível novamente."
+    : "✅ Reserva anulada. El regalo vuelve a estar disponible.");
 }
-
 async function toggleDepositLock(id, lockState) {
   if (!IS_ADMIN_NOVIOS) return;
   const info = wishesState[id] || { names: [], locked: false };
