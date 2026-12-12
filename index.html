@@ -3718,6 +3718,47 @@ function iniciarFestejo() {
   }
   animar();
 }
+function abrirDressCode() {
+  const esPortugues = typeof esPt !== "undefined" && esPt;
+  document.getElementById("dc-titulo").textContent = esPortugues
+    ? "✦ Guia Dress Code: Passeio Completo / Cocktail ✦"
+    : "✦ Guía Dress Code: Cocktail ✦";
+  document.getElementById("dc-mujeres-t").textContent = esPortugues ? "👗 Mulheres" : "👗 Mujeres";
+  document.getElementById("dc-mujeres-d").innerHTML = esPortugues
+    ? "Vestido midi, curto elegante, macacão social ou conjunto refinado. Salto confortável. <em>(Evitar branco, marfim ou bege muito claro).</em>"
+    : "Vestido midi, corto elegante, enterizo (jumpsuit) o conjunto de dos piezas. Tacón cómodo o plataformas. <em>(Evitar blanco, marfil o beige muy claro).</em>";
+  document.getElementById("dc-hombres-t").textContent = esPortugues ? "👔 Homens" : "👔 Hombres";
+  document.getElementById("dc-hombres-d").innerHTML = esPortugues
+    ? "Terno esporte fino ou calça social com camisa e blazer. Gravata é opcional. <em>(Evitar jeans, tênis esportivos ou camisetas).</em>"
+    : "Traje semiformal o pantalón de vestir con camisa y blazer/saco. La corbata es opcional. <em>(Evitar jeans, zapatillas deportivas o poleras).</em>";
+  document.getElementById("dc-clima").textContent = esPortugues
+    ? "💡 Dica Cochabamba: Em janeiro a tarde é quente, mas esfria à noite. Traga um casaco leve!"
+    : "💡 Consejo Cochabamba: En enero la tarde es cálida, pero refresca de noche. ¡Trae un abrigo ligero!";
+  document.getElementById("dc-btn").textContent = esPortugues ? "Entendi!" : "¡Entendido!";
+
+  document.getElementById("modal-dress-code").style.display = "flex";
+}
+
+function cerrarDressCode() {
+  document.getElementById("modal-dress-code").style.display = "none";
+}
+
+// Inserta el botón automáticamente debajo de "Dress Code: Cocktail"
+window.addEventListener("DOMContentLoaded", () => {
+  const elementos = document.querySelectorAll("p, div, span");
+  for (const el of elementos) {
+    if (el.children.length <= 2 && el.textContent.includes("Dress Code:") && !document.getElementById("btn-ver-dress")) {
+      const btn = document.createElement("button");
+      btn.id = "btn-ver-dress";
+      btn.className = "btn-info-dress";
+      btn.type = "button";
+      btn.textContent = "ⓘ Ver guía de vestimenta";
+      btn.onclick = abrirDressCode;
+      el.insertAdjacentElement("afterend", btn);
+      break;
+    }
+  }
+});
 
 </script>
 <style>
@@ -3859,6 +3900,98 @@ function iniciarFestejo() {
       <h4 id="titulo-admin-disp">🎁 Disponibles (0)</h4>
       <ul id="lista-admin-disp"></ul>
     </div>
+  </div>
+</div>
+<style>
+.btn-info-dress {
+  display: inline-block;
+  margin-top: 6px;
+  background: transparent;
+  border: 1px solid #7E8A72;
+  color: #4E5645;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: 'Manrope', sans-serif;
+  transition: all 0.25s ease;
+}
+.btn-info-dress:hover {
+  background: #7E8A72;
+  color: #ffffff;
+}
+.dress-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(40, 45, 36, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 99998;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.dress-modal-card {
+  background: #FCFBF9;
+  border: 1px solid #E2ECE9;
+  border-radius: 18px;
+  max-width: 460px;
+  width: 100%;
+  padding: 28px 24px;
+  text-align: left;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  font-family: 'Manrope', sans-serif;
+  color: #4A4A4A;
+  animation: popUpGracias 0.3s ease-out;
+}
+.dress-modal-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  color: #4E5645;
+  margin: 0 0 10px 0;
+  text-align: center;
+}
+.dress-item {
+  background: #F5F1EA;
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.dress-item strong { color: #4E5645; display: block; margin-bottom: 3px; }
+.dress-tip {
+  font-size: 0.82rem;
+  color: #6B7561;
+  text-align: center;
+  margin: 12px 0 16px 0;
+  font-style: italic;
+}
+.btn-cerrar-dress {
+  width: 100%;
+  background: #7E8A72;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+</style>
+
+<div id="modal-dress-code" class="dress-modal-overlay" onclick="if(event.target===this) cerrarDressCode()">
+  <div class="dress-modal-card">
+    <h3 id="dc-titulo">✦ Guía Dress Code: Cocktail ✦</h3>
+    <div class="dress-item">
+      <strong id="dc-mujeres-t">👗 Mujeres</strong>
+      <span id="dc-mujeres-d">Vestido midi, corto elegante, enterizo (jumpsuit) o conjunto de dos piezas. Tacón cómodo o plataformas. <em>(Evitar blanco, marfil o beige muy claro).</em></span>
+    </div>
+    <div class="dress-item">
+      <strong id="dc-hombres-t">👔 Hombres</strong>
+      <span id="dc-hombres-d">Traje semiformal o pantalón de vestir con camisa y blazer/saco. La corbata es opcional. <em>(Evitar jeans, zapatillas deportivas o poleras).</em></span>
+    </div>
+    <p class="dress-tip" id="dc-clima">💡 Consejo Cochabamba: En enero la tarde es cálida, pero refresca de noche. ¡Trae un abrigo ligero!</p>
+    <button class="btn-cerrar-dress" id="dc-btn" onclick="cerrarDressCode()">¡Entendido!</button>
   </div>
 </div>
 
