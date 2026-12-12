@@ -1155,6 +1155,31 @@ body.admin-mode .wish-item {
   pointer-events: auto !important;
   cursor: pointer !important;
 }
+   /* Cartel de Excelente Elección */
+.badge-excelente {
+  display: inline-block;
+  background-color: #7c846c; /* El mismo verde oliva de tus botones activos */
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+  animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+ 
 </style>
 </head>
 <body>
@@ -1758,6 +1783,7 @@ body.admin-mode .wish-item {
     </div>
 
   </main>
+  
 
       <script>
     // 1. Función para cambiar entre pestañas y volver al inicio
@@ -2807,7 +2833,42 @@ async function toggleDepositLock(id, lockState) {
     if (target) target.classList.add('active');
   }
 }
-  
+ // Observador automático para mostrar "¡Excelente elección! 😊" al abrir un regalo
+document.addEventListener("DOMContentLoaded", () => {
+  // Selecciona el contenedor amarillo donde se abre el detalle del regalo
+  // (Si tu contenedor tiene un ID específico como #gift-detail-box, puedes ponerlo aquí)
+  const contenedorRegalo = document.querySelector('[style*="border"]') || document.body;
+
+  const mostrarMensajeEleccion = () => {
+    // Busca el recuadro abierto donde está el botón "Anotarme en este regalo" o el input de nombre
+    const cajasAbiertas = document.querySelectorAll("div");
+    cajasAbiertas.forEach((caja) => {
+      const tieneInputNombre = caja.querySelector('input[type="text"]');
+      const esVisible = caja.offsetParent !== null;
+
+      if (tieneInputNombre && esVisible && caja.innerText.includes("Quedan")) {
+        // Evitar duplicar el mensaje si ya existe
+        if (!caja.querySelector(".badge-excelente")) {
+          const badge = document.createElement("div");
+          badge.className = "badge-excelente";
+          
+          // Detecta si la página está en portugués o español
+          const esPortugues = document.documentElement.lang === "pt" || caja.innerText.includes("Restam");
+          badge.innerHTML = esPortugues ? "🎉 Excelente escolha! 😊" : "🎉 ¡Excelente elección! 😊";
+
+          // Lo inserta justo al principio del recuadro (arriba del título del regalo)
+          caja.insertBefore(badge, caja.firstChild);
+        }
+      }
+    });
+  };
+
+  // Se ejecuta cada vez que alguien hace clic en cualquier parte de la lista de regalos
+  document.addEventListener("click", () => {
+    setTimeout(mostrarMensajeEleccion, 50);
+  });
+});
+ 
 </script>
 
 </body>
