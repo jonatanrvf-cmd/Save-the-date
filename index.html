@@ -2034,13 +2034,13 @@ const IS_ADMIN_NOVIOS = new URLSearchParams(window.location.search).get("meliyjo
 
 if (IS_ADMIN_NOVIOS) {
   window.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.add("admin-mode"); // <-- AGREGA ESTA LÍNEA
     const adminBadge = document.createElement("div");
     adminBadge.innerHTML = "👑 <strong>Modo Administrador (Meli & Jona)</strong> · Puedes confirmar depósitos y liberar reservas";
     adminBadge.style.cssText = "background:#354f52; color:#fff; text-align:center; padding:8px 12px; font-size:0.8rem; position:sticky; top:0; z-index:9999; box-shadow:0 2px 6px rgba(0,0,0,0.2);";
     document.body.prepend(adminBadge);
   });
 }
-
 function openClaimPanel(id, name, price) {
   const maxUnits = getMaxUnits(id);
   const info = wishesState[id] || { names: [], locked: false };
