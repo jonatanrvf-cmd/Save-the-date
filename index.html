@@ -3532,8 +3532,191 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 120);
   });
 });
- 
+ let esperandoRegresoWhatsApp = false;
+let animacionActiva = false;
+let temporizadorGracias;
+
+// Detecta automáticamente cualquier clic hacia WhatsApp
+document.addEventListener("click", function(e) {
+  const enlace = e.target.closest("a");
+  if (enlace && (enlace.href.includes("wa.me") || enlace.href.includes("whatsapp.com"))) {
+    esperandoRegresoWhatsApp = true;
+  }
+});
+
+// Muestra el festejo cuando el invitado vuelve a la página
+document.addEventListener("visibilitychange", function() {
+  if (document.visibilityState === "visible" && esperandoRegresoWhatsApp) {
+    esperandoRegresoWhatsApp = false;
+    mostrarPantallaGracias();
+  }
+});
+
+function mostrarPantallaGracias() {
+  const esPortugues = typeof esPt !== "undefined" && esPt;
+  document.getElementById("titulo-gracias").textContent = esPortugues
+    ? "Muito obrigado pelo seu presente!"
+    : "¡Muchas gracias por tu regalo!";
+  document.getElementById("texto-gracias").textContent = esPortugues
+    ? "Para nós é muito especial contar com o seu carinho neste dia tão importante. Nos vemos no casamento!"
+    : "Para nosotros es muy especial contar con tu cariño en este día tan importante. ¡Nos vemos en la boda!";
+  document.getElementById("btn-gracias").textContent = esPortugues
+    ? "Continuar na página"
+    : "Continuar en la página";
+
+  document.getElementById("pantalla-gracias").style.display = "flex";
+  iniciarFestejo();
+
+  clearTimeout(temporizadorGracias);
+  temporizadorGracias = setTimeout(() => {
+    cerrarPantallaGracias();
+  }, 4500);
+}
+
+function cerrarPantallaGracias() {
+  document.getElementById("pantalla-gracias").style.display = "none";
+  animacionActiva = false;
+}
+
+function iniciarFestejo() {
+  const canvas = document.getElementById("canvas-festejo");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  animacionActiva = true;
+
+  const colores = ["#ff6b6b", "#ffd93d", "#6bcb77", "#4d96ff", "#ff9ff3", "#a8dadc"];
+  const particulas = [];
+
+  for (let i = 0; i < 65; i++) {
+    particulas.push({
+      tipo: "serpentina",
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: Math.random() * 8 + 5,
+      h: Math.random() * 14 + 6,
+      color: colores[Math.floor(Math.random() * colores.length)],
+      velY: Math.random() * 3 + 2,
+      velX: Math.random() * 2 - 1,
+      angulo: Math.random() * 360,
+      velAngulo: Math.random() * 6 - 3
+    });
+  }
+
+  for (let i = 0; i < 18; i++) {
+    particulas.push({
+      tipo: "globo",
+      x: Math.random() * canvas.width,
+      y: canvas.height + Math.random() * 300,
+      radio: Math.random() * 16 + 18,
+      color: colores[Math.floor(Math.random() * colores.length)],
+      velY: Math.random() * 2.5 + 2,
+      oscilacion: Math.random() * 0.05
+    });
+  }
+
+  function animar() {
+    if (!animacionActiva) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particulas.forEach(p => {
+      if (p.tipo === "serpentina") {
+        p.y += p.velY;
+        p.x += p.velX;
+        p.angulo += p.velAngulo;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angulo * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        if (p.y > canvas.height) p.y = -20;
+      } else if (p.tipo === "globo") {
+        p.y -= p.velY;
+        p.x += Math.sin(p.y * p.oscilacion) * 1.2;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + p.radio);
+        ctx.lineTo(p.x, p.y + p.radio + 35);
+        ctx.strokeStyle = "rgba(150, 150, 150, 0.6)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.radio * 0.85, p.radio, 0, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+    });
+
+    requestAnimationFrame(animar);
+  }
+  animar();
+}
+
 </script>
+<style>
+.gracias-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 252, 248, 0.96);
+  backdrop-filter: blur(6px);
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  animation: fadeInGracias 0.5s ease-out;
+}
+#canvas-festejo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.gracias-contenido {
+  position: relative;
+  z-index: 2;
+  max-width: 450px;
+  background: #ffffff;
+  padding: 35px 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  border: 2px solid #e2ece9;
+  animation: popUpGracias 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.gracias-icono { font-size: 3.5rem; margin-bottom: 10px; }
+.gracias-contenido h2 { color: #4a6b5d; font-size: 1.8rem; margin-bottom: 12px; }
+.gracias-contenido p { color: #555; font-size: 1.1rem; line-height: 1.5; margin-bottom: 20px; }
+.btn-cerrar-gracias {
+  background-color: #7a9e8e;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+@keyframes fadeInGracias { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popUpGracias {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+</style>
+
+<div id="pantalla-gracias" class="gracias-overlay" style="display: none;">
+  <canvas id="canvas-festejo"></canvas>
+  <div class="gracias-contenido">
+    <div class="gracias-icono">💖🥂</div>
+    <h2 id="titulo-gracias">¡Muchas gracias por tu regalo!</h2>
+    <p id="texto-gracias">Para nosotros es muy especial contar con tu cariño en este día tan importante. ¡Nos vemos en la boda!</p>
+    <button onclick="cerrarPantallaGracias()" id="btn-gracias" class="btn-cerrar-gracias">Continuar en la página</button>
+  </div>
+</div>
 
 </body>
 </html>
