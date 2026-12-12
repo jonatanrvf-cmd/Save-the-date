@@ -1759,17 +1759,17 @@ body.admin-mode .wish-item {
           </div>
         </div>
           </div>
+            <!-- Calculadora para dividir en grupo -->
+            <div class="group-calc">
+                <div style="display: none; font-weight: 500; font-size: 0.9rem;" id="grp-title">👥 ¿Regalan en grupo? Dividan...</div>
+                <div class="group-controls" style="display: none;">
+                    <label for="group-size" style="font-size: 0.85rem;" id="grp-label">Número de personas:</label>
+                    <input type="number" id="group-size" class="group-input" value="1" min="1" max="20" onchange="">
+                </div>
+                <div class="per-person-box" id="group-result" style="display: none;">Selecciona uno o más deseos arriba para calcular</div>
 
-        <!-- Calculadora para dividir en grupo -->
-        <div class="group-calc">
-          <div style="font-weight: 500; font-size: 0.9rem;" id="grp-title">👥 ¿Regalan en grupo? Dividan el monto:</div>
-          <div class="group-controls">
-            <label for="group-size" style="font-size: 0.85rem;" id="grp-label">Número de personas:</label>
-            <input type="number" id="group-size" class="group-input" value="1" min="1" max="20" onchange="recalcGroup()" oninput="recalcGroup()">
-          </div>
-          <div class="per-person-box" id="group-result">Selecciona uno o más deseos arriba para calcular</div>
-          
-             <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1rem;">
+                <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 0.5rem;">
+        
             <button type="button" class="btn" style="flex: 1; min-width: 210px;" onclick="sendWishWhatsApp('jona')" id="btn-wa-jona">
               💌 Avisar a Jonatan (Chile)
             </button>
@@ -3078,6 +3078,109 @@ document.addEventListener("DOMContentLoaded", () => {
     // Ignora si el clic fue dentro del mismo recuadro amarillo (ej. al escribir el nombre)
    if (e.target.closest(".badge-excelente") || e.target.closest(".btn-ver-mas-regalos") || e.target.tagName === "INPUT") return;
     setTimeout(actualizarCartel, 80);
+  });
+    // Calculadora grupal integrada dentro del recuadro amarillo al elegir "Regalar en grupo"
+  const gestionarCalculadoraGrupal = () => {
+    const inputs = Array.from(document.querySelectorAll('input[type="text"]'));
+    const inputVisible = inputs.find((inp) => inp.offsetParent !== null);
+    if (!inputVisible) return;
+
+    let cajaExacta = inputVisible.parentElement;
+    while (cajaExacta && cajaExacta !== document.body) {
+      if (cajaExacta.innerText.includes("Quedan") || cajaExacta.innerText.includes("Restam")) {
+        break;
+      }
+      cajaExacta = cajaExacta.parentElement;
+    }
+    if (!cajaExacta || cajaExacta === document.body) return;
+
+    // Detectar si está activo el botón de "Regalar en grupo" / "Presentear em grupo"
+    const botones = Array.from(cajaExacta.querySelectorAll("button"));
+    const btnGrupo = botones.find(
+      (b) => b.innerText.includes("grupo") || b.innerText.includes("Grupo")
+    );
+    if (!btnGrupo) return;
+
+    // Comprueba si el botón grupo tiene clase active o fondo oscuro (#7c846c / rgb(124, 132, 108))
+    const estiloBtn = window.getComputedStyle(btnGrupo);
+    const esModoGrupo =
+      btnGrupo.classList.contains("active") ||
+      estiloBtn.backgroundColor === "rgb(124, 132, 108)" ||
+      btnGrupo.style.backgroundColor.includes("7c846c");
+
+    let calcBox = cajaExacta.querySelector(".mini-calc-grupal");
+
+    if (!esModoGrupo) {
+      if (calcBox) calcBox.style.display = "none";
+      return;
+    }
+
+    // Extraer el precio en Bs desde el título del regalo (ej. "(360 Bs)")
+    const matchBs = cajaExacta.innerText.match(/\((\d+(?:[.,]\d+)?)\s*Bs\)/i);
+    const totalBs = matchBs ? parseFloat(matchBs[1].replace(",", ".")) : 0;
+
+    const esPt =
+      document.documentElement.lang === "pt" ||
+      cajaExacta.innerText.includes("Presentear em grupo");
+
+    if (!calcBox) {
+      calcBox = document.createElement("div");
+      calcBox.className = "mini-calc-grupal";
+      calcBox.style.cssText = `
+        background-color: #f9faf7;
+        border: 1.5px solid #cbd2be;
+        border-radius: 12px;
+        padding: 12px;
+        margin: 10px 0 12px 0;
+        font-size: 0.88rem;
+        color: #333;
+      `;
+
+      calcBox.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <label class="calc-label-personas" style="font-weight:bold; color:#5a624c;">
+            ${esPt ? "👥 Quantas pessoas vão dividir?" : "👥 ¿Entre cuántas personas dividen?"}
+          </label>
+          <input type="number" class="calc-input-personas" min="2" max="30" value="2"
+            style="width:65px; padding:5px 8px; border:1.5px solid #7c846c; border-radius:8px; font-weight:bold; text-align:center; font-size:0.95rem;">
+        </div>
+        <div class="calc-resultado" style="background:#ffffff; padding:8px 10px; border-radius:8px; border:1px dashed #7c846c; line-height:1.45;"></div>
+      `;
+
+      // Insertar justo encima del input del nombre
+      inputVisible.parentElement.insertBefore(calcBox, inputVisible);
+
+      // Recalcular cada vez que cambian el número de personas
+      calcBox.querySelector(".calc-input-personas").addEventListener("input", gestionarCalculadoraGrupal);
+    }
+
+    calcBox.style.display = "block";
+    calcBox.querySelector(".calc-label-personas").textContent = esPt
+      ? "👥 Quantas pessoas vão dividir?"
+      : "👥 ¿Entre cuántas personas dividen?";
+
+    const numPersonas = Math.max(2, parseInt(calcBox.querySelector(".calc-input-personas").value) || 2);
+    const resDiv = calcBox.querySelector(".calc-resultado");
+
+    if (totalBs > 0) {
+      const porPersonaBs = Math.ceil(totalBs / numPersonas);
+      const porPersonaClp = Math.round((porPersonaBs / 10) * 1150).toLocaleString("es-CL");
+      const porPersonaUsd = (porPersonaBs / 12).toFixed(1);
+      const porPersonaBrl = (porPersonaBs / 1.95).toFixed(1);
+
+      resDiv.innerHTML = esPt
+        ? `💡 Cada pessoa paga aprox.: <strong>${porPersonaBs} Bs</strong><br><span style="color:#666; font-size:0.8rem;">(≈ R$ ${porPersonaBrl} BRL • $${porPersonaClp} CLP • US$ ${porPersonaUsd})</span>`
+        : `💡 Cada persona aporta aprox.: <strong>${porPersonaBs} Bs</strong><br><span style="color:#666; font-size:0.8rem;">(≈ $${porPersonaClp} CLP • US$ ${porPersonaUsd} • R$ ${porPersonaBrl} BRL)</span>`;
+    } else {
+      resDiv.innerHTML = esPt
+        ? "💡 Selecione uma opção acima para calcular o valor por pessoa."
+        : "💡 Elige una opción arriba para calcular el monto por persona.";
+    }
+  };
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".mini-calc-grupal")) return;
+    setTimeout(gestionarCalculadoraGrupal, 100);
   });
 });
  
