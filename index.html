@@ -1215,6 +1215,10 @@ body.admin-mode .wish-item {
   75% { opacity: 1; }
   100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.7); }
 }
+    /* Evita que cualquier indicador flotante bloquee el clic en los regalos */
+#floating-gift-hint, .floating-hint, [id*="indicator"], [class*="indicator"] {
+  pointer-events: none !important;
+}
  
 </style>
 </head>
@@ -2848,8 +2852,10 @@ async function toggleDepositLock(id, lockState) {
       });
     }
 
-    // Ejecutar al cargar la página
-   document.addEventListener("DOMContentLoaded", () => {
+// Ejecutar al cargar la página
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof convertirMonedasEnLista === "function") convertirMonedasEnLista();
+
   let ultimoRegaloMostrado = "";
   let timer1 = null;
   let timer2 = null;
