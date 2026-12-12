@@ -2645,6 +2645,73 @@ if (IS_ADMIN_NOVIOS) {
     document.body.prepend(adminBadge);
   });
 }
+  function actualizarResumenAdmin() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("meliyjona2027") !== "1") return;
+
+  const panel = document.getElementById("panel-admin-resumen");
+  if (!panel) return;
+  panel.style.display = "block";
+
+  // Ubica el panel justo encima de las categorías de regalos si aún no está ahí
+  const contenedorRegalos = document.querySelector(".wish-item")?.parentElement;
+  if (contenedorRegalos && panel.nextElementSibling !== contenedorRegalos) {
+    contenedorRegalos.parentElement.insertBefore(panel, contenedorRegalos);
+  }
+
+  const ulPendientes = document.getElementById("lista-admin-pendientes");
+  const ulDados = document.getElementById("lista-admin-dados");
+  const ulDisp = document.getElementById("lista-admin-disp");
+
+  ulPendientes.innerHTML = "";
+  ulDados.innerHTML = "";
+  ulDisp.innerHTML = "";
+
+  let countPend = 0, countDados = 0, countDisp = 0;
+
+  document.querySelectorAll(".wish-item").forEach(item => {
+    const titulo = item.querySelector("h3, h4, .wish-title")?.textContent.trim() || item.innerText.split("\n")[0];
+    const textoCompleto = item.innerText;
+
+    // Ignora el aporte libre ilimitado
+    if (textoCompleto.includes("Ilimitado")) return;
+
+    // Lee los contadores actuales de la tarjeta (Disponibles: X/Y · Regalados: Z)
+    const matchDisp = textoCompleto.match(/Disponibles?:\s*(\d+)\s*\/\s*(\d+)/i);
+    const matchReg = textoCompleto.match(/Regalados?:\s*(\d+)/i);
+
+    const disponibles = matchDisp ? parseInt(matchDisp[1], 10) : 0;
+    const total = matchDisp ? parseInt(matchDisp[2], 10) : 0;
+    const regalados = matchReg ? parseInt(matchReg[1], 10) : 0;
+    const reservados = Math.max(0, total - disponibles - regalados);
+
+    if (reservados > 0 || textoCompleto.toLowerCase().includes("reservado") || textoCompleto.toLowerCase().includes("grupo activo")) {
+      countPend++;
+      ulPendientes.innerHTML += `<li><strong>${titulo}</strong> (${reservados} en curso)</li>`;
+    }
+    if (regalados > 0) {
+      countDados++;
+      ulDados.innerHTML += `<li><strong>${titulo}</strong> (${regalados}/${total} entregados)</li>`;
+    }
+    if (disponibles > 0) {
+      countDisp++;
+      ulDisp.innerHTML += `<li>${titulo} — <em>Quedan ${disponibles}/${total}</em></li>`;
+    }
+  });
+
+  document.getElementById("titulo-admin-pendientes").textContent = `⏳ Pendientes / En grupo (${countPend})`;
+  document.getElementById("titulo-admin-dados").textContent = `✅ Ya regalados (${countDados})`;
+  document.getElementById("titulo-admin-disp").textContent = `🎁 Disponibles (${countDisp})`;
+}
+
+// Ejecuta al cargar y actualiza automáticamente cada 3 segundos mientras estés en modo admin
+window.addEventListener("load", () => {
+  if (new URLSearchParams(window.location.search).get("meliyjona2027") === "1") {
+    setTimeout(actualizarResumenAdmin, 1200);
+    setInterval(actualizarResumenAdmin, 3000);
+  }
+});
+      
 let selectedVariantText = "";
 
 function selectWishVariant(btnEl, variantName) {
@@ -3715,6 +3782,83 @@ function iniciarFestejo() {
     <h2 id="titulo-gracias">¡Muchas gracias por tu regalo!</h2>
     <p id="texto-gracias">Para nosotros es muy especial contar con tu cariño en este día tan importante. ¡Nos vemos en la boda!</p>
     <button onclick="cerrarPantallaGracias()" id="btn-gracias" class="btn-cerrar-gracias">Continuar en la página</button>
+  </div>
+</div>
+<style>
+#panel-admin-resumen {
+  display: none;
+  background: #ffffff;
+  border: 2px solid #7E8A72;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 25px auto;
+  max-width: 850px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  text-align: left;
+  font-family: 'Manrope', sans-serif;
+}
+#panel-admin-resumen h3 {
+  color: #4E5645;
+  margin-top: 0;
+  border-bottom: 1px solid #e2ece9;
+  padding-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+.admin-col {
+  background: #F5F1EA;
+  padding: 14px;
+  border-radius: 12px;
+}
+.admin-col h4 {
+  margin: 0 0 10px 0;
+  font-size: 0.95rem;
+  color: #4E5645;
+}
+.admin-col ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.admin-col li { margin-bottom: 6px; line-height: 1.35; }
+.btn-refrescar-admin {
+  background: #7E8A72;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+</style>
+
+<div id="panel-admin-resumen">
+  <h3>
+    <span>👑 Control de Regalos (Modo Novios)</span>
+    <button class="btn-refrescar-admin" onclick="actualizarResumenAdmin()">🔄 Actualizar lista</button>
+  </h3>
+  <div class="admin-grid">
+    <div class="admin-col">
+      <h4 id="titulo-admin-pendientes">⏳ Pendientes / En grupo (0)</h4>
+      <ul id="lista-admin-pendientes"></ul>
+    </div>
+    <div class="admin-col">
+      <h4 id="titulo-admin-dados">✅ Ya regalados (0)</h4>
+      <ul id="lista-admin-dados"></ul>
+    </div>
+    <div class="admin-col">
+      <h4 id="titulo-admin-disp">🎁 Disponibles (0)</h4>
+      <ul id="lista-admin-disp"></ul>
+    </div>
   </div>
 </div>
 
