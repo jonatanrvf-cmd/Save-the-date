@@ -3719,7 +3719,7 @@ function iniciarFestejo() {
   animar();
 }
 function abrirDressCode() {
-  const esPortugues = typeof esPt !== "undefined" && esPt;
+    const esPortugues = document.documentElement.lang === "pt" || document.body.innerText.includes("Lista de desejos");
   document.getElementById("dc-titulo").textContent = esPortugues
     ? "✦ Guia Dress Code: Passeio Completo / Cocktail ✦"
     : "✦ Guía Dress Code: Cocktail ✦";
