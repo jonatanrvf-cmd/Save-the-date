@@ -1136,15 +1136,16 @@
             <div class="claim-split-result" id="claim-split-result">Total por persona: 0 Bs</div>
           </div>
 
+                   <!-- Lista de reservas (Invitados: Retractarse / Novios: Confirmar depósito o Liberar) -->
+          <div id="claim-retract-list" style="margin: 0.6rem 0; display: none;"></div>
+
           <input type="text" id="claim-guest-name" class="claim-input" placeholder="Tu nombre (ej: Carlos Pérez)">
-          <label class="lock-check-label">
-            <input type="checkbox" id="claim-lock-box">
-            <span>🔒 Cerrar / bloquear este regalo por completo</span>
-          </label>
-          <div style="display: flex; gap: 0.5rem;">
-            <button type="button" class="btn-action" style="padding: 0.45rem 1rem; font-size: 0.8rem;" onclick="saveWishClaim()">Guardar nombre</button>
+          
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+            <button type="button" class="btn-action" id="btn-save-claim" style="padding: 0.45rem 1rem; font-size: 0.8rem;" onclick="saveWishClaim()">Anotarme en este regalo</button>
             <button type="button" class="btn-action" style="padding: 0.45rem 1rem; font-size: 0.8rem; background: transparent; color: var(--texto-oscuro); border: 1px solid var(--verde-salvia);" onclick="closeClaimPanel()">Cancelar</button>
           </div>
+
         </div>
 <!-- MENÚ DE PESTAÑAS CON ÍCONO ARRIBA Y TÍTULO ABAJO -->
 <div class="wish-tabs-menu">
@@ -2025,134 +2026,242 @@
       document.getElementById("claim-split-result").textContent =
         `Aporte por persona: ${perPerson} Bs c/u (${activeWishPrice} Bs ÷ ${people})`;
     }
+// ============================================================
+// MODO ADMINISTRADOR EXCLUSIVO PARA MELISSA Y JONATAN
+// Entrar agregando ?meliyjona2027=1 al final de tu enlace web
+// ============================================================
+const IS_ADMIN_NOVIOS = new URLSearchParams(window.location.search).get("meliyjona2027") === "1";
 
-    function openClaimPanel(id, name, price) {
-      const maxUnits = getMaxUnits(id);
-      const info = wishesState[id] || { names: new Array(), locked: false };
-      const given = (info.names || new Array()).length;
-      const isClosed = (id !== "w1") && (info.locked || given >= maxUnits);
+if (IS_ADMIN_NOVIOS) {
+  window.addEventListener("DOMContentLoaded", () => {
+    const adminBadge = document.createElement("div");
+    adminBadge.innerHTML = "👑 <strong>Modo Administrador (Meli & Jona)</strong> · Puedes confirmar depósitos y liberar reservas";
+    adminBadge.style.cssText = "background:#354f52; color:#fff; text-align:center; padding:8px 12px; font-size:0.8rem; position:sticky; top:0; z-index:9999; box-shadow:0 2px 6px rgba(0,0,0,0.2);";
+    document.body.prepend(adminBadge);
+  });
+}
 
-      if (isClosed) {
-        alert("Este regalo ya se agotó. ¡Puedes elegir otro o sumarte al Fondo libre!");
-        return;
-      }
+function openClaimPanel(id, name, price) {
+  const maxUnits = getMaxUnits(id);
+  const info = wishesState[id] || { names: [], locked: false };
+  const namesArr = info.names || [];
+  const given = namesArr.length;
 
-      activeWishId = id;
-      activeWishName = name;
-      activeWishPrice = Number(price) || 0;
-      document.getElementById("claim-selected-title").textContent =
-        "Anotarse en: " + name + (activeWishPrice > 0 ? ` (${activeWishPrice} Bs)` : "");
+  // Si está bloqueado por depósito: los invitados no pueden entrar, pero los novios sí
+  if (id !== "w1" && info.locked && !IS_ADMIN_NOVIOS) {
+    alert("🔒 Este regalo ya cuenta con depósito confirmado y está cerrado.");
+    return;
+  }
 
-      const variantInfoEl = document.getElementById("claim-variant-info");
-      const modeSwitchEl = document.getElementById("claim-mode-switch");
-      const splitBoxEl = document.getElementById("claim-split-box");
+  activeWishId = id;
+  activeWishName = name;
+  activeWishPrice = Number(price) || 0;
+  document.getElementById("claim-selected-title").textContent =
+    (info.locked ? "🔒 [DEPÓSITO CONFIRMADO] " : "") + name + (activeWishPrice > 0 ? ` (${activeWishPrice} Bs)` : "");
 
-      if (id === "w1") {
-        variantInfoEl.textContent = "Aporte libre sin límite de participantes.";
-        modeSwitchEl.style.display = "none";
-        splitBoxEl.classList.remove("visible");
-      } else {
-        const nextVariant = (WISH_VARIANTS[id] && WISH_VARIANTS[id][given])
-          ? ` — Te corresponde: ${WISH_VARIANTS[id][given]}`
-          : "";
-        variantInfoEl.textContent = maxUnits === 1
-          ? `Regalo único (1 disponible)${nextVariant}`
-          : `Unidad #${given + 1} de ${maxUnits} (quedan ${maxUnits - given} disponibles)${nextVariant}`;
-        modeSwitchEl.style.display = "flex";
-        document.getElementById("claim-split-people").value = 2;
-        setClaimMode("solo");
-      }
+  const variantInfoEl = document.getElementById("claim-variant-info");
+  const modeSwitchEl = document.getElementById("claim-mode-switch");
+  const splitBoxEl = document.getElementById("claim-split-box");
+  const retractListEl = document.getElementById("claim-retract-list");
 
-      document.getElementById("claim-guest-name").value = "";
-      document.getElementById("claim-lock-box").checked = false;
-      document.getElementById("claim-lock-box").parentElement.style.display = (id === "w1") ? "none" : "flex";
-      document.getElementById("claim-panel").classList.add("active");
-      document.getElementById("claim-panel").scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+  // Mostrar lista de reservas actuales con botones de acción
+  if (retractListEl) {
+    if (namesArr.length > 0) {
+      retractListEl.style.display = "block";
+      let html = `<div style="font-size:0.76rem; font-weight:700; color:#5C6454; margin-bottom:0.35rem;">📋 ${info.locked ? "Regalo cerrado (depósito recibido):" : "Reservas actuales (esperando depósito):"}</div>`;
+      
+      namesArr.forEach((entry, idx) => {
+        html += `
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#f4f7f5; border:1px solid #d8e2dc; border-radius:8px; padding:0.35rem 0.6rem; margin-bottom:0.3rem; font-size:0.78rem;">
+            <span>👤 ${entry}</span>
+            <div style="display:flex; gap:0.3rem;">
+              ${!info.locked ? `<button type="button" onclick="retractWishClaim('${id}', ${idx})" style="background:#e63946; color:#fff; border:none; border-radius:6px; padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer;">${IS_ADMIN_NOVIOS ? "🗑️ Liberar" : "❌ Retractarme"}</button>` : ""}
+            </div>
+          </div>`;
+      });
 
-    function closeClaimPanel() {
-      document.getElementById("claim-panel").classList.remove("active");
-      activeWishId = null;
-      activeWishName = "";
-      activeWishPrice = 0;
-    }
-
-    function showThankYouBanner(guestName, wishName, contributionType) {
-      const banner = document.getElementById("thank-you-banner");
-      const titleEl = document.getElementById("thank-you-title");
-      const msgEl = document.getElementById("thank-you-msg");
-
-      titleEl.textContent = `💛 ¡Gracias, ${guestName}!`;
-      titleEl.textContent = `💛 ¡Gracias, ${guestName}!`;
-      msgEl.innerHTML = `Melissa y Jonatan agradecen de corazón su aporte en <strong>"${wishName}"</strong> (${contributionType}) para comenzar esta nueva etapa juntos.`;
-
-      banner.classList.add("active");
-      banner.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    function closeThankYouBanner() {
-      document.getElementById("thank-you-banner").classList.remove("active");
-    }
-
-    async function saveWishClaim() {
-      const guestName = document.getElementById("claim-guest-name").value.trim();
-      const shouldLock = document.getElementById("claim-lock-box").checked;
-      if (!guestName) {
-        alert("Por favor escribe tu nombre o los nombres del grupo.");
-        return;
-      }
-
-      const maxUnits = getMaxUnits(activeWishId);
-      const current = wishesState[activeWishId] || { names: new Array(), locked: false };
-      current.names = current.names || new Array();
-
-      if (activeWishId !== "w1" && current.names.length >= maxUnits) {
-        alert("Lo sentimos, este regalo acaba de agotarse.");
-        renderWishBadges();
-        closeClaimPanel();
-        return;
-      }
-
-      const assignedIdx = current.names.length;
-      const savedWishId = activeWishId;
-      const savedWishName = activeWishName;
-
-      let contributionType = "";
-      let labelToSave = guestName;
-
-      if (savedWishId === "w1") {
-        contributionType = "aporte libre para detalles del hogar";
-      } else {
-        const variantText = (WISH_VARIANTS[savedWishId] && WISH_VARIANTS[savedWishId][assignedIdx])
-          ? WISH_VARIANTS[savedWishId][assignedIdx].replace(/^\d+\.º\s*/, "")
-          : (maxUnits > 1 ? `unidad ${assignedIdx + 1} de ${maxUnits}` : "regalo completo");
-
-        if (claimMode === "grupo") {
-          const people = Math.max(2, parseInt(document.getElementById("claim-split-people").value, 10) || 2);
-          labelToSave = `${guestName} (en grupo de ${people})`;
-          contributionType = `aporte grupal entre ${people} personas · ${variantText}`;
+      // Botón exclusivo para ustedes (Novios): Confirmar depósito o Reabrir
+      if (IS_ADMIN_NOVIOS && id !== "w1") {
+        if (!info.locked) {
+          html += `<button type="button" onclick="toggleDepositLock('${id}', true)" style="width:100%; margin-top:0.35rem; background:#2d6a4f; color:#fff; border:none; border-radius:8px; padding:0.5rem; font-size:0.78rem; font-weight:700; cursor:pointer;">🔒 Confirmar depósito recibido y CERRAR regalo</button>`;
         } else {
-          contributionType = `aporte individual · ${variantText}`;
+          html += `<button type="button" onclick="toggleDepositLock('${id}', false)" style="width:100%; margin-top:0.35rem; background:#e76f51; color:#fff; border:none; border-radius:8px; padding:0.5rem; font-size:0.78rem; font-weight:700; cursor:pointer;">🔓 Reabrir regalo (Quitar bloqueo de depósito)</button>`;
         }
       }
 
-      current.names.push(labelToSave);
-      if (savedWishId !== "w1" && (shouldLock || current.names.length >= maxUnits)) {
-        current.locked = true;
-      }
-      wishesState[savedWishId] = current;
-
-      renderWishBadges();
-      closeClaimPanel();
-      showThankYouBanner(guestName, savedWishName, contributionType);
-
-      await fetch(`${FIREBASE_DB_URL}/deseos/${savedWishId}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(current)
-      });
+      retractListEl.innerHTML = html;
+    } else {
+      retractListEl.style.display = "none";
+      retractListEl.innerHTML = "";
     }
+  }
 
+  const isFullOrLocked = (id !== "w1" && (given >= maxUnits || info.locked));
+
+  if (id === "w1") {
+    variantInfoEl.textContent = "Aporte libre sin límite de participantes.";
+    modeSwitchEl.style.display = "none";
+    splitBoxEl.classList.remove("visible");
+  } else if (isFullOrLocked) {
+    variantInfoEl.textContent = info.locked
+      ? "🔒 Regalo cerrado por depósito confirmado."
+      : "⏳ Cupos reservados. Si te equivocaste al elegir, puedes retractarte arriba.";
+    modeSwitchEl.style.display = "none";
+    splitBoxEl.style.display = "none";
+  } else {
+    const nextVariant = (WISH_VARIANTS[id] && WISH_VARIANTS[id][given])
+      ? ` · Te corresponde: ${WISH_VARIANTS[id][given]}`
+      : "";
+    variantInfoEl.textContent = maxUnits === 1
+      ? `Regalo único (1 disponible)${nextVariant}`
+      : `Unidad #${given + 1} de ${maxUnits} (quedan ${maxUnits - given} disponibles)${nextVariant}`;
+    modeSwitchEl.style.display = "flex";
+    document.getElementById("claim-split-people").value = 2;
+    setClaimMode("solo");
+  }
+
+  document.getElementById("claim-guest-name").style.display = isFullOrLocked ? "none" : "block";
+  document.getElementById("claim-guest-name").value = "";
+  const saveBtn = document.getElementById("btn-save-claim");
+  if (saveBtn) saveBtn.style.display = isFullOrLocked ? "none" : "inline-block";
+
+  document.getElementById("claim-panel").classList.add("active");
+  document.getElementById("claim-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function closeClaimPanel() {
+  document.getElementById("claim-panel").classList.remove("active");
+  activeWishId = null;
+  activeWishName = "";
+  activeWishPrice = 0;
+}
+
+function showThankYouBanner(guestName, wishName, contributionType) {
+  const banner = document.getElementById("thank-you-banner");
+  const titleEl = document.getElementById("thank-you-title");
+  const msgEl = document.getElementById("thank-you-msg");
+
+  titleEl.textContent = `💛 ¡Gracias, ${guestName}!`;
+  msgEl.innerHTML = `Melissa y Jonatan agradecen de corazón su reserva en <strong>"${wishName}"</strong> (${contributionType}). No olvides enviarnos tu comprobante por WhatsApp para confirmar tu regalo.`;
+
+  banner.classList.add("active");
+  banner.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function closeThankYouBanner() {
+  document.getElementById("thank-you-banner").classList.remove("active");
+}
+
+async function saveWishClaim() {
+  const guestName = document.getElementById("claim-guest-name").value.trim();
+  if (!guestName) {
+    alert("Por favor escribe tu nombre o los nombres del grupo.");
+    return;
+  }
+
+  const maxUnits = getMaxUnits(activeWishId);
+  const current = wishesState[activeWishId] || { names: [], locked: false };
+  current.names = current.names || [];
+
+  if (activeWishId !== "w1" && (current.locked || current.names.length >= maxUnits)) {
+    alert("Lo sentimos, este regalo ya está reservado o cerrado.");
+    renderWishBadges();
+    closeClaimPanel();
+    return;
+  }
+
+  const assignedIdx = current.names.length;
+  const savedWishId = activeWishId;
+  const savedWishName = activeWishName;
+
+  let contributionType = "";
+  let labelToSave = guestName;
+
+  if (savedWishId === "w1") {
+    contributionType = "aporte libre para detalles del hogar";
+  } else {
+    const variantText = (WISH_VARIANTS[savedWishId] && WISH_VARIANTS[savedWishId][assignedIdx])
+      ? WISH_VARIANTS[savedWishId][assignedIdx].replace(/^\d+\.º\s*/, "")
+      : (maxUnits > 1 ? `unidad ${assignedIdx + 1} de ${maxUnits}` : "regalo completo");
+
+    if (claimMode === "grupo") {
+      const people = Math.max(2, parseInt(document.getElementById("claim-split-people").value, 10) || 2);
+      labelToSave = `${guestName} (en grupo de ${people})`;
+      contributionType = `aporte grupal entre ${people} personas · ${variantText}`;
+    } else {
+      contributionType = `aporte individual · ${variantText}`;
+    }
+  }
+
+  current.names.push(labelToSave);
+  wishesState[savedWishId] = current;
+
+  renderWishBadges();
+  closeClaimPanel();
+  showThankYouBanner(guestName, savedWishName, contributionType);
+
+  await fetch(`${FIREBASE_DB_URL}/deseos/${savedWishId}.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(current)
+  });
+}
+
+async function retractWishClaim(id, index) {
+  const info = wishesState[id];
+  if (!info || !info.names || !info.names[index]) return;
+
+  if (info.locked && !IS_ADMIN_NOVIOS) {
+    alert("🔒 Este regalo ya tiene depósito confirmado y no se puede anular.");
+    return;
+  }
+
+  const removedName = info.names[index];
+  const msg = IS_ADMIN_NOVIOS
+    ? `👑 Modo Administrador: ¿Liberar la reserva de "${removedName}" y devolver el cupo?`
+    : `¿Seguro que deseas retractarte y liberar tu reserva (${removedName})?`;
+
+  if (!confirm(msg)) return;
+
+  info.names.splice(index, 1);
+  wishesState[id] = info;
+
+  renderWishBadges();
+  closeClaimPanel();
+
+  await fetch(`${FIREBASE_DB_URL}/deseos/${id}.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(info)
+  });
+
+  alert("✅ Reserva anulada. El regalo vuelve a estar disponible.");
+}
+
+async function toggleDepositLock(id, lockState) {
+  if (!IS_ADMIN_NOVIOS) return;
+  const info = wishesState[id] || { names: [], locked: false };
+
+  const msg = lockState
+    ? "🔒 ¿Confirmas que ya recibiste el depósito en tu cuenta? El regalo quedará cerrado definitivamente para otros invitados."
+    : "🔓 ¿Seguro que deseas reabrir este regalo para que otros invitados puedan elegirlo?";
+
+  if (!confirm(msg)) return;
+
+  info.locked = lockState;
+  wishesState[id] = info;
+
+  renderWishBadges();
+  closeClaimPanel();
+
+  await fetch(`${FIREBASE_DB_URL}/deseos/${id}.json`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(info)
+  });
+
+  alert(lockState ? "🔒 ¡Depósito confirmado y regalo cerrado!" : "🔓 Regalo reabierto.");
+}
     loadWishesFromDB();
     setInterval(loadWishesFromDB, 15000);
      function filterWishCategory(event, groupId) {
