@@ -1155,7 +1155,7 @@ body.admin-mode .wish-item {
   pointer-events: auto !important;
   cursor: pointer !important;
 }
- /* Cartel de Excelente Elección con barra de carga amarilla */
+/* Cartel de Excelente Elección */
 .badge-excelente {
   position: relative;
   display: inline-block;
@@ -1170,10 +1170,10 @@ body.admin-mode .wish-item {
   overflow: hidden;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
   z-index: 1;
-  animation: popIn 0.25s ease-out;
+  animation: popIn 0.3s ease-out;
 }
 
-/* Relleno amarillo que carga rápido (0.45s) */
+/* Relleno amarillo en 3 tiempos (duración total: 1.5 segundos) */
 .badge-excelente::before {
   content: "";
   position: absolute;
@@ -1183,12 +1183,16 @@ body.admin-mode .wish-item {
   width: 0%;
   background: linear-gradient(90deg, #ffe082, #ffca28);
   z-index: -1;
-  animation: cargarAmarillo 0.45s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation: cargarEnTresTiempos 1.5s ease-in-out forwards;
 }
 
-@keyframes cargarAmarillo {
-  0% { width: 0%; }
-  100% { width: 100%; }
+@keyframes cargarEnTresTiempos {
+  0%   { width: 0%; }
+  25%  { width: 35%; } /* Tiempo 1 */
+  40%  { width: 35%; } /* Pausa 1 */
+  65%  { width: 70%; } /* Tiempo 2 */
+  80%  { width: 70%; } /* Pausa 2 */
+  100% { width: 100%; } /* Tiempo 3 (lleno) */
 }
 
 @keyframes popIn {
@@ -1196,15 +1200,15 @@ body.admin-mode .wish-item {
   100% { opacity: 1; transform: scale(1); }
 }
 
-/* Partículas de serpentina */
+/* Serpentinas más lentas y visibles (1.4 segundos) */
 .serpentina-particula {
   position: fixed;
-  width: 8px;
-  height: 5px;
+  width: 9px;
+  height: 6px;
   border-radius: 2px;
   pointer-events: none;
   z-index: 9999;
-  animation: explotarSerpentina 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: explotarSerpentina 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes explotarSerpentina {
@@ -1212,9 +1216,12 @@ body.admin-mode .wish-item {
     opacity: 1;
     transform: translate(0, 0) rotate(0deg) scale(1);
   }
+  75% {
+    opacity: 1;
+  }
   100% {
     opacity: 0;
-    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6);
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.7);
   }
 }
  
@@ -2851,46 +2858,26 @@ async function toggleDepositLock(id, lockState) {
     }
 
     // Ejecutar al cargar la página
-    document.addEventListener('DOMContentLoaded', convertirMonedasEnLista);
+   document.addEventListener("DOMContentLoaded", () => {
+  let ultimoRegaloMostrado = "";
 
-    function filterWishCategory(event, groupId) {
-  const groups = document.querySelectorAll('.wish-group');
-  const buttons = document.querySelectorAll('.wish-tab-btn');
-  // Mostrar la flechita roja de los regalos al elegir una categoría
-  document.querySelectorAll('.indicador-regalo').forEach(function(el) {
-    el.style.display = 'inline-flex';
-  });
-  buttons.forEach(btn => btn.classList.remove('active'));
-  event.currentTarget.classList.add('active');
-
-  if (groupId === 'grupo-todos') {
-    groups.forEach(group => group.classList.add('active'));
-  } else {
-    groups.forEach(group => group.classList.remove('active'));
-    const target = document.getElementById(groupId);
-    if (target) target.classList.add('active');
-  }
-}
-document.addEventListener("DOMContentLoaded", () => {
-  // Función que dispara las serpentinas desde el cartel
   const lanzarSerpentinas = (elemento) => {
     const rect = elemento.getBoundingClientRect();
     const centroX = rect.left + rect.width / 2;
     const centroY = rect.top + rect.height / 2;
     const colores = ["#ff5252", "#ffca28", "#4caf50", "#40c4ff", "#e040fb", "#ff6e40"];
 
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 22; i++) {
       const confeti = document.createElement("div");
       confeti.className = "serpentina-particula";
       confeti.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
       confeti.style.left = `${centroX}px`;
       confeti.style.top = `${centroY}px`;
 
-      // Dirección y rotación aleatoria hacia afuera
       const angulo = Math.random() * Math.PI * 2;
-      const distancia = 45 + Math.random() * 65;
+      const distancia = 55 + Math.random() * 75;
       const dx = Math.cos(angulo) * distancia;
-      const dy = Math.sin(angulo) * distancia - 15;
+      const dy = Math.sin(angulo) * distancia - 20;
       const rot = (Math.random() - 0.5) * 720;
 
       confeti.style.setProperty("--dx", `${dx}px`);
@@ -2898,31 +2885,56 @@ document.addEventListener("DOMContentLoaded", () => {
       confeti.style.setProperty("--rot", `${rot}deg`);
 
       document.body.appendChild(confeti);
-      setTimeout(() => confeti.remove(), 850);
+      setTimeout(() => confeti.remove(), 1450);
     }
   };
 
   const mostrarMensajeEleccion = () => {
-    const cajasAbiertas = document.querySelectorAll("div");
-    cajasAbiertas.forEach((caja) => {
+    const todasLasCajas = Array.from(document.querySelectorAll("div"));
+
+    const candidatas = todasLasCajas.filter((caja) => {
       const tieneInputNombre = caja.querySelector('input[type="text"]');
       const esVisible = caja.offsetParent !== null;
-
-      if (tieneInputNombre && esVisible && (caja.innerText.includes("Quedan") || caja.innerText.includes("Restam"))) {
-        if (!caja.querySelector(".badge-excelente")) {
-          const badge = document.createElement("div");
-          badge.className = "badge-excelente";
-
-          const esPortugues = document.documentElement.lang === "pt" || caja.innerText.includes("Restam");
-          badge.innerHTML = esPortugues ? "🎉 Excelente escolha! 😊" : "🎉 ¡Excelente elección! 😊";
-
-          caja.insertBefore(badge, caja.firstChild);
-
-          // Lanza las serpentinas justo cuando termina de llenarse la barra amarilla (450ms)
-          setTimeout(() => lanzarSerpentinas(badge), 450);
-        }
-      }
+      const tieneTextoStock = caja.innerText.includes("Quedan") || caja.innerText.includes("Restam");
+      return tieneInputNombre && esVisible && tieneTextoStock;
     });
+
+    const cajaExacta = candidatas.find(
+      (caja) => !candidatas.some((otra) => caja !== otra && caja.contains(otra))
+    );
+
+    if (cajaExacta) {
+      // Detecta si es español o portugués
+      const esPortugues = document.documentElement.lang === "pt" || cajaExacta.innerText.includes("Restam");
+      const textoCorrecto = esPortugues ? "🎉 Excelente escolha! 😊" : "🎉 ¡Excelente elección! 😊";
+
+      // Identifica qué regalo está abierto actualmente por su título
+      const tituloEl = cajaExacta.querySelector("h3, h4, strong, b") || cajaExacta;
+      const nombreRegaloActual = tituloEl.innerText.trim().slice(0, 40);
+
+      let badge = cajaExacta.querySelector(".badge-excelente");
+
+      // Si no existe o si el invitado eligió un regalo nuevo, reinicia la animación
+      if (!badge || ultimoRegaloMostrado !== nombreRegaloActual) {
+        if (badge) badge.remove();
+        ultimoRegaloMostrado = nombreRegaloActual;
+
+        badge = document.createElement("div");
+        badge.className = "badge-excelente";
+        badge.innerHTML = textoCorrecto;
+        cajaExacta.insertBefore(badge, cajaExacta.firstChild);
+
+        // 1.ª tanda de serpentinas al llenarse la barra (1.5s)
+        setTimeout(() => lanzarSerpentinas(badge), 1500);
+        // 2.ª tanda de serpentinas (2.1s)
+        setTimeout(() => lanzarSerpentinas(badge), 2100);
+      } else if (badge.innerHTML !== textoCorrecto) {
+        // Si cambian de idioma con el mismo regalo abierto, traduce al instante
+        badge.innerHTML = textoCorrecto;
+      }
+    } else {
+      ultimoRegaloMostrado = "";
+    }
   };
 
   document.addEventListener("click", () => {
