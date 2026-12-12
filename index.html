@@ -1756,11 +1756,12 @@ body.admin-mode .wish-item {
       if (el) {
         if (isHtml) el.innerHTML = val;
         else el.textContent = val;
-      }
-    }
+        }
+  }
 
-     {
-      const t = translations[lang];
+  function setLanguage(lang)
+  {
+    const t = translations[lang];
       setText('t-deseos', t.tDeseos);
       setText('t-prog', t.tProg);
       setText('t-viaje', t.tViaje);
