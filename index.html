@@ -1148,7 +1148,7 @@ body.admin-mode .wish-item {
           
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
             <button type="button" class="btn-action" id="btn-save-claim" style="padding: 0.45rem 1rem; font-size: 0.8rem;" onclick="saveWishClaim()">Anotarme en este regalo</button>
-            <button type="button" class="btn-action" style="padding: 0.45rem 1rem; font-size: 0.8rem; background: transparent; color: var(--texto-oscuro); border: 1px solid var(--verde-salvia);" onclick="closeClaimPanel()">Cancelar</button>
+            <button type="button" class="btn-action" id="btn-cancel-claim" style="padding: 0.45rem 1rem; font-size: 0.8rem; background: transparent; color: var(--texto-oscuro); border: 1px solid var(--verde-salvia);" onclick="closeClaimPanel()">Cancelar</button>
           </div>
 
         </div>
@@ -1156,40 +1156,39 @@ body.admin-mode .wish-item {
 <div class="wish-tabs-menu">
   <button type="button" class="wish-tab-btn active" onclick="filterWishCategory(event, 'grupo-1')">
     <span class="tab-icon">✨</span>
-    <span class="tab-label">Aporte Libre</span>
+    <span class="tab-label" id="tab-lbl-1">Aporte Libre</span>
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-2')">
     <span class="tab-icon">🍳</span>
-    <span class="tab-label">Cocina</span>
+    <span class="tab-label" id="tab-lbl-2">Cocina</span>
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-3')">
     <span class="tab-icon">🏡</span>
-    <span class="tab-label">Orden y Casa</span>
+    <span class="tab-label" id="tab-lbl-3">Orden y Casa</span>
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-4')">
     <span class="tab-icon">🛌</span>
-    <span class="tab-label">Dormitorio</span>
+    <span class="tab-label" id="tab-lbl-4">Dormitorio</span>
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-5')">
     <span class="tab-icon">⚡</span>
-    <span class="tab-label">Electro</span>
+    <span class="tab-label" id="tab-lbl-5">Electro</span>
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-6')">
     <span class="tab-icon">🌟</span>
-    <span class="tab-label">Los Grandes</span>
+    <span class="tab-label" id="tab-lbl-6">Los Grandes</span>
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-todos')">
     <span class="tab-icon">📋</span>
-    <span class="tab-label">Ver todos</span>
+    <span class="tab-label" id="tab-lbl-all">Ver todos</span>
   </button>
 </div>
-
         <div class="wish-grid" id="wish-list-container">
           <div id="grupo-1" class="wish-group active">
 
@@ -1759,7 +1758,7 @@ body.admin-mode .wish-item {
       }
     }
 
-    function setLanguage(lang) {
+     {
       const t = translations[lang];
       setText('t-deseos', t.tDeseos);
       setText('t-prog', t.tProg);
@@ -1810,7 +1809,24 @@ body.admin-mode .wish-item {
       setText('back-1', t.back);
       setText('back-2', t.back);
       setText('back-3', t.back);
+  // Traducción de las pestañas de categorías y controles nuevos
+  const isPt = (lang === 'pt');
+  setText('tab-lbl-1', isPt ? 'Contribuição Livre' : 'Aporte Libre');
+  setText('tab-lbl-2', isPt ? 'Cozinha' : 'Cocina');
+  setText('tab-lbl-3', isPt ? 'Ordem e Casa' : 'Orden y Casa');
+  setText('tab-lbl-4', isPt ? 'Quarto e Banho' : 'Dormitorio');
+  setText('tab-lbl-5', isPt ? 'Eletro' : 'Electro');
+  setText('tab-lbl-6', isPt ? 'Os Grandes' : 'Los Grandes');
+  setText('tab-lbl-all', isPt ? 'Ver todos' : 'Ver todos');
+  setText('btn-save-claim', isPt ? 'Reservar este presente' : 'Anotarme en este regalo');
+  setText('btn-cancel-claim', isPt ? 'Cancelar' : 'Cancelar');
+  setText('btn-mode-solo', isPt ? '🙋‍♂️ Presentear sozinho' : '🙋‍♂️ Regalar solo');
+  setText('btn-mode-grupo', isPt ? '👥 Presentear em grupo' : '👥 Regalar en grupo');
 
+  const guestInput = document.getElementById('claim-guest-name');
+  if (guestInput) {
+    guestInput.placeholder = isPt ? 'Seu nome (ex: Carlos Silva)' : 'Tu nombre (ej: Carlos Pérez)';
+  }
       document.getElementById('btn-es').classList.toggle('active', lang === 'es');
       document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
       document.documentElement.lang = lang;
