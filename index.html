@@ -2942,36 +2942,77 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Toma el texto del título sin incluir el propio badge
-    const clon = cajaExacta.cloneNode(true);
+       const clon = cajaExacta.cloneNode(true);
     const badgeClon = clon.querySelector(".badge-excelente");
     if (badgeClon) badgeClon.remove();
+    const btnClon = clon.querySelector(".btn-ver-mas-regalos");
+    if (btnClon) btnClon.remove();
     const nombreRegaloActual = clon.innerText.trim().split("\n")[0].slice(0, 45);
 
     let badge = cajaExacta.querySelector(".badge-excelente");
 
     if (!badge || ultimoRegaloMostrado !== nombreRegaloActual) {
       if (badge) badge.remove();
+      const btnVolverAnterior = cajaExacta.querySelector(".btn-ver-mas-regalos");
+      if (btnVolverAnterior) btnVolverAnterior.remove();
+
       clearTimeout(timer1);
       clearTimeout(timer2);
 
       ultimoRegaloMostrado = nombreRegaloActual;
 
+      // 1. Crea el cartel de "¡Excelente elección!"
       badge = document.createElement("div");
       badge.className = "badge-excelente";
       badge.innerHTML = textoCorrecto;
       cajaExacta.prepend(badge);
 
+      // 2. Crea el botón rápido para volver a bajar a mirar más regalos
+      const btnVerMas = document.createElement("button");
+      btnVerMas.type = "button";
+      btnVerMas.className = "btn-ver-mas-regalos";
+      btnVerMas.innerHTML = esPortugues ? "⬇️ Ver mais opções" : "⬇️ Ver más opciones";
+      btnVerMas.style.cssText = `
+        display: inline-block;
+        margin-left: 8px;
+        margin-bottom: 10px;
+        padding: 5px 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #5a624c;
+        background-color: #f4f6f0;
+        border: 1.5px solid #7c846c;
+        border-radius: 20px;
+        cursor: pointer;
+      `;
+      btnVerMas.onclick = (ev) => {
+        ev.stopPropagation();
+        const grupoActivo = document.querySelector(".wish-group.active") || document.querySelector(".wish-item");
+        if (grupoActivo) {
+          grupoActivo.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+      badge.insertAdjacentElement("afterend", btnVerMas);
+
+      // 3. Sube suavemente la pantalla hasta el recuadro amarillo
+      cajaExacta.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // 4. Lanza las 2 ráfagas de serpentinas
       timer1 = setTimeout(() => lanzarSerpentinas(badge), 1500);
       timer2 = setTimeout(() => lanzarSerpentinas(badge), 2100);
     } else if (badge.innerHTML !== textoCorrecto) {
       badge.innerHTML = textoCorrecto;
+      const btnVerMas = cajaExacta.querySelector(".btn-ver-mas-regalos");
+      if (btnVerMas) {
+        btnVerMas.innerHTML = esPortugues ? "⬇️ Ver mais opções" : "⬇️ Ver más opciones";
+      }
     }
   };
 
   // Escucha clics sin bloquearlos ni interferir con tus botones
   document.addEventListener("click", (e) => {
     // Ignora si el clic fue dentro del mismo recuadro amarillo (ej. al escribir el nombre)
-    if (e.target.closest(".badge-excelente") || e.target.tagName === "INPUT") return;
+   if (e.target.closest(".badge-excelente") || e.target.closest(".btn-ver-mas-regalos") || e.target.tagName === "INPUT") return;
     setTimeout(actualizarCartel, 80);
   });
 });
