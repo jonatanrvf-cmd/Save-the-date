@@ -1828,6 +1828,20 @@ body.admin-mode .wish-item {
   if (guestInput) {
     guestInput.placeholder = isPt ? 'Seu nome (ex: Carlos Silva)' : 'Tu nombre (ej: Carlos Pérez)';
   }
+         window.currentLang = lang;
+  setText('cat-title-1', isPt ? '✨ 1. Contribuição Livre (Sempre disponível)' : '✨ 1. Aporte Libre (Siempre disponible)');
+  setText('cat-sub-1', isPt ? 'Para detalhes de última hora na casa.' : 'Para detalles de última hora en la casa.');
+  setText('cat-title-2', isPt ? '🍳 2. Cozinha e Sala de Jantar (Básicos: 95 a 420 Bs)' : '🍳 2. Cocina y Comedor (Básicos: 95 a 420 Bs)');
+  setText('cat-sub-2', isPt ? 'Tudo o que é indispensável para sobreviver ao primeiro mês sem pedir delivery todos os dias.' : 'Todo lo indispensable para sobrevivir al primer mes sin pedir delivery todos los días.');
+  setText('cat-title-3', isPt ? '🏡 3. Ordem, Limpeza e Sobrevivência em Casa (110 a 360 Bs)' : '🏡 3. Orden, Limpieza y Supervivencia en Casa (110 a 360 Bs)');
+  setText('cat-sub-3', isPt ? 'Detalhes práticos, humor matrimonial e resgate para o dia a dia.' : 'Detalles prácticos, humor matrimonial y rescate para el día a día.');
+  setText('cat-title-4', isPt ? '🛌 4. Quarto e Banho (390 a 400 Bs)' : '🛌 4. Dormitorio y Baño (390 a 400 Bs)');
+  setText('cat-sub-4', isPt ? 'Para descansar bem depois de arrumar a casa.' : 'Para descansar bien después de armar la casa.');
+  setText('cat-title-5', isPt ? '⚡ 5. Eletrodomésticos e Ajudantes do Lar (550 a 990 Bs)' : '⚡ 5. Electrodomésticos y Ayudantes del Hogar (550 a 990 Bs)');
+  setText('cat-sub-5', isPt ? 'Você pode presentear sozinho ou dividir entre vários amigos.' : 'Puedes regalarlos solo o dividirlos entre varios amigos.');
+  setText('cat-title-6', isPt ? '🌟 6. Os Grandes do Lar — Presentes Estelares (1.650 a 3.780 Bs)' : '🌟 6. Los Grandes del Hogar — Regalos Estelares (1.650 a 3.780 Bs)');
+  setText('cat-sub-6', isPt ? 'Preços reais de loja: ideais para presentear entre vários amigos ou padrinhos (1 unidade c/u).' : 'Precios reales de tienda: ideales para regalar entre varios amigos o padrinos (1 unidad c/u).');
+
       document.getElementById('btn-es').classList.toggle('active', lang === 'es');
       document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
       document.documentElement.lang = lang;
