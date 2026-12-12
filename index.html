@@ -1219,7 +1219,138 @@ body.admin-mode .wish-item {
 #floating-gift-hint, .floating-hint, [id*="indicator"], [class*="indicator"] {
   pointer-events: none !important;
 }
- 
+/* Ventana emergente de Cuentas Bancarias en 3 cuadritos independientes */
+.modal-transferencia-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 10000;
+  animation: fadeInModal 0.25s ease-out;
+}
+
+.modal-transferencia-card {
+  background: #ffffff;
+  border: 2px solid #7c846c;
+  border-radius: 20px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  position: relative;
+  color: #333333;
+}
+
+.modal-transferencia-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: #f2f2f2;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #555;
+}
+
+.cuentas-grid-independientes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 14px 0;
+  text-align: left;
+}
+
+.cuenta-card-item {
+  background: #fdfbf7;
+  border: 1.5px solid #d6ccb2;
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  position: relative;
+}
+
+.cuenta-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed #e2dac4;
+}
+
+.cuenta-card-titulo {
+  font-weight: bold;
+  font-size: 0.88rem;
+  color: #5a624c;
+}
+
+.cuenta-moneda-pill {
+  background: #7c846c;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.btn-copiar-cuenta {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 12px;
+  background: #ffca28;
+  color: #333;
+  border: none;
+  border-radius: 14px;
+  font-size: 0.76rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.wsp-confirm-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-wsp-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #ffffff;
+  background: #25d366;
+  box-shadow: 0 3px 8px rgba(37, 211, 102, 0.3);
+}
+
+.btn-wsp-modal.secundario {
+  background: #7c846c;
+  box-shadow: 0 3px 8px rgba(124, 132, 108, 0.25);
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 </style>
 </head>
 <body>
@@ -3181,6 +3312,174 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", (e) => {
     if (e.target.closest(".mini-calc-grupal")) return;
     setTimeout(gestionarCalculadoraGrupal, 100);
+  });
+    // === MODAL DE TRANSFERENCIA CON 3 CUADRITOS INDEPENDIENTES Y WHATSAPP ===
+  const LISTA_CUENTAS = [
+    {
+      bandera: "🇨🇱",
+      paisEs: "Chile",
+      paisPt: "Chile",
+      moneda: "CLP",
+      nombre: "Jonatan Vasquez",
+      doc: "16.594.374-0",
+      banco: "Banco de Chile",
+      tipo: "Cuenta Corriente",
+      numero: "00-057-13607-06",
+      correo: "jonatanrvf@gmail.com"
+    },
+    {
+      bandera: "🇧🇴",
+      paisEs: "Bolivia",
+      paisPt: "Bolívia",
+      moneda: "BS",
+      nombre: "Melissa Peres de Meneses",
+      doc: "XXXXXXXX",
+      banco: "Banco X",
+      tipo: "Cuenta X",
+      numero: "XXXXXXXXXXXX",
+      correo: "Melissamed28@gmail.com"
+    },
+    {
+      bandera: "🇧🇷",
+      paisEs: "Brasil",
+      paisPt: "Brasil",
+      moneda: "R$",
+      nombre: "Melissa Peres de Meneses",
+      doc: "XXX.XXX.XXX-XX",
+      banco: "Banco X",
+      tipo: "Conta X",
+      numero: "XXXXXXXXXXXX",
+      correo: "Melissamed28@gmail.com"
+    }
+  ];
+
+  const abrirModalTransferencia = (esPt) => {
+    const anterior = document.querySelector(".modal-transferencia-overlay");
+    if (anterior) anterior.remove();
+
+    const overlay = document.createElement("div");
+    overlay.className = "modal-transferencia-overlay";
+
+    const cuadritosHTML = LISTA_CUENTAS.map((c, idx) => {
+      const textoCopiar = `${c.nombre} | ${c.doc} | ${c.banco} | ${c.tipo} | ${c.numero} | ${c.correo}`;
+      return `
+        <div class="cuenta-card-item">
+          <div class="cuenta-card-header">
+            <span class="cuenta-card-titulo">${c.bandera} ${esPt ? c.paisPt : c.paisEs}</span>
+            <span class="cuenta-moneda-pill">${c.moneda}</span>
+          </div>
+          <div>
+            <strong>${c.nombre}</strong><br>
+            ${c.doc}<br>
+            ${c.banco}<br>
+            ${c.tipo}<br>
+            <strong>${c.numero}</strong><br>
+            ${c.correo}
+          </div>
+          <button type="button" class="btn-copiar-cuenta" data-copy="${textoCopiar}">
+            📋 ${esPt ? "Copiar dados" : "Copiar datos"}
+          </button>
+        </div>
+      `;
+    }).join("");
+
+    overlay.innerHTML = `
+      <div class="modal-transferencia-card">
+        <button type="button" class="modal-transferencia-close" title="Cerrar">✕</button>
+        <div style="font-size:1.15rem; font-weight:bold; color:#5a624c; margin-bottom:6px;">
+          ${esPt ? "✨ Você está quase lá! Falta pouquinho" : "✨ ¡Ya estás cerca! Falta poquito"}
+        </div>
+        <p style="font-size:0.86rem; color:#555; margin:0 0 8px 0; line-height:1.45;">
+          ${esPt
+            ? "Realize o total da transferência para uma das seguintes contas e confirme enviando a mensagem:"
+            : "Realiza el total de la transferencia a una de las siguientes cuentas y confirma enviando el mensaje:"}
+        </p>
+
+        <div class="cuentas-grid-independientes">
+          ${cuadritosHTML}
+        </div>
+
+        <div style="font-size:0.85rem; font-weight:bold; color:#444; margin-top:6px;">
+          ${esPt
+            ? "📲 Envie uma mensagem com o comprovante da transferência:"
+            : "📲 Envía un mensaje con la captura de tu transferencia:"}
+        </div>
+
+        <div class="wsp-confirm-group">
+          <button type="button" class="btn-wsp-modal" data-dest="meli">
+            💌 ${esPt ? "Enviar comprovante para Melissa" : "Enviar captura a Melissa"}
+          </button>
+          <button type="button" class="btn-wsp-modal secundario" data-dest="jona">
+            💌 ${esPt ? "Enviar comprovante para Jonatan" : "Enviar captura a Jonatan"}
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    // Botones de copiar individuales para cada cuadrito
+    overlay.querySelectorAll(".btn-copiar-cuenta").forEach((btnC) => {
+      btnC.onclick = () => {
+        navigator.clipboard.writeText(btnC.dataset.copy);
+        const textoOriginal = btnC.textContent;
+        btnC.textContent = esPt ? "✅ Copiado!" : "✅ ¡Copiado!";
+        setTimeout(() => {
+          btnC.textContent = textoOriginal;
+        }, 1800);
+      };
+    });
+
+    // Cerrar con la X o tocando fuera
+    overlay.querySelector(".modal-transferencia-close").onclick = () => overlay.remove();
+    overlay.onclick = (ev) => {
+      if (ev.target === overlay) overlay.remove();
+    };
+
+    // Botones de WhatsApp: cierran el modal y abren WhatsApp
+    overlay.querySelectorAll(".btn-wsp-modal").forEach((btnWsp) => {
+      btnWsp.onclick = () => {
+        const dest = btnWsp.dataset.dest;
+        overlay.remove();
+        if (typeof sendWishWhatsApp === "function") {
+          sendWishWhatsApp(dest);
+        }
+      };
+    });
+  };
+
+  // Intercepta el clic en "Anotarme en este regalo" / "Reservar este presente"
+  document.addEventListener("click", (e) => {
+    const btnConfirmar = e.target.closest("button");
+    if (!btnConfirmar) return;
+
+    const textoBtn = btnConfirmar.innerText.trim().toLowerCase();
+    const esBotonReservar =
+      textoBtn.includes("anotarme en este regalo") ||
+      textoBtn.includes("reservar este presente");
+
+    if (!esBotonReservar) return;
+
+    const cajaRegalo = btnConfirmar.closest("div");
+    const inputNombre = cajaRegalo ? cajaRegalo.querySelector('input[type="text"]') : null;
+    if (inputNombre && inputNombre.value.trim() === "") return;
+
+    const esPt =
+      document.documentElement.lang === "pt" ||
+      textoBtn.includes("reservar este presente");
+
+    setTimeout(() => {
+      document.querySelectorAll("div").forEach((d) => {
+        if (
+          d.innerText &&
+          (d.innerText.includes("agradecen de corazón") || d.innerText.includes("gradecem de coração")) &&
+          d.querySelector("button")
+        ) {
+          d.style.display = "none";
+        }
+      });
+      abrirModalTransferencia(esPt);
+    }, 120);
   });
 });
  
