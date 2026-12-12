@@ -2855,9 +2855,12 @@ async function toggleDepositLock(id, lockState) {
   const groups = document.querySelectorAll('.wish-group');
   const buttons = document.querySelectorAll('.wish-tab-btn');
   // Mostrar la flechita roja de los regalos al elegir una categoría
-  document.querySelectorAll('.indicador-regalo').forEach(function(el) {
+    document.querySelectorAll('.indicador-regalo').forEach(function(el) {
     el.style.display = 'inline-flex';
+    const esPt = document.documentElement.lang === 'pt';
+    el.innerHTML = esPt ? '👉 Agora escolha uma opção!' : '👉 ¡Ahora elige una opción!';
   });
+
   buttons.forEach(btn => btn.classList.remove('active'));
   event.currentTarget.classList.add('active');
 
