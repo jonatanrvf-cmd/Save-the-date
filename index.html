@@ -1123,7 +1123,8 @@ body.admin-mode .wish-item {
         <div class="claim-panel" id="claim-panel">
           <div style="font-weight: 700; font-size: 0.95rem; color: var(--texto-oscuro);" id="claim-selected-title">Deseo seleccionado</div>
           <div style="font-size: 0.78rem; color: #5C6454; margin-top: 0.2rem;" id="claim-variant-info"></div>
-
+<!-- Pestañas de opciones (se llenan automáticamente si el regalo tiene variantes) -->
+<div id="claim-options-tabs" style="display: none; flex-wrap: wrap; gap: 0.4rem; margin: 0.65rem 0;"></div>
           <!-- Botones Solo vs Grupal (se ocultan en el aporte libre) -->
           <div class="mode-switch" id="claim-mode-switch">
             <button type="button" class="mode-btn active" id="btn-mode-solo" onclick="setClaimMode('solo')">🙋‍♂️ Regalar solo</button>
@@ -1895,11 +1896,14 @@ body.admin-mode .wish-item {
       w15: new Array("1.º Localizador de llaves", "2.º Canasto organizador", "3.º Lámpara de emergencia"),
       w16: new Array("1.º Para la sala", "2.º Para el balcón", "3.º Para el escritorio"),
       w17: new Array("1.º Tomo I: Nivel Principiante", "2.º Tomo II: Vive Feliz (Nivel Máster)"),
-      w18: new Array("1.º Tabla de picar gigante", "2.º Copas de vino", "3.º Balanza de cocina"),
-      w20: new Array("1.º Juego para ella", "2.º Juego para él", "3.º Juego para playa y piscina"),
-      w21: new Array("1.º Sábanas de algodón fresco", "2.º Sábanas de invierno", "3.º Almohadas nube")
-    };
-
+       w18: new Array("1.º Tabla de picar gigante", "2.º Copas de vino", "3.º Balanza de cocina"),
+  w20: new Array("1.º Juego para ella", "2.º Juego para él", "3.º Juego para playa y piscina"),
+  w21: new Array("1.º Sábanas de algodón fresco", "2.º Sábanas de invierno", "3.º Almohadas nube"),
+  w22: new Array("1.º Cafetera espresso / filtro", "2.º Molinillo de café", "3.º Pack tazas y café gourmet"),
+  w23: new Array("1.º Arrocera eléctrica", "2.º Vaporera de verduras", "3.º Olla multiuso"),
+  w24: new Array("1.º Plancha a vapor vertical", "2.º Tabla compacta", "3.º Quitapelusas eléctrico"),
+  w25: new Array("1.º Freidora de aire digital", "2.º Moldes de silicona", "3.º Pinzas y accesorios")
+};
     let wishesState = {};
     let activeWishId = null;
     let activeWishName = "";
@@ -1948,60 +1952,68 @@ body.admin-mode .wish-item {
         console.error("Error cargando deseos:", e);
       }
     }
+function renderWishBadges() {
+  for (let i = 1; i <= TOTAL_WISHES; i++) {
+    const id = "w" + i;
+    const itemEl = document.getElementById("item-" + id);
+    const tagsEl = document.getElementById("tags-" + id);
+    const stockEl = document.getElementById("stock-" + id);
+    if (!itemEl || !tagsEl) continue;
 
-    function renderWishBadges() {
-      for (let i = 1; i <= TOTAL_WISHES; i++) {
-        const id = "w" + i;
-        const itemEl = document.getElementById("item-" + id);
-        const tagsEl = document.getElementById("tags-" + id);
-        const stockEl = document.getElementById("stock-" + id);
-        if (!itemEl || !tagsEl) continue;
+    const maxUnits = getMaxUnits(id);
+    const info = wishesState[id] || { names: [], locked: false };
+    const names = info.names || [];
+    const given = names.length;
+    const remaining = maxUnits === Infinity ? Infinity : Math.max(0, maxUnits - given);
+    // Solo se cierra definitivamente cuando ustedes confirman el depósito en Modo Admin
+    const isClosed = (id !== "w1") && Boolean(info.locked);
 
-        const maxUnits = getMaxUnits(id);
-        const info = wishesState[id] || { names: new Array(), locked: false };
-        const names = info.names || new Array();
-        const given = names.length;
-        const remaining = maxUnits === Infinity ? Infinity : Math.max(0, maxUnits - given);
-        const isClosed = (id !== "w1") && (info.locked || given >= maxUnits);
+    tagsEl.innerHTML = "";
 
-        tagsEl.innerHTML = "";
+    // Mover el contador de unidades disponibles al lado del precio
+    const priceEl = itemEl.querySelector(".wish-price");
+    if (priceEl) {
+      let stockBadge = priceEl.querySelector(".inline-stock");
+      if (!stockBadge) {
+        stockBadge = document.createElement("span");
+        stockBadge.className = "inline-stock";
+        stockBadge.style.cssText = "display:block; font-size:0.7rem; font-weight:600; opacity:0.85; margin-top:2px;";
+        priceEl.appendChild(stockBadge);
+      }
 
-        if (id === "w1") {
-          if (stockEl) stockEl.textContent = given > 0 ? `Ilimitado · Aportes recibidos: ${given}` : "Ilimitado";
-        } else if (stockEl) {
-          if (isClosed) {
-            stockEl.textContent = `🔒 Agotado (${given}/${maxUnits} regalados)`;
-            stockEl.classList.add("sold-out");
-          } else {
-            const labelDisp = maxUnits === 1 ? "Disponible" : "Disponibles";
-            stockEl.textContent = `${labelDisp}: ${remaining}/${maxUnits} · Regalados: ${given}`;
-            stockEl.classList.remove("sold-out");
-          }
-        }
-
-        names.forEach((name, idx) => {
-          const span = document.createElement("span");
-          span.className = "guest-badge";
-          const variantLabel = (WISH_VARIANTS[id] && WISH_VARIANTS[id][idx])
-            ? ` (${WISH_VARIANTS[id][idx]})`
-            : (id !== "w1" && maxUnits > 1 ? ` (#${idx + 1})` : "");
-          span.textContent = "✓ " + name + variantLabel;
-          tagsEl.appendChild(span);
-        });
-
-        if (isClosed) {
-          itemEl.classList.add("locked");
-          const lockSpan = document.createElement("span");
-          lockSpan.className = "locked-badge";
-          lockSpan.textContent = "🔒 Agotado";
-          tagsEl.appendChild(lockSpan);
-        } else {
-          itemEl.classList.remove("locked");
-        }
+      if (id === "w1") {
+        stockBadge.textContent = given > 0 ? `∞ · ${given} aportes` : "∞ Disponible";
+      } else if (isClosed) {
+        stockBadge.textContent = "🔒 Cerrado";
+      } else {
+        stockBadge.textContent = `${remaining}/${maxUnits} disp.`;
       }
     }
 
-    function setClaimMode(mode) {
+    // Ocultar la línea antigua de stock para no repetir texto
+    if (stockEl) {
+      stockEl.style.display = "none";
+    }
+
+    names.forEach((entry) => {
+      const span = document.createElement("span");
+      span.className = "guest-badge";
+      span.textContent = (isClosed ? "✓ " : "⏳ ") + entry;
+      tagsEl.appendChild(span);
+    });
+
+    if (isClosed) {
+      itemEl.classList.add("locked");
+      const lockSpan = document.createElement("span");
+      lockSpan.className = "locked-badge";
+      lockSpan.textContent = "🔒 Depósito confirmado";
+      tagsEl.appendChild(lockSpan);
+    } else {
+      itemEl.classList.remove("locked");
+    }
+  }
+}
+      function setClaimMode(mode) {
       claimMode = mode;
       const btnSolo = document.getElementById("btn-mode-solo");
       const btnGrupo = document.getElementById("btn-mode-grupo");
