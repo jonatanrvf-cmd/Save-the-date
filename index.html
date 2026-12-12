@@ -2875,6 +2875,70 @@ async function toggleDepositLock(id, lockState) {
 // Ejecutar al cargar la página
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof convertirMonedasEnLista === "function") convertirMonedasEnLista();
+  // Traductor automático completo para textos internos y nombres de regalos en portugués
+  const traducirDetallesRegaloPT = () => {
+    const esPt = document.documentElement.lang === "pt" ||
+                 document.body.innerText.includes("Presentear sozinho");
+
+    // 1. Etiqueta verde arriba de las categorías
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.children.length === 0) {
+        const txt = el.textContent.trim();
+        if (txt.includes("¡Toca una categoría para elegir un regalo!") || txt.includes("Toque em uma categoria para escolher um presente!")) {
+          el.textContent = esPt
+            ? "👇 Toque em uma categoria para escolher um presente!"
+            : "👇 ¡Toca una categoría para elegir un regalo!";
+        }
+      }
+    });
+
+    if (!esPt) return;
+
+    // Diccionario de frases y opciones comunes dentro del panel de regalo
+    const diccionarioPT = {
+      "Elige qué opción deseas regalar:": "Escolha qual opção deseja presentear:",
+      "Bolsa de lavandería Escudo protector": "Saco de lavanderia Escudo protetor",
+      "1.º Ropa blanca": "1.º Roupa branca",
+      "2.º Ropa de color": "2.º Roupa colorida",
+      "3.º Prendas delicadas": "3.º Peças delicadas",
+      "Kit de esponjas": "Kit de esponjas",
+      "Aporte libre": "Contribuição livre",
+      "Monto libre": "Valor livre"
+    };
+
+    // 2. Traduce textos internos del panel amarillo abierto
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.children.length === 0) {
+        let txt = el.textContent.trim();
+        if (!txt) return;
+
+        // "Quedan X de Y disponibles" -> "Restam X de Y disponíveis"
+        if (/^Quedan\s+(\d+)\s+de\s+(\d+)\s+disponibles$/i.test(txt)) {
+          el.textContent = txt.replace(
+            /^Quedan\s+(\d+)\s+de\s+(\d+)\s+disponibles$/i,
+            "Restam $1 de $2 disponíveis"
+          );
+          return;
+        }
+
+        // Reemplazos exactos o parciales dentro de títulos y botones de opciones
+        let nuevoTxt = txt;
+        for (const [es, pt] of Object.entries(diccionarioPT)) {
+          if (nuevoTxt.includes(es)) {
+            nuevoTxt = nuevoTxt.replace(es, pt);
+          }
+        }
+        if (nuevoTxt !== txt) {
+          el.textContent = nuevoTxt;
+        }
+      }
+    });
+  };
+
+  traducirDetallesRegaloPT();
+  document.addEventListener("click", () => {
+    setTimeout(traducirDetallesRegaloPT, 90);
+  });
 
   let ultimoRegaloMostrado = "";
   let timer1 = null;
