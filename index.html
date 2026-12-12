@@ -466,6 +466,46 @@
     gap: 0.7rem;
   }
 }
+    /* Etiqueta roja flotante: empieza oculta hasta que elijan una categoría */
+.indicador-regalo {
+  display: none; 
+  align-items: center;
+  gap: 6px;
+  background-color: #d9534f;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  box-shadow: 0 3px 10px rgba(217, 83, 79, 0.4);
+  position: relative;
+  width: fit-content;
+  animation: flotarYPulsar 1.5s infinite ease-in-out;
+}
+
+/* Triángulo rojo inferior apuntando hacia el regalo */
+.indicador-regalo::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 20px;
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: #d9534f transparent transparent transparent;
+}
+
+/* Animación combinada: flota de izquierda a derecha y pulsa */
+@keyframes flotarYPulsar {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+    box-shadow: 0 3px 10px rgba(217, 83, 79, 0.4);
+  }
+  50% {
+    transform: translateX(6px) scale(1.04);
+    box-shadow: 0 5px 15px rgba(217, 83, 79, 0.65);
+  }
+}
 /* Estilos completos de categorías, disponibilidad, variantes, selector Solo/Grupal, banner y bloqueo */
 .wish-category-header {
   grid-column: 1 / -1;
@@ -1268,6 +1308,9 @@ body.admin-mode .wish-item {
             <div class="wish-category-title">✨ 1. Aporte Libre (Siempre disponible)</div>
             <div class="wish-category-sub">Para detalles de última hora en la casa.</div>
           </div>
+<div class="indicador-regalo">
+  <span>👉 ¡Ahora presiona aquí!</span>
+</div>
 
           <div class="wish-item" id="item-w1" onclick="openClaimPanel('w1', 'Fondo Emergencias del hogar y gustos varios', 0)">
             <div>
@@ -2699,7 +2742,10 @@ async function toggleDepositLock(id, lockState) {
      function filterWishCategory(event, groupId) {
   const groups = document.querySelectorAll('.wish-group');
   const buttons = document.querySelectorAll('.wish-tab-btn');
-
+  // Mostrar la flechita roja de los regalos al elegir una categoría
+  document.querySelectorAll('.indicador-regalo').forEach(function(el) {
+    el.style.display = 'inline-flex';
+  });
   buttons.forEach(btn => btn.classList.remove('active'));
   event.currentTarget.classList.add('active');
 
