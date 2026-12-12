@@ -2931,6 +2931,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const esPortugues = document.documentElement.lang === "pt" || cajaExacta.innerText.includes("Restam");
     const textoCorrecto = esPortugues ? "🎉 Excelente escolha! 😊" : "🎉 ¡Excelente elección! 😊";
+    // Cambia el texto de la etiqueta roja de abajo cuando ya eligieron un regalo
+    document.querySelectorAll(".indicador-regalo").forEach((ind) => {
+      ind.innerHTML = esPortugues
+        ? "👆 Se quiser mudar, escolha outra!"
+        : "👆 ¡Si quieres cambiar, elige otra!";
+    });
 
     // Toma el texto del título sin incluir el propio badge
     const clon = cajaExacta.cloneNode(true);
