@@ -3436,19 +3436,36 @@ document.addEventListener("DOMContentLoaded", () => {
       if (ev.target === overlay) overlay.remove();
     };
 
-       // Botones de WhatsApp: abren en PESTAÑA NUEVA sin bloquear tu página y muestran el agradecimiento final
+        // Botones de WhatsApp: abren directo la app en el celular o WhatsApp Web con el mensaje listo
+    const TELEFONOS_WSP = {
+      melissa: "59160389895", // <-- Pon aquí el WhatsApp de Melissa (ej. 59170000000 o 55...)
+      jona: "56936377645"     // <-- Pon aquí tu WhatsApp de Chile (ej. 56912345678)
+    };
+
     overlay.querySelectorAll(".btn-wsp-modal").forEach((btnWsp) => {
       btnWsp.onclick = () => {
         const dest = btnWsp.dataset.dest; // 'melissa' o 'jona'
+        const telefono = TELEFONOS_WSP[dest];
+        const nombreRegalo = ultimoRegaloMostrado || (esPt ? "um presente" : "un regalo");
+
+        const mensaje = esPt
+          ? `Olá! Acabei de reservar o presente *${nombreRegalo}* na lista de casamento de vocês 🎁✨. Segue o comprovante da transferência!`
+          : `¡Hola! Acabo de reservar el regalo *${nombreRegalo}* en su lista de novios 🎁✨. ¡Aquí les envío la captura de mi transferencia!`;
+
+        const urlWsp = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+
         overlay.remove();
 
-        // 1. Llamar a tu función original de WhatsApp (o abrir enlace directo en nueva pestaña)
-        if (typeof sendWishWhatsApp === "function") {
-          // Fuerza que window.open se use si sendWishWhatsApp intenta navegar en la misma pestaña
-          sendWishWhatsApp(dest);
-        }
+        // Abre la aplicación de WhatsApp en el celular o pestaña nueva en PC
+              const linkTemp = document.createElement("a");
+        linkTemp.href = urlWsp;
+        linkTemp.target = "_blank";
+        linkTemp.rel = "noopener noreferrer";
+        document.body.appendChild(linkTemp);
+        linkTemp.click();
+        linkTemp.remove();
 
-        // 2. Asegura que la lista de regalos siga visible y muestra un toast/mensaje final amigable
+        // Muestra el aviso final de agradecimiento en tu web
         const avisoFinal = document.createElement("div");
         avisoFinal.style.cssText = `
           position: fixed;
@@ -3473,7 +3490,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.appendChild(avisoFinal);
         setTimeout(() => avisoFinal.remove(), 6000);
       };
-    });
+    });  
   };
 
   // Intercepta el clic en "Anotarme en este regalo" / "Reservar este presente"
