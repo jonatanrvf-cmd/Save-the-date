@@ -586,6 +586,24 @@
   font-weight: 600;
   letter-spacing: 0.05em;
 }
+/* Resalta cada opción de regalo como una tarjeta clicable */
+.wish-item {
+  background-color: #ffffff;
+  border: 1.5px solid rgba(126, 138, 114, 0.35);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.wish-item:hover,
+.wish-item:active {
+  transform: translateY(-2px);
+  border-color: var(--verde-salvia);
+  box-shadow: 0 6px 14px rgba(126, 138, 114, 0.22);
+}
 
 .wish-item.locked {
   opacity: 0.62;
@@ -1302,7 +1320,7 @@ body.admin-mode .wish-item {
 
         <div class="wish-grid" id="wish-list-container">
           <div class="indicador-regalo">
-  <span>👉 ¡Ahora presiona aquí!</span>
+  <span>👉 ¡Ahora elige una opción!</span>
 </div>
           <div id="grupo-1" class="wish-group active">
 
@@ -1325,7 +1343,7 @@ body.admin-mode .wish-item {
 <div id="grupo-2" class="wish-group">
           <!-- 2. COCINA Y COMEDOR -->
           <div class="wish-category-header">
-            <div class="wish-category-title">🍳 2. Cocina y Comedor (Básicos: 95 a 420 Bs)</div>
+            <div class="wish-category-title">🍳 2. Cocina y Comedor (Básicos)</div>
             <div class="wish-category-sub">Todo lo indispensable para sobrevivir al primer mes sin pedir delivery todos los días.</div>
           </div>
 
@@ -2739,6 +2757,42 @@ async function toggleDepositLock(id, lockState) {
 }
     loadWishesFromDB();
     setInterval(loadWishesFromDB, 15000);
+            loadWishesFromDB();
+    setInterval(loadWishesFromDB, 15000);
+
+    // Convierte automáticamente cualquier precio en "Bs" a USD, CLP y BRL en una sola línea
+    function convertirMonedasEnLista() {
+      const precios = document.querySelectorAll('.wish-item');
+
+      precios.forEach(item => {
+        if (item.dataset.monedasConvertidas === "true") return;
+
+        const elementosTexto = item.querySelectorAll('div, span, p');
+        elementosTexto.forEach(el => {
+          if (el.children.length === 0 && /\b\d+(?:[.,]\d+)?\s*Bs\b/i.test(el.textContent)) {
+            const match = el.textContent.match(/(\d+(?:[.,]\d+)?)\s*Bs/i);
+            if (match) {
+              const bs = parseFloat(match[1].replace(',', '.'));
+              
+              // Tasas definidas: 1 USD = 12 Bs | 10 Bs = 1150 CLP | 1 BRL = 1.95 Bs
+              const usd = (bs / 12).toFixed(2).replace('.', ',');
+              const clp = Math.round((bs / 10) * 1150).toLocaleString('es-CL');
+              const brl = (bs / 1.95).toFixed(2).replace('.', ',');
+
+              // Todo en la misma línea
+              el.innerHTML = `${bs} Bs <span style="font-size:0.85rem; color:#6b705c; font-weight:500;">· $${usd} USD · $${clp} CLP · R$ ${brl}</span>`;
+              item.dataset.monedasConvertidas = "true";
+            }
+          }
+        });
+      });
+    }
+
+    // Ejecutar al cargar la página
+    document.addEventListener('DOMContentLoaded', convertirMonedasEnLista);
+
+    function filterWishCategory(event, groupId) {
+
      function filterWishCategory(event, groupId) {
   const groups = document.querySelectorAll('.wish-group');
   const buttons = document.querySelectorAll('.wish-tab-btn');
