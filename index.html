@@ -1155,25 +1155,25 @@ body.admin-mode .wish-item {
   pointer-events: auto !important;
   cursor: pointer !important;
 }
-/* Cartel de Excelente Elección */
+/* Cartel de Excelente Elección flotando limpio sin mover elementos */
 .badge-excelente {
   position: relative;
   display: inline-block;
   background-color: #ffffff;
   color: #333333;
   border: 2px solid #ffd54f;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: bold;
-  padding: 6px 16px;
+  padding: 5px 14px;
   border-radius: 20px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   overflow: hidden;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
   z-index: 1;
+  pointer-events: none; /* Nunca bloquea clics */
   animation: popIn 0.3s ease-out;
 }
 
-/* Relleno amarillo en 3 tiempos (duración total: 1.5 segundos) */
 .badge-excelente::before {
   content: "";
   position: absolute;
@@ -1188,11 +1188,11 @@ body.admin-mode .wish-item {
 
 @keyframes cargarEnTresTiempos {
   0%   { width: 0%; }
-  25%  { width: 35%; } /* Tiempo 1 */
-  40%  { width: 35%; } /* Pausa 1 */
-  65%  { width: 70%; } /* Tiempo 2 */
-  80%  { width: 70%; } /* Pausa 2 */
-  100% { width: 100%; } /* Tiempo 3 (lleno) */
+  25%  { width: 35%; }
+  40%  { width: 35%; }
+  65%  { width: 70%; }
+  80%  { width: 70%; }
+  100% { width: 100%; }
 }
 
 @keyframes popIn {
@@ -1200,7 +1200,6 @@ body.admin-mode .wish-item {
   100% { opacity: 1; transform: scale(1); }
 }
 
-/* Serpentinas más lentas y visibles (1.4 segundos) */
 .serpentina-particula {
   position: fixed;
   width: 9px;
@@ -1212,17 +1211,9 @@ body.admin-mode .wish-item {
 }
 
 @keyframes explotarSerpentina {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0) rotate(0deg) scale(1);
-  }
-  75% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.7);
-  }
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.7); }
 }
  
 </style>
@@ -2860,9 +2851,14 @@ async function toggleDepositLock(id, lockState) {
     // Ejecutar al cargar la página
    document.addEventListener("DOMContentLoaded", () => {
   let ultimoRegaloMostrado = "";
+  let timer1 = null;
+  let timer2 = null;
 
   const lanzarSerpentinas = (elemento) => {
+    if (!document.body.contains(elemento)) return;
     const rect = elemento.getBoundingClientRect();
+    if (rect.width === 0) return;
+
     const centroX = rect.left + rect.width / 2;
     const centroY = rect.top + rect.height / 2;
     const colores = ["#ff5252", "#ffca28", "#4caf50", "#40c4ff", "#e040fb", "#ff6e40"];
@@ -2889,56 +2885,62 @@ async function toggleDepositLock(id, lockState) {
     }
   };
 
-  const mostrarMensajeEleccion = () => {
-    const todasLasCajas = Array.from(document.querySelectorAll("div"));
+  const actualizarCartel = () => {
+    // Busca específicamente el input de nombre dentro del formulario abierto
+    const inputs = Array.from(document.querySelectorAll('input[type="text"]'));
+    const inputVisible = inputs.find((inp) => inp.offsetParent !== null);
 
-    const candidatas = todasLasCajas.filter((caja) => {
-      const tieneInputNombre = caja.querySelector('input[type="text"]');
-      const esVisible = caja.offsetParent !== null;
-      const tieneTextoStock = caja.innerText.includes("Quedan") || caja.innerText.includes("Restam");
-      return tieneInputNombre && esVisible && tieneTextoStock;
-    });
-
-    const cajaExacta = candidatas.find(
-      (caja) => !candidatas.some((otra) => caja !== otra && caja.contains(otra))
-    );
-
-    if (cajaExacta) {
-      // Detecta si es español o portugués
-      const esPortugues = document.documentElement.lang === "pt" || cajaExacta.innerText.includes("Restam");
-      const textoCorrecto = esPortugues ? "🎉 Excelente escolha! 😊" : "🎉 ¡Excelente elección! 😊";
-
-      // Identifica qué regalo está abierto actualmente por su título
-      const tituloEl = cajaExacta.querySelector("h3, h4, strong, b") || cajaExacta;
-      const nombreRegaloActual = tituloEl.innerText.trim().slice(0, 40);
-
-      let badge = cajaExacta.querySelector(".badge-excelente");
-
-      // Si no existe o si el invitado eligió un regalo nuevo, reinicia la animación
-      if (!badge || ultimoRegaloMostrado !== nombreRegaloActual) {
-        if (badge) badge.remove();
-        ultimoRegaloMostrado = nombreRegaloActual;
-
-        badge = document.createElement("div");
-        badge.className = "badge-excelente";
-        badge.innerHTML = textoCorrecto;
-        cajaExacta.insertBefore(badge, cajaExacta.firstChild);
-
-        // 1.ª tanda de serpentinas al llenarse la barra (1.5s)
-        setTimeout(() => lanzarSerpentinas(badge), 1500);
-        // 2.ª tanda de serpentinas (2.1s)
-        setTimeout(() => lanzarSerpentinas(badge), 2100);
-      } else if (badge.innerHTML !== textoCorrecto) {
-        // Si cambian de idioma con el mismo regalo abierto, traduce al instante
-        badge.innerHTML = textoCorrecto;
-      }
-    } else {
+    if (!inputVisible) {
       ultimoRegaloMostrado = "";
+      return;
+    }
+
+    // Sube hasta encontrar el recuadro amarillo que contiene el título y el input
+    let cajaExacta = inputVisible.parentElement;
+    while (cajaExacta && cajaExacta !== document.body) {
+      if (cajaExacta.innerText.includes("Quedan") || cajaExacta.innerText.includes("Restam")) {
+        break;
+      }
+      cajaExacta = cajaExacta.parentElement;
+    }
+
+    if (!cajaExacta || cajaExacta === document.body) return;
+
+    const esPortugues = document.documentElement.lang === "pt" || cajaExacta.innerText.includes("Restam");
+    const textoCorrecto = esPortugues ? "🎉 Excelente escolha! 😊" : "🎉 ¡Excelente elección! 😊";
+
+    // Toma el texto del título sin incluir el propio badge
+    const clon = cajaExacta.cloneNode(true);
+    const badgeClon = clon.querySelector(".badge-excelente");
+    if (badgeClon) badgeClon.remove();
+    const nombreRegaloActual = clon.innerText.trim().split("\n")[0].slice(0, 45);
+
+    let badge = cajaExacta.querySelector(".badge-excelente");
+
+    if (!badge || ultimoRegaloMostrado !== nombreRegaloActual) {
+      if (badge) badge.remove();
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+
+      ultimoRegaloMostrado = nombreRegaloActual;
+
+      badge = document.createElement("div");
+      badge.className = "badge-excelente";
+      badge.innerHTML = textoCorrecto;
+      cajaExacta.prepend(badge);
+
+      timer1 = setTimeout(() => lanzarSerpentinas(badge), 1500);
+      timer2 = setTimeout(() => lanzarSerpentinas(badge), 2100);
+    } else if (badge.innerHTML !== textoCorrecto) {
+      badge.innerHTML = textoCorrecto;
     }
   };
 
-  document.addEventListener("click", () => {
-    setTimeout(mostrarMensajeEleccion, 50);
+  // Escucha clics sin bloquearlos ni interferir con tus botones
+  document.addEventListener("click", (e) => {
+    // Ignora si el clic fue dentro del mismo recuadro amarillo (ej. al escribir el nombre)
+    if (e.target.closest(".badge-excelente") || e.target.tagName === "INPUT") return;
+    setTimeout(actualizarCartel, 80);
   });
 });
  
