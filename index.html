@@ -957,6 +957,74 @@
     animation: none !important;
     transform: translateX(-18px) scale(1.04) !important;
   }
+/* Menú de pestañas con ícono arriba y título abajo */
+.wish-tabs-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.2rem 0 1rem 0;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(132, 165, 157, 0.35);
+}
+
+.wish-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 78px;
+  padding: 0.55rem 0.65rem;
+  background-color: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--verde-salvia, #84a59d);
+  color: var(--texto-oscuro, #354f52);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.tab-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.wish-tab-btn:hover {
+  background-color: rgba(132, 165, 157, 0.18);
+  transform: translateY(-2px);
+}
+
+.wish-tab-btn.active {
+  background-color: var(--verde-salvia, #84a59d);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Ocultar los grupos que no están seleccionados */
+.wish-group {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  animation: fadeWishGroup 0.25s ease;
+}
+
+.wish-group.active {
+  display: flex;
+}
+
+@keyframes fadeWishGroup {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 </style>
 </head>
@@ -1078,8 +1146,47 @@
             <button type="button" class="btn-action" style="padding: 0.45rem 1rem; font-size: 0.8rem; background: transparent; color: var(--texto-oscuro); border: 1px solid var(--verde-salvia);" onclick="closeClaimPanel()">Cancelar</button>
           </div>
         </div>
+<!-- MENÚ DE PESTAÑAS CON ÍCONO ARRIBA Y TÍTULO ABAJO -->
+<div class="wish-tabs-menu">
+  <button type="button" class="wish-tab-btn active" onclick="filterWishCategory(event, 'grupo-1')">
+    <span class="tab-icon">✨</span>
+    <span class="tab-label">Aporte Libre</span>
+  </button>
+
+  <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-2')">
+    <span class="tab-icon">🍳</span>
+    <span class="tab-label">Cocina</span>
+  </button>
+
+  <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-3')">
+    <span class="tab-icon">🏡</span>
+    <span class="tab-label">Orden y Casa</span>
+  </button>
+
+  <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-4')">
+    <span class="tab-icon">🛌</span>
+    <span class="tab-label">Dormitorio</span>
+  </button>
+
+  <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-5')">
+    <span class="tab-icon">⚡</span>
+    <span class="tab-label">Electro</span>
+  </button>
+
+  <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-6')">
+    <span class="tab-icon">🌟</span>
+    <span class="tab-label">Los Grandes</span>
+  </button>
+
+  <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-todos')">
+    <span class="tab-icon">📋</span>
+    <span class="tab-label">Ver todos</span>
+  </button>
+</div>
 
         <div class="wish-grid" id="wish-list-container">
+          <div id="grupo-1" class="wish-group active">
+
           <!-- 1. APORTE LIBRE -->
           <div class="wish-category-header" style="margin-top: 0;">
             <div class="wish-category-title">✨ 1. Aporte Libre (Siempre disponible)</div>
@@ -1095,7 +1202,8 @@
             </div>
             <div class="wish-price">Libre</div>
           </div>
-
+            </div>
+<div id="grupo-2" class="wish-group">
           <!-- 2. COCINA Y COMEDOR -->
           <div class="wish-category-header">
             <div class="wish-category-title">🍳 2. Cocina y Comedor (Básicos: 95 a 420 Bs)</div>
@@ -1211,7 +1319,8 @@
             </div>
             <div class="wish-price">420 Bs</div>
           </div>
-
+</div>
+          <div id="grupo-3" class="wish-group">
           <!-- 3. ORDEN, LIMPIEZA Y SUPERVIVENCIA EN CASA -->
           <div class="wish-category-header">
             <div class="wish-category-title">🏡 3. Orden, Limpieza y Supervivencia en Casa (110 a 360 Bs)</div>
@@ -1304,7 +1413,8 @@
             </div>
             <div class="wish-price">360 Bs</div>
           </div>
-
+</div>
+          <div id="grupo-4" class="wish-group">
           <!-- 4. DORMITORIO Y BAÑO -->
           <div class="wish-category-header">
             <div class="wish-category-title">🛌 4. Dormitorio y Baño (390 a 400 Bs)</div>
@@ -1332,6 +1442,8 @@
             </div>
             <div class="wish-price">400 Bs</div>
           </div>
+            </div>
+          <div id="grupo-5" class="wish-group">
           <!-- 5. ELECTRODOMÉSTICOS Y AYUDANTES DEL HOGAR -->
           <div class="wish-category-header">
             <div class="wish-category-title">⚡ 5. Electrodomésticos y Ayudantes del Hogar (550 a 990 Bs)</div>
@@ -1381,7 +1493,8 @@
             </div>
             <div class="wish-price">990 Bs</div>
           </div>
-
+</div>
+          <div id="grupo-6" class="wish-group">
           <!-- 6. LOS GRANDES DEL HOGAR -->
           <div class="wish-category-header">
             <div class="wish-category-title">🌟 6. Los Grandes del Hogar — Regalos Estelares (1.650 a 3.780 Bs)</div>
@@ -1443,6 +1556,7 @@
             <div class="wish-price">3.780 Bs</div>
           </div>
         </div>
+          </div>
 
         <!-- Calculadora para dividir en grupo -->
         <div class="group-calc">
@@ -2041,6 +2155,75 @@
 
     loadWishesFromDB();
     setInterval(loadWishesFromDB, 15000);
+        /* Menú de pestañas con ícono arriba y título abajo */
+.wish-tabs-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.2rem 0 1rem 0;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(132, 165, 157, 0.35);
+}
+
+.wish-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 78px;
+  padding: 0.55rem 0.65rem;
+  background-color: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--verde-salvia, #84a59d);
+  color: var(--texto-oscuro, #354f52);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.tab-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.wish-tab-btn:hover {
+  background-color: rgba(132, 165, 157, 0.18);
+  transform: translateY(-2px);
+}
+
+.wish-tab-btn.active {
+  background-color: var(--verde-salvia, #84a59d);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Ocultar los grupos que no están seleccionados */
+.wish-group {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  animation: fadeWishGroup 0.25s ease;
+}
+
+.wish-group.active {
+  display: flex;
+}
+
+@keyframes fadeWishGroup {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 </script>
 
 </body>
