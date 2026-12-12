@@ -1025,7 +1025,11 @@
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
+/* Permite a los novios pinchar regalos bloqueados en Modo Administrador */
+body.admin-mode .wish-item {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
 </style>
 </head>
 <body>
