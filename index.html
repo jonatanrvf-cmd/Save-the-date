@@ -2259,6 +2259,15 @@ async function saveWishClaim() {
     body: JSON.stringify(current)
   });
 }
+        async function retractWishClaim(id, index) {
+  const info = wishesState[id];
+  if (!info || !info.names || !info.names[index]) return;
+
+  if (info.locked && !IS_ADMIN_NOVIOS) {
+    alert("🔒 Este regalo ya tiene depósito confirmado y no se puede anular.");
+    return;
+  }
+
   const removedName = info.names[index];
   const msg = IS_ADMIN_NOVIOS
     ? `👑 Modo Administrador: ¿Liberar la reserva de "${removedName}" y devolver el cupo?`
