@@ -2155,75 +2155,22 @@
 
     loadWishesFromDB();
     setInterval(loadWishesFromDB, 15000);
-        /* Menú de pestañas con ícono arriba y título abajo */
-.wish-tabs-menu {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin: 1.2rem 0 1rem 0;
-  padding-bottom: 0.9rem;
-  border-bottom: 1px solid rgba(132, 165, 157, 0.35);
-}
+     function filterWishCategory(event, groupId) {
+  const groups = document.querySelectorAll('.wish-group');
+  const buttons = document.querySelectorAll('.wish-tab-btn');
 
-.wish-tab-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  min-width: 78px;
-  padding: 0.55rem 0.65rem;
-  background-color: rgba(255, 255, 255, 0.75);
-  border: 1px solid var(--verde-salvia, #84a59d);
-  color: var(--texto-oscuro, #354f52);
-  border-radius: 14px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
+  buttons.forEach(btn => btn.classList.remove('active'));
+  event.currentTarget.classList.add('active');
 
-.tab-icon {
-  font-size: 1.35rem;
-  line-height: 1;
+  if (groupId === 'grupo-todos') {
+    groups.forEach(group => group.classList.add('active'));
+  } else {
+    groups.forEach(group => group.classList.remove('active'));
+    const target = document.getElementById(groupId);
+    if (target) target.classList.add('active');
+  }
 }
-
-.tab-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.1;
-  text-align: center;
-}
-
-.wish-tab-btn:hover {
-  background-color: rgba(132, 165, 157, 0.18);
-  transform: translateY(-2px);
-}
-
-.wish-tab-btn.active {
-  background-color: var(--verde-salvia, #84a59d);
-  color: #ffffff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-  transform: translateY(-2px);
-}
-
-/* Ocultar los grupos que no están seleccionados */
-.wish-group {
-  display: none;
-  flex-direction: column;
-  gap: 0.75rem;
-  width: 100%;
-  animation: fadeWishGroup 0.25s ease;
-}
-
-.wish-group.active {
-  display: flex;
-}
-
-@keyframes fadeWishGroup {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
+  
 </script>
 
 </body>
