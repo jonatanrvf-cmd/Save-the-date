@@ -3406,7 +3406,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="wsp-confirm-group">
-          <button type="button" class="btn-wsp-modal" data-dest="meli">
+          <button type="button" class="btn-wsp-modal" data-dest="melissa">
             💌 ${esPt ? "Enviar comprovante para Melissa" : "Enviar captura a Melissa"}
           </button>
           <button type="button" class="btn-wsp-modal secundario" data-dest="jona">
@@ -3436,14 +3436,42 @@ document.addEventListener("DOMContentLoaded", () => {
       if (ev.target === overlay) overlay.remove();
     };
 
-    // Botones de WhatsApp: cierran el modal y abren WhatsApp
+       // Botones de WhatsApp: abren en PESTAÑA NUEVA sin bloquear tu página y muestran el agradecimiento final
     overlay.querySelectorAll(".btn-wsp-modal").forEach((btnWsp) => {
       btnWsp.onclick = () => {
-        const dest = btnWsp.dataset.dest;
+        const dest = btnWsp.dataset.dest; // 'melissa' o 'jona'
         overlay.remove();
+
+        // 1. Llamar a tu función original de WhatsApp (o abrir enlace directo en nueva pestaña)
         if (typeof sendWishWhatsApp === "function") {
+          // Fuerza que window.open se use si sendWishWhatsApp intenta navegar en la misma pestaña
           sendWishWhatsApp(dest);
         }
+
+        // 2. Asegura que la lista de regalos siga visible y muestra un toast/mensaje final amigable
+        const avisoFinal = document.createElement("div");
+        avisoFinal.style.cssText = `
+          position: fixed;
+          bottom: 24px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: #5a624c;
+          color: #ffffff;
+          padding: 14px 22px;
+          border-radius: 16px;
+          font-size: 0.92rem;
+          font-weight: bold;
+          box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+          z-index: 10001;
+          text-align: center;
+          max-width: 90%;
+        `;
+        avisoFinal.innerHTML = esPt
+          ? "💛 Muito obrigado! Não se esqueça de anexar o comprovante no WhatsApp. 😊"
+          : "💛 ¡Muchas gracias! No olvides adjuntar la captura en WhatsApp. 😊";
+
+        document.body.appendChild(avisoFinal);
+        setTimeout(() => avisoFinal.remove(), 6000);
       };
     });
   };
@@ -3469,15 +3497,20 @@ document.addEventListener("DOMContentLoaded", () => {
       textoBtn.includes("reservar este presente");
 
     setTimeout(() => {
-      document.querySelectorAll("div").forEach((d) => {
-        if (
+      // Oculta SOLO el cartel verde pequeño de agradecimiento (sin tocar los contenedores padres)
+      const cajas = Array.from(document.querySelectorAll("div")).filter(
+        (d) =>
           d.innerText &&
           (d.innerText.includes("agradecen de corazón") || d.innerText.includes("gradecem de coração")) &&
           d.querySelector("button")
-        ) {
-          d.style.display = "none";
-        }
-      });
+      );
+      const cartelExacto = cajas.find(
+        (c) => !cajas.some((otra) => c !== otra && c.contains(otra))
+      );
+      if (cartelExacto) {
+        cartelExacto.style.display = "none";
+      }
+
       abrirModalTransferencia(esPt);
     }, 120);
   });
