@@ -1758,6 +1758,156 @@ body.admin-mode .wish-item {
         else el.textContent = val;
         }
   }
+const WISHES_PT = {
+  w1: {
+    title: '✨ Fundo "Emergências do lar, lâmpadas queimadas e gostos variados"',
+    desc: 'Para detalhes de última hora na casa (sempre disponível).'
+  },
+  w2: {
+    title: '🧽 Kit de esponjas "Operação panelas brilhantes"',
+    desc: 'O verdadeiro herói anônimo depois de cada jantar romântico.',
+    hint: '1.º Para pratos · 2.º Para panelas queimadas · 3.º Para copos delicados'
+  },
+  w3: {
+    title: '🥡 Pack básico de cozinha "Ordem, comida e zero esquecimentos"',
+    desc: 'Trio infalível para manter a cozinha sob controle desde o primeiro dia.',
+    hint: '1.º Ímãs de geladeira ("lista urgente") · 2.º Jogo de talheres · 3.º Kit de potes herméticos'
+  },
+  w4: {
+    title: '☕ Canecas e copos "Sobreviventes de cafés da manhã com sono"',
+    desc: 'Resistentes às manhãs de segunda-feira e brindes com visitas.',
+    hint: '1.º Canecas XXL de café · 2.º Copos para suco · 3.º Copos altos para visitas'
+  },
+  w5: {
+    title: '🧊 Organizador de geladeira "Tetris nível expert"',
+    desc: 'Para que nada se perca no fundo da geladeira.',
+    hint: '1.º Gaveta de frutas · 2.º Bandeja de laticínios · 3.º Pote de snacks'
+  },
+  w6: {
+    title: '🍳 Frigideira antiaderente "À prova de chefs iniciantes"',
+    desc: 'Para que o café da manhã não termine grudado como cimento armado.',
+    hint: '1.º Frigideira dos ovos estrelados · 2.º Frigideira para selar carnes · 3.º Frigideira para legumes'
+  },
+  w7: {
+    title: '🍲 Jogo de panelas "Para cozinhar como a vovó sem queimar o fundo"',
+    desc: 'Indispensáveis para sopas, arroz e molhos caseiros.',
+    hint: '1.º Panela de sopa grande · 2.º Panela média de arroz · 3.º Caçarola para molhos'
+  },
+  w8: {
+    title: '🫖 Kit hora do chá "Tardes de chuva e boa conversa"',
+    desc: 'Tudo pronto para receber visitas com algo quentinho.',
+    hint: '1.º Chaleira elétrica rápida · 2.º Garrafa térmica gigante · 3.º Jogo de americanos elegantes'
+  },
+  w9: {
+    title: '🧂 Porta-temperos giratório "Chef com cara de profissional"',
+    desc: 'Mesmo que a gente só saiba usar sal, pimenta e orégano, fica incrível.',
+    hint: '1.º Temperos básicos · 2.º Ervas aromáticas · 3.º Pimentas secretas'
+  },
+  w10: {
+    title: '📖 Livro de receitas de emergência "Do desastre culinário aos aplausos"',
+    desc: 'Receitas de sobrevivência para parar de pedir comida por aplicativo.',
+    hint: '1.º Volume I: Almoços sem fumaça · 2.º Volume II: Sobremesas comestíveis'
+  },
+  w11: {
+    title: '🍽️ Aparelho de jantar e louças "Para parar de comer direto da panela"',
+    desc: 'Aparelho completo de 16–20 peças para estrear a mesa combinando.',
+    group: '👥 Sozinho ou em grupo (a partir de 210 Bs cada entre 2)'
+  },
+  w12: {
+    title: '🕯️ Vela aromática "Cheiro de casa limpa mesmo sem termos varrido"',
+    desc: 'Truque infalível quando chegam visitas sem avisar.',
+    hint: '1.º Aroma baunilha · 2.º Aroma bosque · 3.º Aroma café fresco'
+  },
+  w13: {
+    title: '🧊 Combo prático "Detalhes que sempre faltam em casa"',
+    desc: 'Aquelas pequenas coisas que a gente percebe que faltam bem na hora que precisa.',
+    hint: '1.º Formas de gelo gigantes · 2.º Porta-copos antimanchas · 3.º Cabides reforçados'
+  },
+  w14: {
+    title: '🧺 Saco de lavanderia "Escudo protetor de roupas delicadas"',
+    desc: 'Evita que os suéteres saiam tamanho boneca depois da lavagem.',
+    hint: '1.º Roupas brancas · 2.º Roupas coloridas · 3.º Peças delicadas'
+  },
+  w15: {
+    title: '🆘 Kit de sobrevivência "Crises domésticas resolvidas"',
+    desc: 'Resgate imediato para chaves perdidas, visitas surpresa e quedas de luz.',
+    hint: '1.º Localizador de chaves perdidas · 2.º Cesto organizador de roupas · 3.º Lanterna de emergência'
+  },
+  w16: {
+    title: '🪴 Planta resistente a donos distraídos',
+    desc: 'Sobrevive a secas extremas, esquecimentos de rega e mudanças de humor.',
+    hint: '1.º Para a sala · 2.º Para a varanda · 3.º Para a escrivaninha'
+  },
+  w17: {
+    title: '📘 Manual "A arte milenar de dizer \'Sim, meu amor\' para a patroa" (Perfeito para o noivo)',
+    desc: 'Enciclopédia matrimonial com respostas aprovadas para manter a paz mundial.',
+    hint: '1.º Volume I: Nível Iniciante · 2.º Volume II: Viva Feliz (Nível Master)'
+  },
+  w18: {
+    title: '🍷 Kit gourmet anfitrião "Petiscos, brindes e zero culpa"',
+    desc: 'Tudo o que é necessário para receber amigos e pesar as calorias depois.',
+    hint: '1.º Tábua de frios gigante · 2.º Taças de vinho para celebrar · 3.º Balança de cozinha ("a dieta começa na segunda")'
+  },
+  w19: {
+    title: '🛠️ Caixa de ferramentas "Sim, amor, eu conserto"',
+    desc: 'Para pendurar quadros retos na terceira tentativa (ou tampar os furos anteriores).'
+  },
+  w20: {
+    title: '🛁 Jogo de toalhas extra macias "Modo spa em casa"',
+    desc: 'Abraçam melhor que um cobertor no inverno.',
+    hint: '1.º Jogo para ela · 2.º Jogo para ele · 3.º Jogo para praia e piscina'
+  },
+  w21: {
+    title: '🛌 Combo descanso "Só mais 5 minutinhos"',
+    desc: 'Tão macios que desligar o alarme na segunda-feira será esporte radical.',
+    hint: '1.º Lençóis de algodão fresco · 2.º Lençóis de inverno quentinho · 3.º Travesseiros nuvem antitorcicolo'
+  },
+  w22: {
+    title: '☕ Cafeteira salva-manhãs "Não fale comigo antes do primeiro gole"',
+    desc: 'Garante a paz mundial no café da manhã todos os dias do ano.',
+    group: '👥 Sozinho ou em grupo (a partir de 275 Bs cada entre 2)'
+  },
+  w23: {
+    title: '🍚 Panela elétrica de arroz multifunção "Arroz perfeito sem grudar nem queimar"',
+    desc: 'Acompanhamento garantido sem precisar vigiar a panela a cada dois minutos.',
+    group: '👥 Sozinho ou em grupo (a partir de 310 Bs cada entre 2)'
+  },
+  w24: {
+    title: '🔥 Passadeira a vapor vertical "Adeus às roupas amassadas em 2 minutos"',
+    desc: 'Porque ninguém tem tempo (nem paciência) para armar a tábua de passar.',
+    group: '👥 Sozinho ou em grupo (a partir de 284 Bs cada entre 3)'
+  },
+  w25: {
+    title: '🍟 Air Fryer "Chef sem esforço"',
+    desc: 'Para cozinhar gostoso sem queimar a cozinha nem lavar três panelas.',
+    group: '👥 Sozinho ou em grupo (a partir de 330 Bs cada entre 3)'
+  },
+  w26: {
+    title: '🧹 Robô aspirador "O pet que realmente limpa"',
+    desc: 'Trabalha em silêncio enquanto a gente finge que está arrumando a casa.',
+    group: '👥 Sozinho ou em grupo (a partir de 550 Bs cada entre 3)'
+  },
+  w27: {
+    title: '🛋️ Sofá-cama "Anticastigo no sofá"',
+    desc: 'Se algum dia precisar dormir na sala, que seja com conforto de hotel.',
+    group: '👥 Sozinho ou em grupo (a partir de 550 Bs cada entre 4)'
+  },
+  w28: {
+    title: '🧺 Máquina de lavar automática "Fim das montanhas de roupa suja"',
+    desc: 'Nossa aliada definitiva para nunca mais lavar nada na mão.',
+    group: '👥 Sozinho ou em grupo (a partir de 870 Bs cada entre 4)'
+  },
+  w29: {
+    title: '📺 Smart TV 50" para maratonas de séries "Sem brigar pelo controle"',
+    desc: 'Tela gigante para noites de filme, cobertor e delivery.',
+    group: '👥 Sozinho ou em grupo (a partir de 923 Bs cada entre 4)'
+  },
+  w30: {
+    title: '🧊 Geladeira "Onde finalmente vai caber toda a comida da semana"',
+    desc: 'Espaço de sobra para frutas, bebidas geladas e potes de domingo.',
+    group: '👥 Sozinho ou em grupo (a partir de 945 Bs cada entre 4)'
+  }
+};
 
   function setLanguage(lang)
   {
@@ -1842,6 +1992,35 @@ body.admin-mode .wish-item {
   setText('cat-sub-5', isPt ? 'Você pode presentear sozinho ou dividir entre vários amigos.' : 'Puedes regalarlos solo o dividirlos entre varios amigos.');
   setText('cat-title-6', isPt ? '🌟 6. Os Grandes do Lar — Presentes Estelares (1.650 a 3.780 Bs)' : '🌟 6. Los Grandes del Hogar — Regalos Estelares (1.650 a 3.780 Bs)');
   setText('cat-sub-6', isPt ? 'Preços reais de loja: ideais para presentear entre vários amigos ou padrinhos (1 unidade c/u).' : 'Precios reales de tienda: ideales para regalar entre varios amigos o padrinos (1 unidad c/u).');
+  // Traducción automática de las 30 tarjetas de regalos (w1 a w30)
+  for (let i = 1; i <= 30; i++) {
+    const id = 'w' + i;
+    const item = document.getElementById('item-' + id);
+    if (!item) continue;
+
+    const titleEl = item.querySelector('.wish-title');
+    const descEl = item.querySelector('.wish-desc');
+    const hintEl = item.querySelector('.wish-variants-hint');
+    const groupEl = item.querySelector('.wish-group-hint');
+    const ptData = WISHES_PT[id];
+
+    if (titleEl) {
+      if (!titleEl.dataset.es) titleEl.dataset.es = titleEl.textContent;
+      titleEl.textContent = (isPt && ptData && ptData.title) ? ptData.title : titleEl.dataset.es;
+    }
+    if (descEl) {
+      if (!descEl.dataset.es) descEl.dataset.es = descEl.textContent;
+      descEl.textContent = (isPt && ptData && ptData.desc) ? ptData.desc : descEl.dataset.es;
+    }
+    if (hintEl) {
+      if (!hintEl.dataset.es) hintEl.dataset.es = hintEl.textContent;
+      hintEl.textContent = (isPt && ptData && ptData.hint) ? ptData.hint : hintEl.dataset.es;
+    }
+    if (groupEl) {
+      if (!groupEl.dataset.es) groupEl.dataset.es = groupEl.textContent;
+      groupEl.textContent = (isPt && ptData && ptData.group) ? ptData.group : groupEl.dataset.es;
+    }
+  }
 
       document.getElementById('btn-es').classList.toggle('active', lang === 'es');
       document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
