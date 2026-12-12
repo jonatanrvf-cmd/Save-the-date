@@ -2057,13 +2057,27 @@ if (IS_ADMIN_NOVIOS) {
     document.body.prepend(adminBadge);
   });
 }
+let selectedVariantText = "";
+
+function selectWishVariant(btnEl, variantName) {
+  selectedVariantText = variantName;
+  document.querySelectorAll(".variant-tab-btn").forEach(b => {
+    b.style.background = "rgba(255,255,255,0.8)";
+    b.style.color = "var(--texto-oscuro, #354f52)";
+    b.style.fontWeight = "500";
+  });
+  if (btnEl) {
+    btnEl.style.background = "var(--verde-salvia, #84a59d)";
+    btnEl.style.color = "#ffffff";
+    btnEl.style.fontWeight = "700";
+  }
+}
 function openClaimPanel(id, name, price) {
   const maxUnits = getMaxUnits(id);
   const info = wishesState[id] || { names: [], locked: false };
   const namesArr = info.names || [];
   const given = namesArr.length;
 
-  // Si está bloqueado por depósito: los invitados no pueden entrar, pero los novios sí
   if (id !== "w1" && info.locked && !IS_ADMIN_NOVIOS) {
     alert("🔒 Este regalo ya cuenta con depósito confirmado y está cerrado.");
     return;
@@ -2072,20 +2086,22 @@ function openClaimPanel(id, name, price) {
   activeWishId = id;
   activeWishName = name;
   activeWishPrice = Number(price) || 0;
+  selectedVariantText = "";
+
   document.getElementById("claim-selected-title").textContent =
     (info.locked ? "🔒 [DEPÓSITO CONFIRMADO] " : "") + name + (activeWishPrice > 0 ? ` (${activeWishPrice} Bs)` : "");
 
   const variantInfoEl = document.getElementById("claim-variant-info");
+  const optionsTabsEl = document.getElementById("claim-options-tabs");
   const modeSwitchEl = document.getElementById("claim-mode-switch");
   const splitBoxEl = document.getElementById("claim-split-box");
   const retractListEl = document.getElementById("claim-retract-list");
 
-  // Mostrar lista de reservas actuales con botones de acción
+  // Mostrar lista de reservas actuales
   if (retractListEl) {
     if (namesArr.length > 0) {
       retractListEl.style.display = "block";
       let html = `<div style="font-size:0.76rem; font-weight:700; color:#5C6454; margin-bottom:0.35rem;">📋 ${info.locked ? "Regalo cerrado (depósito recibido):" : "Reservas actuales (esperando depósito):"}</div>`;
-      
       namesArr.forEach((entry, idx) => {
         html += `
           <div style="display:flex; justify-content:space-between; align-items:center; background:#f4f7f5; border:1px solid #d8e2dc; border-radius:8px; padding:0.35rem 0.6rem; margin-bottom:0.3rem; font-size:0.78rem;">
@@ -2096,7 +2112,6 @@ function openClaimPanel(id, name, price) {
           </div>`;
       });
 
-      // Botón exclusivo para ustedes (Novios): Confirmar depósito o Reabrir
       if (IS_ADMIN_NOVIOS && id !== "w1") {
         if (!info.locked) {
           html += `<button type="button" onclick="toggleDepositLock('${id}', true)" style="width:100%; margin-top:0.35rem; background:#2d6a4f; color:#fff; border:none; border-radius:8px; padding:0.5rem; font-size:0.78rem; font-weight:700; cursor:pointer;">🔒 Confirmar depósito recibido y CERRAR regalo</button>`;
@@ -2104,7 +2119,6 @@ function openClaimPanel(id, name, price) {
           html += `<button type="button" onclick="toggleDepositLock('${id}', false)" style="width:100%; margin-top:0.35rem; background:#e76f51; color:#fff; border:none; border-radius:8px; padding:0.5rem; font-size:0.78rem; font-weight:700; cursor:pointer;">🔓 Reabrir regalo (Quitar bloqueo de depósito)</button>`;
         }
       }
-
       retractListEl.innerHTML = html;
     } else {
       retractListEl.style.display = "none";
@@ -2113,6 +2127,37 @@ function openClaimPanel(id, name, price) {
   }
 
   const isFullOrLocked = (id !== "w1" && (given >= maxUnits || info.locked));
+
+  // Renderizar pestañas de opciones si el regalo tiene variantes y aún hay cupos
+  if (optionsTabsEl) {
+    const variantsList = WISH_VARIANTS[id];
+    if (variantsList && variantsList.length > 0 && !isFullOrLocked) {
+      optionsTabsEl.style.display = "flex";
+      optionsTabsEl.innerHTML = `<div style="width:100%; font-size:0.75rem; font-weight:700; color:#5C6454; margin-bottom:0.15rem;">Elige qué opción deseas regalar:</div>`;
+
+      variantsList.forEach((optText) => {
+        const cleanOpt = optText.replace(/^\d+\.º\s*/, "");
+        const isTaken = namesArr.some(n => n.includes(cleanOpt));
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "variant-tab-btn";
+        btn.textContent = isTaken ? `✓ ${optText} (Reservado)` : optText;
+        btn.disabled = isTaken;
+        btn.style.cssText = `flex:1 1 auto; min-width:120px; padding:0.42rem 0.65rem; border-radius:10px; border:1px solid var(--verde-salvia, #84a59d); font-size:0.76rem; cursor:${isTaken ? "not-allowed" : "pointer"}; opacity:${isTaken ? "0.5" : "1"}; background:rgba(255,255,255,0.8); color:var(--texto-oscuro, #354f52); transition:all 0.2s;`;
+
+        if (!isTaken) {
+          btn.onclick = () => selectWishVariant(btn, cleanOpt);
+          if (!selectedVariantText) {
+            selectWishVariant(btn, cleanOpt);
+          }
+        }
+        optionsTabsEl.appendChild(btn);
+      });
+    } else {
+      optionsTabsEl.style.display = "none";
+      optionsTabsEl.innerHTML = "";
+    }
+  }
 
   if (id === "w1") {
     variantInfoEl.textContent = "Aporte libre sin límite de participantes.";
@@ -2125,12 +2170,9 @@ function openClaimPanel(id, name, price) {
     modeSwitchEl.style.display = "none";
     splitBoxEl.style.display = "none";
   } else {
-    const nextVariant = (WISH_VARIANTS[id] && WISH_VARIANTS[id][given])
-      ? ` · Te corresponde: ${WISH_VARIANTS[id][given]}`
-      : "";
     variantInfoEl.textContent = maxUnits === 1
-      ? `Regalo único (1 disponible)${nextVariant}`
-      : `Unidad #${given + 1} de ${maxUnits} (quedan ${maxUnits - given} disponibles)${nextVariant}`;
+      ? "Regalo único (1 disponible)"
+      : `Quedan ${maxUnits - given} de ${maxUnits} disponibles`;
     modeSwitchEl.style.display = "flex";
     document.getElementById("claim-split-people").value = 2;
     setClaimMode("solo");
@@ -2186,27 +2228,22 @@ async function saveWishClaim() {
     return;
   }
 
-  const assignedIdx = current.names.length;
   const savedWishId = activeWishId;
   const savedWishName = activeWishName;
+  const chosenOption = selectedVariantText ? ` · ${selectedVariantText}` : "";
 
   let contributionType = "";
   let labelToSave = guestName;
 
   if (savedWishId === "w1") {
     contributionType = "aporte libre para detalles del hogar";
+  } else if (claimMode === "grupo") {
+    const people = Math.max(2, parseInt(document.getElementById("claim-split-people").value, 10) || 2);
+    labelToSave = `${guestName} (en grupo de ${people}${chosenOption})`;
+    contributionType = `aporte grupal entre ${people} personas${chosenOption}`;
   } else {
-    const variantText = (WISH_VARIANTS[savedWishId] && WISH_VARIANTS[savedWishId][assignedIdx])
-      ? WISH_VARIANTS[savedWishId][assignedIdx].replace(/^\d+\.º\s*/, "")
-      : (maxUnits > 1 ? `unidad ${assignedIdx + 1} de ${maxUnits}` : "regalo completo");
-
-    if (claimMode === "grupo") {
-      const people = Math.max(2, parseInt(document.getElementById("claim-split-people").value, 10) || 2);
-      labelToSave = `${guestName} (en grupo de ${people})`;
-      contributionType = `aporte grupal entre ${people} personas · ${variantText}`;
-    } else {
-      contributionType = `aporte individual · ${variantText}`;
-    }
+    labelToSave = selectedVariantText ? `${guestName} (${selectedVariantText})` : guestName;
+    contributionType = `aporte individual${chosenOption}`;
   }
 
   current.names.push(labelToSave);
@@ -2222,16 +2259,6 @@ async function saveWishClaim() {
     body: JSON.stringify(current)
   });
 }
-
-async function retractWishClaim(id, index) {
-  const info = wishesState[id];
-  if (!info || !info.names || !info.names[index]) return;
-
-  if (info.locked && !IS_ADMIN_NOVIOS) {
-    alert("🔒 Este regalo ya tiene depósito confirmado y no se puede anular.");
-    return;
-  }
-
   const removedName = info.names[index];
   const msg = IS_ADMIN_NOVIOS
     ? `👑 Modo Administrador: ¿Liberar la reserva de "${removedName}" y devolver el cupo?`
