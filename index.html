@@ -1917,11 +1917,10 @@ body.admin-mode .wish-item {
 <div id="programa" class="tab-panel">
   <div class="programa-imagen-wrapper">
     
-    <!-- Contenedor de la imagen con el botón posicionado encima -->
+    <!-- Imagen centrada con el botón "Confirma aquí" superpuesto -->
     <div class="hoja-img-container">
       <img src="programa-hoja.jpg" alt="Programa de la boda" class="img-programa-hoja">
       
-      <!-- Botón superpuesto justo encima del botón "Confirma aquí" de la imagen -->
       <button type="button" 
               id="btn-toggle-after" 
               class="btn-overlay-after" 
@@ -1930,66 +1929,95 @@ body.admin-mode .wish-item {
       </button>
     </div>
 
-    <!-- Panel desplegable oculto inicialmente -->
+    <!-- Panel desplegable oculto inicialmente (alineado con el ancho de la imagen) -->
     <div id="panel-info-after" class="panel-after-oculto">
-      <div class="after-locales">
-        <div class="local-card">
-          <h4>🎉 Alice Park <small data-es="(Disco principal • Cierra 03:00 AM)" data-pt="(Balada principal • Fecha às 03:00)">(Disco principal • Cierra 03:00 AM)</small></h4>
-          <p class="precio-local">
-            <strong data-es="Entrada:" data-pt="Entrada:">Entrada:</strong> 50 Bs 
-            <span class="monedas-extra">(≈ $4.270 CLP / R$ 25,25 / $4,27 USD)</span>
-          </p>
-        </div>
-
-        <div class="local-card">
-          <h4>🔥 Alice Club <small data-es="(Al lado • Desde las 03:00 AM en adelante)" data-pt="(Ao lado • A partir das 03:00)">(Al lado • Desde las 03:00 AM en adelante)</small></h4>
-          <p class="precio-local">
-            <strong data-es="Entrada:" data-pt="Entrada:">Entrada:</strong> 100 Bs 
-            <span class="monedas-extra">(≈ $8.550 CLP / R$ 50,50 / $8,55 USD)</span>
-          </p>
-        </div>
-      </div>
-
-      <p class="nota-moneda" 
-         data-es="* El pago en la entrada es únicamente en Bolivianos (Bs). Los valores en CLP, R$ y USD son solo informativos y aproximados." 
-         data-pt="* O pagamento na entrada é feito apenas em Bolivianos (Bs). Os valores em CLP, R$ e USD são apenas informativos e aproximados.">
-         * El pago en la entrada es únicamente en Bolivianos (Bs). Los valores en CLP, R$ y USD son solo informativos y aproximados.
-      </p>
-
-      <div class="after-aviso-id">
-        <span>🪪</span>
-        <p data-es="Importante: Es obligatorio presentar Cédula de Identidad (Carnet) o Pasaporte físico para ingresar." 
-           data-pt="Importante: É obrigatório apresentar Documento de Identidade (RG/CNH) ou Passaporte físico para entrar.">
-           Importante: Es obligatorio presentar Cédula de Identidad (Carnet) o Pasaporte físico para ingresar.
-        </p>
-      </div>
-
-      <div class="after-form">
-        <p class="form-instruccion" data-es="Anota tu nombre y elige a cuál(es) te sumas:" data-pt="Escreva seu nome e escolha onde você vai:">
-          Anota tu nombre y elige a cuál(es) te sumas:
-        </p>
+      <div class="after-grid-dos-columnas">
         
-        <input type="text" 
-               id="after-nombre-invitado" 
-               class="input-after" 
-               placeholder="Nombre y Apellido" 
-               data-placeholder-es="Nombre y Apellido" 
-               data-placeholder-pt="Nome e Sobrenome">
+        <!-- COLUMNA IZQUIERDA: Indicaciones, precios y formulario -->
+        <div class="after-col-izq">
+          <div class="after-locales">
+            <div class="local-card">
+              <h4>🎉 Alice Park <small data-es="(Disco principal • Cierra 03:00 AM)" data-pt="(Balada principal • Fecha às 03:00)">(Disco principal • Cierra 03:00 AM)</small></h4>
+              <p class="precio-local">
+                <strong data-es="Entrada:" data-pt="Entrada:">Entrada:</strong> 50 Bs 
+                <span class="monedas-extra">(≈ $4.270 CLP / R$ 25,25 / $4,27 USD)</span>
+              </p>
+            </div>
 
-        <select id="after-opcion-local" class="select-after">
-          <option value="Alice Park (hasta 3 AM)" data-es="Solo Alice Park (hasta 03:00 AM)" data-pt="Apenas Alice Park (até 03:00)">Solo Alice Park (hasta 03:00 AM)</option>
-          <option value="Alice Club (desde 3 AM)" data-es="Solo Alice Club (desde 03:00 AM)" data-pt="Apenas Alice Club (a partir das 03:00)">Solo Alice Club (desde 03:00 AM)</option>
-          <option value="Ambos (Alice Park + Alice Club)" data-es="¡Ambos! (Alice Park + Alice Club)" data-pt="Ambos! (Alice Park + Alice Club)">¡Ambos! (Alice Park + Alice Club)</option>
-        </select>
+            <div class="local-card">
+              <h4>🔥 Alice Club <small data-es="(Al lado • Desde las 03:00 AM en adelante)" data-pt="(Ao lado • A partir das 03:00)">(Al lado • Desde las 03:00 AM en adelante)</small></h4>
+              <p class="precio-local">
+                <strong data-es="Entrada:" data-pt="Entrada:">Entrada:</strong> 100 Bs 
+                <span class="monedas-extra">(≈ $8.550 CLP / R$ 50,50 / $8,55 USD)</span>
+              </p>
+            </div>
+          </div>
 
-        <button type="button" 
-                id="btn-enviar-after" 
-                class="btn-after" 
-                onclick="enviarConfirmacionAfter()"
-                data-es="Confirmar asistencia por WhatsApp" 
-                data-pt="Confirmar presença pelo WhatsApp">
-          Confirmar asistencia por WhatsApp
-        </button>
+          <p class="nota-moneda" 
+             data-es="* El pago en la entrada es únicamente en Bolivianos (Bs). Los valores en CLP, R$ y USD son solo informativos y aproximados." 
+             data-pt="* O pagamento na entrada é feito apenas em Bolivianos (Bs). Os valores em CLP, R$ e USD são apenas informativos e aproximados.">
+             * El pago en la entrada es únicamente en Bolivianos (Bs). Los valores en CLP, R$ y USD son solo informativos y aproximados.
+          </p>
+
+          <div class="after-aviso-id">
+            <span>🪪</span>
+            <p data-es="Importante: Es obligatorio presentar Cédula de Identidad (Carnet) o Pasaporte físico para ingresar." 
+               data-pt="Importante: É obrigatório apresentar Documento de Identidade (RG/CNH) ou Passaporte físico para entrar.">
+               Importante: Es obligatorio presentar Cédula de Identidad (Carnet) o Pasaporte físico para ingresar.
+            </p>
+          </div>
+
+          <div class="after-form">
+            <p class="form-instruccion" data-es="Anota tu nombre y elige a cuál(es) te sumas:" data-pt="Escreva seu nome e escolha onde você vai:">
+              Anota tu nombre y elige a cuál(es) te sumas:
+            </p>
+            
+            <input type="text" 
+                   id="after-nombre-invitado" 
+                   class="input-after" 
+                   oninput="actualizarVistaPreviaEspera()"
+                   placeholder="Nombre y Apellido" 
+                   data-placeholder-es="Nombre y Apellido" 
+                   data-placeholder-pt="Nome e Sobrenome">
+
+            <select id="after-opcion-local" class="select-after" onchange="actualizarVistaPreviaEspera()">
+              <option value="Alice Park (hasta 3 AM)" data-es="Solo Alice Park (hasta 03:00 AM)" data-pt="Apenas Alice Park (até 03:00)">Solo Alice Park (hasta 03:00 AM)</option>
+              <option value="Alice Club (desde 3 AM)" data-es="Solo Alice Club (desde 03:00 AM)" data-pt="Apenas Alice Club (a partir das 03:00)">Solo Alice Club (desde 03:00 AM)</option>
+              <option value="Ambos (Alice Park + Alice Club)" data-es="¡Ambos! (Alice Park + Alice Club)" data-pt="Ambos! (Alice Park + Alice Club)">¡Ambos! (Alice Park + Alice Club)</option>
+            </select>
+
+            <button type="button" 
+                    id="btn-enviar-after" 
+                    class="btn-after" 
+                    onclick="registrarConfirmacionAfter()"
+                    data-es="Confirmar asistencia al After" 
+                    data-pt="Confirmar presença no After">
+              Confirmar asistencia al After
+            </button>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: Lista en vivo (En espera y Confirmados) -->
+        <div class="after-col-der">
+          <div class="lista-after-box">
+            <h4 class="lista-after-titulo" data-es="🎉 Lista del After" data-pt="🎉 Lista do After">🎉 Lista del After</h4>
+            
+            <!-- Bloque dinámico: quién está escribiendo / en espera -->
+            <div id="item-en-espera" class="item-lista-after estado-espera" style="display: none;">
+              <span class="badge-estado badge-espera" data-es="⏳ En espera de confirmación" data-pt="⏳ Aguardando confirmação">⏳ En espera de confirmación</span>
+              <strong id="nombre-en-espera"></strong>
+              <small id="destino-en-espera"></small>
+            </div>
+
+            <!-- Lista en tiempo real desde Firebase -->
+            <ul id="lista-confirmados-after" class="ul-confirmados">
+              <li class="lista-vacia-msg" data-es="Cargando lista..." data-pt="Carregando lista...">
+                Cargando lista...
+              </li>
+            </ul>
+          </div>
+        </div>
+
       </div>
     </div>
 
@@ -3833,16 +3861,20 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 });
  let idiomaActualPrograma = 'es';
+let listaConfirmadosAfter = [];
 
-// Despliega u oculta el panel de Alice Park / Alice Club al tocar "Confirma aquí"
+// Despliega el panel y desplaza la vista suavemente hacia él
 function toggleInfoAfter() {
   const panel = document.getElementById('panel-info-after');
   if (panel) {
     panel.classList.toggle('abierto');
+    if (panel.classList.contains('abierto')) {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }
 }
 
-// Traduce el formulario desplegable entre Español y Portugués
+// Traduce el formulario y la lista entre Español y Portugués
 function actualizarIdiomaPrograma(idioma) {
   idiomaActualPrograma = idioma;
 
@@ -3854,36 +3886,118 @@ function actualizarIdiomaPrograma(idioma) {
   if (inputNombre) {
     inputNombre.placeholder = inputNombre.getAttribute(`data-placeholder-${idioma}`);
   }
+  renderizarListaAfter();
 }
 
-// Valida el nombre y abre WhatsApp con el mensaje de confirmación
-function enviarConfirmacionAfter() {
-  const telefono = "56900000000"; // <-- REEMPLAZA CON TU NÚMERO REAL (ej: 56912345678)
-  const nombreInput = document.getElementById('after-nombre-invitado');
-  const localSelect = document.getElementById('after-opcion-local');
-  
-  const nombre = nombreInput.value.trim();
-  const localElegido = localSelect.value;
+// Muestra en vivo "⏳ En espera de confirmación" mientras escribe
+function actualizarVistaPreviaEspera() {
+  const nombre = document.getElementById('after-nombre-invitado').value.trim();
+  const local = document.getElementById('after-opcion-local').value;
+  const cajaEspera = document.getElementById('item-en-espera');
+
+  if (!cajaEspera) return;
+
+  if (nombre.length > 0) {
+    cajaEspera.style.display = 'flex';
+    document.getElementById('nombre-en-espera').textContent = nombre;
+    document.getElementById('destino-en-espera').textContent = local;
+  } else {
+    cajaEspera.style.display = 'none';
+  }
+}
+
+// Dibuja la lista de confirmados en la columna derecha
+function renderizarListaAfter() {
+  const ul = document.getElementById('lista-confirmados-after');
+  if (!ul) return;
+
+  if (listaConfirmadosAfter.length === 0) {
+    const txtVacio = idiomaActualPrograma === 'pt' 
+      ? "Ainda não há confirmados. Seja o primeiro!" 
+      : "Aún no hay confirmados. ¡Sé el primero!";
+    ul.innerHTML = `<li class="lista-vacia-msg">${txtVacio}</li>`;
+    return;
+  }
+
+  ul.innerHTML = listaConfirmadosAfter.map(item => `
+    <li class="item-lista-after estado-confirmado">
+      <span class="badge-estado badge-confirmado">✅ Confirmado(a)</span>
+      <strong>${item.nombre}</strong>
+      <small>${item.local}</small>
+    </li>
+  `).join('');
+}
+
+// Guarda la confirmación directamente en tu Firebase (boda-melissa-jonatan)
+async function registrarConfirmacionAfter() {
+  const inputNombre = document.getElementById('after-nombre-invitado');
+  const selectLocal = document.getElementById('after-opcion-local');
+  const btnEnviar = document.getElementById('btn-enviar-after');
+
+  const nombre = inputNombre.value.trim();
+  const local = selectLocal.value;
 
   if (!nombre) {
     alert(idiomaActualPrograma === 'pt' 
       ? "Por favor, digite seu Nome e Sobrenome antes de confirmar." 
       : "Por favor, escribe tu Nombre y Apellido antes de confirmar.");
-    nombreInput.focus();
+    inputNombre.focus();
     return;
   }
 
-  const mensaje = idiomaActualPrograma === 'pt'
-    ? `Olá! Sou *${nombre}* e confirmo minha presença no after: *${localElegido}*.`
-    : `¡Hola! Soy *${nombre}* y confirmo mi asistencia al after: *${localElegido}*.`;
+  btnEnviar.disabled = true;
 
-  const urlWhatsApp = "https://wa.me" + telefono + "?text=" + encodeURIComponent(mensaje);
-  window.open(urlWhatsApp, '_blank');
+  const nuevoRegistro = {
+    nombre: nombre,
+    local: local,
+    fecha: new Date().toISOString()
+  };
+
+  try {
+    const respuesta = await fetch(`${FIREBASE_DB_URL}/after_confirmados.json`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(nuevoRegistro)
+    });
+
+    if (respuesta.ok) {
+      inputNombre.value = "";
+      document.getElementById('item-en-espera').style.display = 'none';
+      await cargarConfirmadosDesdeFirebase();
+    } else {
+      alert("Hubo un problema al guardar. Intenta nuevamente.");
+    }
+  } catch (error) {
+    console.error("Error conectando con Firebase:", error);
+    alert("Error de conexión. Revisa tu internet e intenta otra vez.");
+  } finally {
+    btnEnviar.disabled = false;
+  }
 }
 
-// Conexión automática con tus botones de cambio de idioma
+// Lee todos los confirmados desde tu Firebase en tiempo real
+async function cargarConfirmadosDesdeFirebase() {
+  try {
+    const respuesta = await fetch(`${FIREBASE_DB_URL}/after_confirmados.json`);
+    const datos = await respuesta.json();
+
+    if (datos) {
+      listaConfirmadosAfter = Object.values(datos).reverse();
+    } else {
+      listaConfirmadosAfter = [];
+    }
+    renderizarListaAfter();
+  } catch (error) {
+    console.error("Error leyendo lista de Firebase:", error);
+  }
+}
+
 document.getElementById('btn-es')?.addEventListener('click', () => actualizarIdiomaPrograma('es'));
 document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdiomaPrograma('pt'));
+
+// Carga inicial y refresco automático cada 8 segundos
+cargarConfirmadosDesdeFirebase();
+setInterval(cargarConfirmadosDesdeFirebase, 8000);
 
 </script>
 <style>
@@ -3939,11 +4053,11 @@ document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdi
   0% { transform: scale(0.8); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
-/* Contenedor principal de la imagen del Programa */
+/* Contenedor principal alineado al ancho de la imagen */
 .programa-imagen-wrapper {
-  max-width: 650px;
+  max-width: 720px;
   margin: 15px auto;
-  padding: 0 10px;
+  padding: 0 12px;
   box-sizing: border-box;
 }
 
@@ -3961,7 +4075,7 @@ document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdi
   height: auto;
 }
 
-/* Área clicable superpuesta exactamente sobre el botón "Confirma aquí" de la imagen */
+/* Botón invisible superpuesto sobre "Confirma aquí" */
 .btn-overlay-after {
   position: absolute;
   bottom: 12.6%;
@@ -3981,12 +4095,12 @@ document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdi
   box-shadow: 0 0 10px rgba(158, 179, 152, 0.85);
 }
 
-/* Panel desplegable debajo de la hoja */
+/* Panel desplegable alineado debajo de la hoja */
 .panel-after-oculto {
   display: none;
   width: 100%;
-  margin-top: 14px;
-  padding: 16px;
+  margin-top: 16px;
+  padding: 18px;
   background: #fdfbf4;
   border: 1.5px dashed #8a9a86;
   border-radius: 12px;
@@ -4005,6 +4119,23 @@ document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdi
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* División en 2 columnas dentro del panel desplegable */
+.after-grid-dos-columnas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.after-col-izq {
+  flex: 1 1 340px;
+}
+
+.after-col-der {
+  flex: 1 1 250px;
+}
+
+/* Estilos Columna Izquierda (Precios, ID y Formulario) */
 .after-locales {
   display: flex;
   flex-direction: column;
@@ -4038,11 +4169,11 @@ document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdi
 
 .monedas-extra {
   color: #666666;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
 }
 
 .nota-moneda {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: #666666;
   font-style: italic;
   margin: 0 0 12px 2px;
@@ -4057,7 +4188,7 @@ document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdi
   color: #7a5c12;
   padding: 8px 12px;
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   margin-bottom: 12px;
 }
 
@@ -4101,6 +4232,91 @@ document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdi
   font-weight: bold;
   cursor: pointer;
   margin-top: 4px;
+}
+
+.btn-after:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Estilos Columna Derecha (Lista en vivo) */
+.lista-after-box {
+  background: #ffffff;
+  border: 1px solid #e2dfd5;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.lista-after-titulo {
+  margin: 0 0 12px 0;
+  font-size: 1.05rem;
+  color: #3d4c3b;
+  border-bottom: 1px solid #ece8dd;
+  padding-bottom: 8px;
+}
+
+.ul-confirmados {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.item-lista-after {
+  background: #fdfbf7;
+  border: 1px solid #e6e2d8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: aparecerSuave 0.25s ease;
+}
+
+.estado-espera {
+  background-color: #fffdf5;
+  border: 1.5px dashed #e0b84c;
+  margin-bottom: 10px;
+}
+
+.estado-confirmado {
+  border-left: 4px solid #5a6e58;
+}
+
+.badge-estado {
+  font-size: 0.74rem;
+  font-weight: bold;
+}
+
+.badge-espera {
+  color: #a67608;
+}
+
+.badge-confirmado {
+  color: #466343;
+}
+
+.item-lista-after strong {
+  font-size: 0.94rem;
+  color: #222222;
+}
+
+.item-lista-after small {
+  font-size: 0.8rem;
+  color: #666666;
+}
+
+.lista-vacia-msg {
+  font-size: 0.85rem;
+  color: #888888;
+  font-style: italic;
+  text-align: center;
+  padding: 12px 0;
 }
 
 </style>
