@@ -2264,14 +2264,13 @@ Solo la boda es aquí 🇧🇴, después nos iremos de Luna de Miel a Santiago �
         <span class="cambista-nombre">👤 Alexander Ariel Chiang-Jiusan Cortés</span>
         <span class="cambista-tel">📱 +56 9 4679 3445</span>
       </div>
-            <a href="https://wa.me."  
-         target="_blank" 
-         rel="noopener" 
-         class="btn-wsp-cambista"
-         data-es="💬 Cotizar por WhatsApp"
-         data-pt="💬 Cotar pelo WhatsApp">
+                <button type="button" 
+              onclick="contactarCambistaAlexander()"
+              class="btn-wsp-cambista"
+              data-es="💬 Cotizar por WhatsApp"
+              data-pt="💬 Cotar pelo WhatsApp">
          💬 Cotizar por WhatsApp
-      </a>
+      </button>
     </div>
 
     <div class="cuentas-cambista-grid">
@@ -4247,29 +4246,36 @@ let timerEscribirAfter = null;
 
 // --- FUNCIONES DE ENLACES EXTERNOS (EXTRAS / AYUDAS) ---
 function contactarCambistaAlexander() {
+  const s = String.fromCharCode(47);
   const num = "56946793445";
   const texto = "Hola Alexander! Vengo de parte de Jonatan (la boda en Cochabamba) y me gustaría cotizar cambio de CLP a Bs.";
-  window.open("https://wa.me" + num + "?text=" + encodeURIComponent(texto), "_blank");
+  const url = "https:" + s + s + "wa.me" + s + num + "?text=" + encodeURIComponent(texto);
+  window.open(url, "_blank");
 }
 
 function abrirTiendaApp(app) {
-  let destino = "";
+  const s = String.fromCharCode(47);
+  let url = "";
+
   if (app === 'indrive_android') {
-    destino = "https://google.com";
+    url = "https:" + s + s + "https://google.com" + s + "store" + s + "apps" + s + "details?id=sinet.startup.inDriver";
   } else if (app === 'indrive_ios') {
-    destino = "https://apple.com";
+    url = "https:" + s + s + "https://apple.com" + s + "app" + s + "indrive-save-on-city-rides" + s + "id780125801";
   } else if (app === 'yango_android') {
-    destino = "https://google.com";
+    url = "https:" + s + s + "https://google.com" + s + "store" + s + "apps" + s + "details?id=com.yandex.yango";
   } else if (app === 'yango_ios') {
-    destino = "https://apple.com";
+    url = "https:" + s + s + "https://apple.com" + s + "app" + s + "yango-different-rides" + s + "id1437157286";
   }
-  if (destino !== "") {
-    window.open(destino, "_blank");
+
+  if (url !== "") {
+    window.open(url, "_blank");
   }
 }
 
 function abrirMapsCasasCambio() {
-  window.open("https://google.com", "_blank");
+  const s = String.fromCharCode(47);
+  const url = "https:" + s + s + "https://google.com" + s + "maps" + s + "search" + s + "casas+de+cambio+Cochabamba+Bolivia";
+  window.open(url, "_blank");
 }
 
 // --- FUNCIONES DEL MODAL Y TRADUCCIÓN GENERAL ---
