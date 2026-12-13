@@ -2199,7 +2199,17 @@ Solo la boda es aquí 🇧🇴, después nos iremos de Luna de Miel a Santiago �
       </li>
 
       <li>
-        <strong data-es="Turismo y seguridad en la ciudad:" data-pt="Turismo e segurança na cidade:">Turismo y seguridad en la ciudad:</strong>
+               <strong data-es="Turismo y seguridad en la ciudad:" data-pt="Turismo e segurança na cidade:">Turismo y seguridad en la ciudad:</strong>
+        <span data-es="Cochabamba tiene lugares muy lindos para recorrer, pero si visitan el centro o La Cancha (la feria grande), lleven sus documentos y dinero en un banano escondido o pegado al cuerpo, eviten usar joyas llamativas y tengan cuidado con el teléfono cerca de las ventanas en los trufis (transporte público) o por motochorros."
+              data-pt="Cochabamba tem lugares lindos para passear, mas se forem ao centro ou à La Cancha (a grande feira local), guardem documentos e dinheiro em uma pochete escondida junto ao corpo, evitem joias chamativas e tenham cuidado com o celular perto das janelas nos trufis (transporte local) ou com motociclistas.">
+          Cochabamba tiene lugares muy lindos para recorrer, pero si visitan el centro o La Cancha (la feria grande), lleven sus documentos y dinero en un banano escondido o pegado al cuerpo, eviten usar joyas llamativas y tengan cuidado con el teléfono cerca de las ventanas en los trufis (transporte público) o por motochorros.
+        </span>
+      </li>
+    </ul>
+  </div>
+
+  <button class="btn btn-outline" id="back-viaje" onclick="openTab('inicio', null)" style="margin-top: 20px;" data-es="← Volver al inicio" data-pt="← Volver al inicio">← Volver al inicio</button>
+</div>
 
     <!-- PÁGINA: TAXIS/INDRIVE -->
     <div id="taxis" class="tab-panel">
@@ -4076,9 +4086,9 @@ function activarModoAdminSecreto() {
 function actualizarIdiomaPrograma(idioma) {
   idiomaActualPrograma = idioma;
 
-  document.querySelectorAll('#programa [data-es]').forEach(el => {
-    el.textContent = el.getAttribute(`data-${idioma}`);
-  });
+ document.querySelectorAll('[data-es]').forEach(el => {
+  el.textContent = el.getAttribute(`data-${idioma}`);
+});
 
   const inputNombre = document.getElementById('after-nombre-invitado');
   if (inputNombre) {
@@ -4734,6 +4744,45 @@ setInterval(() => {
   font-style: italic;
   text-align: center;
   padding: 12px 0;
+}
+.lista-consejos-viaje {
+  text-align: left;
+  line-height: 1.6;
+  padding-left: 20px;
+  margin-top: 15px;
+}
+
+.lista-consejos-viaje > li {
+  margin-bottom: 14px;
+}
+
+.lista-consejos-viaje strong {
+  font-weight: 700;
+  color: #2c352b;
+  display: inline-block;
+  margin-bottom: 2px;
+}
+
+.sublista-viaje {
+  margin-top: 6px;
+  padding-left: 18px;
+}
+
+.sublista-viaje li {
+  margin-bottom: 8px;
+}
+
+.link-oficial-viaje {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: #466343;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.link-oficial-viaje:hover {
+  color: #2b3f29;
 }
 
 </style>
