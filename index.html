@@ -3920,6 +3920,15 @@ window.addEventListener("DOMContentLoaded", () => {
 let idiomaActualPrograma = 'es';
 let listaConfirmadosAfter = [];
 let listaViendoAfter = [];
+let modoAdminAfter = false;
+let clicsAdminAfter = 0;
+
+// 1. Identificador único permanente guardado en el teléfono/PC de cada invitado
+let MI_DISPOSITIVO_ID = localStorage.getItem('boda_after_device_id');
+if (!MI_DISPOSITIVO_ID) {
+  MI_DISPOSITIVO_ID = 'dev_' + Math.random().toString(36).substring(2, 12) + Date.now();
+  localStorage.setItem('boda_after_device_id', MI_DISPOSITIVO_ID);
+}
 
 const MI_SESION_AFTER_ID = 'guest_' + Math.random().toString(36).substring(2, 10);
 let timerEscribirAfter = null;
@@ -3944,6 +3953,19 @@ function cerrarModalAfter() {
 function cerrarModalSiFondo(event) {
   if (event.target.id === 'modal-after-overlay') {
     cerrarModalAfter();
+  }
+}
+
+// Truco secreto para los novios: tocar 5 veces el título "Lista del After" activa/desactiva el modo admin
+function activarModoAdminSecreto() {
+  clicsAdminAfter++;
+  if (clicsAdminAfter >= 5) {
+    modoAdminAfter = !modoAdminAfter;
+    clicsAdminAfter = 0;
+    alert(modoAdminAfter 
+      ? "🔓 Modo Novios activado: ahora puedes eliminar cualquier registro." 
+      : "🔒 Modo Novios desactivado.");
+    renderizarListasAfter();
   }
 }
 
@@ -3996,20 +4018,16 @@ async function eliminarPresenciaFirebase() {
   } catch (e) {}
 }
 
-// Dibuja la lista numerada (#1, #2...), el contador general y el botón X
+// Dibuja la lista mostrando la X SOLO en los registros propios (o en modo admin)
 function renderizarListasAfter() {
   const contEspera = document.getElementById('contenedor-en-espera');
   const ulConfirmados = document.getElementById('lista-confirmados-after');
   const tituloLista = document.querySelector('.lista-after-titulo');
   if (!contEspera || !ulConfirmados) return;
 
-  // Actualiza el título con el conteo general automático
   if (tituloLista) {
     const textoBase = idiomaActualPrograma === 'pt' ? '🎉 Lista do After' : '🎉 Lista del After';
-    const textoTotal = idiomaActualPrograma === 'pt' 
-      ? `Total: ${listaConfirmadosAfter.length}` 
-      : `Total: ${listaConfirmadosAfter.length}`;
-    tituloLista.innerHTML = `<span>${textoBase}</span><span class="contador-total-badge">${textoTotal}</span>`;
+    tituloLista.innerHTML = `<span onclick="activarModoAdminSecreto()" style="cursor:pointer;">${textoBase}</span><span class="contador-total-badge">Total: ${listaConfirmadosAfter.length}</span>`;
   }
 
   // 1. Personas mirando / decidiendo
@@ -4037,11 +4055,20 @@ function renderizarListasAfter() {
   }
 
   const total = listaConfirmadosAfter.length;
-  const titleEliminar = idiomaActualPrograma === 'pt' ? "Cancelar confirmação" : "Cancelar confirmación";
+  const titleEliminar = idiomaActualPrograma === 'pt' ? "Cancelar minha confirmação" : "Cancelar mi confirmación";
 
   ulConfirmados.innerHTML = listaConfirmadosAfter.map((item, index) => {
-    // El más reciente arriba tiene el número más alto (ej: #4, #3, #2, #1)
     const numeroCorrelativo = total - index;
+    // Verifica si este registro pertenece a este teléfono/PC o si está activo el modo novios
+    const esMio = (item.dispositivoId === MI_DISPOSITIVO_ID) || modoAdminAfter;
+
+    const botonEliminarHTML = esMio 
+      ? `<button type="button" 
+                 class="btn-eliminar-confirmado" 
+                 onclick="eliminarConfirmacionAfter('${item.id}', '${item.nombre.replace(/'/g, "\\'")}')"
+                 title="${titleEliminar}">✕</button>`
+      : '';
+
     return `
       <li class="item-lista-after estado-confirmado">
         <div class="item-header-after">
@@ -4049,10 +4076,7 @@ function renderizarListasAfter() {
             <span class="numero-invitado-after">#${numeroCorrelativo}</span>
             <span class="badge-estado badge-confirmado">✅ Confirmado(a)</span>
           </div>
-          <button type="button" 
-                  class="btn-eliminar-confirmado" 
-                  onclick="eliminarConfirmacionAfter('${item.id}', '${item.nombre.replace(/'/g, "\\'")}')"
-                  title="${titleEliminar}">✕</button>
+          ${botonEliminarHTML}
         </div>
         <strong>${item.nombre}</strong>
         <small>${item.local}</small>
@@ -4061,7 +4085,6 @@ function renderizarListasAfter() {
   }).join('');
 }
 
-// Elimina una confirmación de Firebase si alguien se retracta
 async function eliminarConfirmacionAfter(idFirebase, nombreInvitado) {
   const msgConfirm = idiomaActualPrograma === 'pt'
     ? `Deseja cancelar a confirmação de ${nombreInvitado}?`
@@ -4097,11 +4120,24 @@ async function registrarConfirmacionAfter() {
     return;
   }
 
+  const yaExiste = listaConfirmadosAfter.some(
+    item => item.nombre.toLowerCase() === nombre.toLowerCase()
+  );
+  if (yaExiste) {
+    const msgDuplicado = idiomaActualPrograma === 'pt'
+      ? `${nombre} já está na lista!`
+      : `¡${nombre} ya está en la lista!`;
+    alert(msgDuplicado);
+    return;
+  }
+
   btnEnviar.disabled = true;
 
+  // Guarda el registro asociado a la llave única de este dispositivo
   const nuevoRegistro = {
     nombre: nombre,
     local: local,
+    dispositivoId: MI_DISPOSITIVO_ID,
     fecha: new Date().toISOString()
   };
 
@@ -4124,7 +4160,6 @@ async function registrarConfirmacionAfter() {
   }
 }
 
-// Lee desde Firebase conservando el ID único de cada registro
 async function cargarTodoDesdeFirebase() {
   try {
     const [respConf, respViendo] = await Promise.all([
@@ -4153,7 +4188,6 @@ window.addEventListener('beforeunload', eliminarPresenciaFirebase);
 document.getElementById('btn-es')?.addEventListener('click', () => actualizarIdiomaPrograma('es'));
 document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdiomaPrograma('pt'));
 
-// Carga inicial para mostrar el conteo desde que abren la pestaña
 cargarTodoDesdeFirebase();
 
 setInterval(() => {
