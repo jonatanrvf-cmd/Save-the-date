@@ -1924,17 +1924,24 @@ body.admin-mode .wish-item {
       <button type="button" 
               id="btn-toggle-after" 
               class="btn-overlay-after" 
-              onclick="toggleInfoAfter()"
+              onclick="abrirModalAfter()"
               aria-label="Confirma aquí">
       </button>
     </div>
 
-    <!-- Panel desplegable oculto inicialmente (alineado con el ancho de la imagen) -->
-    <div id="panel-info-after" class="panel-after-oculto">
+  </div>
+
+  <!-- VENTANA MODAL CENTRADA ENCIMA DE LA HOJA -->
+  <div id="modal-after-overlay" class="modal-after-backdrop" onclick="cerrarModalSiFondo(event)">
+    <div class="modal-after-ventana">
+      <button type="button" class="btn-cerrar-modal" onclick="cerrarModalAfter()" aria-label="Cerrar">✕</button>
+      
       <div class="after-grid-dos-columnas">
         
         <!-- COLUMNA IZQUIERDA: Indicaciones, precios y formulario -->
         <div class="after-col-izq">
+          <h3 class="modal-after-titulo" data-es="🎉 ¡La fiesta continúa! (After)" data-pt="🎉 A festa continua! (After)">🎉 ¡La fiesta continúa! (After)</h3>
+
           <div class="after-locales">
             <div class="local-card">
               <h4>🎉 Alice Park <small data-es="(Disco principal • Cierra 03:00 AM)" data-pt="(Balada principal • Fecha às 03:00)">(Disco principal • Cierra 03:00 AM)</small></h4>
@@ -1955,7 +1962,7 @@ body.admin-mode .wish-item {
 
           <p class="nota-moneda" 
              data-es="* El pago en la entrada es únicamente en Bolivianos (Bs). Los valores en CLP, R$ y USD son solo informativos y aproximados." 
-             data-pt="* O pagamento na entrada é feito apenas em Bolivianos (Bs). Os valores em CLP, R$ e USD são apenas informativos e aproximados.">
+             data-pt="* O pagamento na entrada é feito apenas em Bolivianos (Bs). Os valores em CLP, R$ e USD são apenas informativos y aproximados.">
              * El pago en la entrada es únicamente en Bolivianos (Bs). Los valores en CLP, R$ y USD son solo informativos y aproximados.
           </p>
 
@@ -1975,12 +1982,12 @@ body.admin-mode .wish-item {
             <input type="text" 
                    id="after-nombre-invitado" 
                    class="input-after" 
-                   oninput="actualizarVistaPreviaEspera()"
+                   oninput="notificarEnLineaFirebase()"
                    placeholder="Nombre y Apellido" 
                    data-placeholder-es="Nombre y Apellido" 
                    data-placeholder-pt="Nome e Sobrenome">
 
-            <select id="after-opcion-local" class="select-after" onchange="actualizarVistaPreviaEspera()">
+            <select id="after-opcion-local" class="select-after" onchange="notificarEnLineaFirebase()">
               <option value="Alice Park (hasta 3 AM)" data-es="Solo Alice Park (hasta 03:00 AM)" data-pt="Apenas Alice Park (até 03:00)">Solo Alice Park (hasta 03:00 AM)</option>
               <option value="Alice Club (desde 3 AM)" data-es="Solo Alice Club (desde 03:00 AM)" data-pt="Apenas Alice Club (a partir das 03:00)">Solo Alice Club (desde 03:00 AM)</option>
               <option value="Ambos (Alice Park + Alice Club)" data-es="¡Ambos! (Alice Park + Alice Club)" data-pt="Ambos! (Alice Park + Alice Club)">¡Ambos! (Alice Park + Alice Club)</option>
@@ -1990,26 +1997,22 @@ body.admin-mode .wish-item {
                     id="btn-enviar-after" 
                     class="btn-after" 
                     onclick="registrarConfirmacionAfter()"
-                    data-es="Confirmar asistencia al After" 
-                    data-pt="Confirmar presença no After">
-              Confirmar asistencia al After
+                    data-es="Confirmar asistencia" 
+                    data-pt="Confirmar presença">
+              Confirmar asistencia
             </button>
           </div>
         </div>
 
-        <!-- COLUMNA DERECHA: Lista en vivo (En espera y Confirmados) -->
+        <!-- COLUMNA DERECHA: Lista en tiempo real (Viendo / Decidiendo y Confirmados) -->
         <div class="after-col-der">
           <div class="lista-after-box">
-            <h4 class="lista-after-titulo" data-es="🎉 Lista del After" data-pt="🎉 Lista do After">🎉 Lista del After</h4>
+            <h4 class="lista-after-titulo" data-es="👀 En vivo • Lista del After" data-pt="👀 Ao vivo • Lista do After">👀 En vivo • Lista del After</h4>
             
-            <!-- Bloque dinámico: quién está escribiendo / en espera -->
-            <div id="item-en-espera" class="item-lista-after estado-espera" style="display: none;">
-              <span class="badge-estado badge-espera" data-es="⏳ En espera de confirmación" data-pt="⏳ Aguardando confirmação">⏳ En espera de confirmación</span>
-              <strong id="nombre-en-espera"></strong>
-              <small id="destino-en-espera"></small>
-            </div>
+            <!-- Bloque dinámico: quienes están viendo / escribiendo en línea sin decidirse aún -->
+            <div id="contenedor-en-espera"></div>
 
-            <!-- Lista en tiempo real desde Firebase -->
+            <!-- Lista definitiva de confirmados desde Firebase -->
             <ul id="lista-confirmados-after" class="ul-confirmados">
               <li class="lista-vacia-msg" data-es="Cargando lista..." data-pt="Carregando lista...">
                 Cargando lista...
@@ -2020,7 +2023,6 @@ body.admin-mode .wish-item {
 
       </div>
     </div>
-
   </div>
 
   <button class="btn btn-outline" id="back-1" onclick="openTab('inicio', null)" style="margin-top: 20px;">← Volver al inicio</button>
@@ -3860,21 +3862,40 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
- let idiomaActualPrograma = 'es';
+let idiomaActualPrograma = 'es';
 let listaConfirmadosAfter = [];
+let listaViendoAfter = [];
 
-// Despliega el panel y desplaza la vista suavemente hacia él
-function toggleInfoAfter() {
-  const panel = document.getElementById('panel-info-after');
-  if (panel) {
-    panel.classList.toggle('abierto');
-    if (panel.classList.contains('abierto')) {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+// Identificador único de esta sesión para rastrear quién está mirando/decidiendo en tiempo real
+const MI_SESION_AFTER_ID = 'guest_' + Math.random().toString(36).substring(2, 10);
+let timerEscribirAfter = null;
+
+// Abre la ventana modal centrada y avisa a Firebase que hay alguien mirando
+function abrirModalAfter() {
+  const modal = document.getElementById('modal-after-overlay');
+  if (modal) {
+    modal.classList.add('abierto');
+    notificarEnLineaFirebase();
+    cargarTodoDesdeFirebase();
   }
 }
 
-// Traduce el formulario y la lista entre Español y Portugués
+// Cierra la ventana modal y quita la presencia temporal de "viendo"
+function cerrarModalAfter() {
+  const modal = document.getElementById('modal-after-overlay');
+  if (modal) {
+    modal.classList.remove('abierto');
+    eliminarPresenciaFirebase();
+  }
+}
+
+function cerrarModalSiFondo(event) {
+  if (event.target.id === 'modal-after-overlay') {
+    cerrarModalAfter();
+  }
+}
+
+// Traduce textos entre Español y Portugués
 function actualizarIdiomaPrograma(idioma) {
   idiomaActualPrograma = idioma;
 
@@ -3886,49 +3907,89 @@ function actualizarIdiomaPrograma(idioma) {
   if (inputNombre) {
     inputNombre.placeholder = inputNombre.getAttribute(`data-placeholder-${idioma}`);
   }
-  renderizarListaAfter();
+  renderizarListasAfter();
 }
 
-// Muestra en vivo "⏳ En espera de confirmación" mientras escribe
-function actualizarVistaPreviaEspera() {
-  const nombre = document.getElementById('after-nombre-invitado').value.trim();
-  const local = document.getElementById('after-opcion-local').value;
-  const cajaEspera = document.getElementById('item-en-espera');
+// Envía a Firebase el estado en vivo ("viendo / escribiendo" sin confirmar aún)
+function notificarEnLineaFirebase() {
+  clearTimeout(timerEscribirAfter);
+  timerEscribirAfter = setTimeout(async () => {
+    const inputNombre = document.getElementById('after-nombre-invitado');
+    const selectLocal = document.getElementById('after-opcion-local');
+    if (!inputNombre || !selectLocal) return;
 
-  if (!cajaEspera) return;
+    const nombre = inputNombre.value.trim();
+    const local = selectLocal.value;
 
-  if (nombre.length > 0) {
-    cajaEspera.style.display = 'flex';
-    document.getElementById('nombre-en-espera').textContent = nombre;
-    document.getElementById('destino-en-espera').textContent = local;
-  } else {
-    cajaEspera.style.display = 'none';
-  }
+    const payload = {
+      nombre: nombre || (idiomaActualPrograma === 'pt' ? 'Convidado(a) olhando...' : 'Invitado(a) mirando...'),
+      local: nombre ? local : (idiomaActualPrograma === 'pt' ? 'Decidindo...' : 'Decidiendo...'),
+      tieneNombre: nombre.length > 0,
+      timestamp: Date.now()
+    };
+
+    try {
+      await fetch(`${FIREBASE_DB_URL}/after_viendo/${MI_SESION_AFTER_ID}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      cargarTodoDesdeFirebase();
+    } catch (e) {}
+  }, 300);
 }
 
-// Dibuja la lista de confirmados en la columna derecha
-function renderizarListaAfter() {
-  const ul = document.getElementById('lista-confirmados-after');
-  if (!ul) return;
+async function eliminarPresenciaFirebase() {
+  try {
+    await fetch(`${FIREBASE_DB_URL}/after_viendo/${MI_SESION_AFTER_ID}.json`, {
+      method: 'DELETE'
+    });
+  } catch (e) {}
+}
 
+// Dibuja en la columna derecha tanto los que están mirando/en espera como los confirmados
+function renderizarListasAfter() {
+  const contEspera = document.getElementById('contenedor-en-espera');
+  const ulConfirmados = document.getElementById('lista-confirmados-after');
+  if (!contEspera || !ulConfirmados) return;
+
+  // 1. Renderizar personas activas mirando / decidiendo (últimos 45 segundos)
+  const ahora = Date.now();
+  const activos = listaViendoAfter.filter(v => (ahora - v.timestamp) < 45000);
+
+  const badgeEspera = idiomaActualPrograma === 'pt' 
+    ? "⏳ Vendo / Aguardando confirmação" 
+    : "⏳ Mirando / En espera de confirmar";
+
+  contEspera.innerHTML = activos.map(v => `
+    <div class="item-lista-after estado-espera">
+      <span class="badge-estado badge-espera">${badgeEspera}</span>
+      <strong>${v.nombre}</strong>
+      <small>${v.local}</small>
+    </div>
+  `).join('');
+
+  // 2. Renderizar lista definitiva de confirmados
   if (listaConfirmadosAfter.length === 0) {
     const txtVacio = idiomaActualPrograma === 'pt' 
       ? "Ainda não há confirmados. Seja o primeiro!" 
       : "Aún no hay confirmados. ¡Sé el primero!";
-    ul.innerHTML = `<li class="lista-vacia-msg">${txtVacio}</li>`;
+    ulConfirmados.innerHTML = `<li class="lista-vacia-msg">${txtVacio}</li>`;
     return;
   }
 
-  ul.innerHTML = listaConfirmadosAfter.map(item => `
+  const badgeConf = idiomaActualPrograma === 'pt' ? "✅ Confirmado(a)" : "✅ Confirmado(a)";
+
+  ulConfirmados.innerHTML = listaConfirmadosAfter.map(item => `
     <li class="item-lista-after estado-confirmado">
-      <span class="badge-estado badge-confirmado">✅ Confirmado(a)</span>
+      <span class="badge-estado badge-confirmado">${badgeConf}</span>
       <strong>${item.nombre}</strong>
       <small>${item.local}</small>
     </li>
   `).join('');
 }
 
-// Guarda la confirmación directamente en tu Firebase (boda-melissa-jonatan)
+// Guarda la confirmación definitiva en Firebase y quita de "en espera"
 async function registrarConfirmacionAfter() {
   const inputNombre = document.getElementById('after-nombre-invitado');
   const selectLocal = document.getElementById('after-opcion-local');
@@ -3962,42 +4023,48 @@ async function registrarConfirmacionAfter() {
 
     if (respuesta.ok) {
       inputNombre.value = "";
-      document.getElementById('item-en-espera').style.display = 'none';
-      await cargarConfirmadosDesdeFirebase();
-    } else {
-      alert("Hubo un problema al guardar. Intenta nuevamente.");
+      await eliminarPresenciaFirebase();
+      await cargarTodoDesdeFirebase();
     }
   } catch (error) {
-    console.error("Error conectando con Firebase:", error);
-    alert("Error de conexión. Revisa tu internet e intenta otra vez.");
+    alert("Error de conexión con la lista. Intenta nuevamente.");
   } finally {
     btnEnviar.disabled = false;
   }
 }
 
-// Lee todos los confirmados desde tu Firebase en tiempo real
-async function cargarConfirmadosDesdeFirebase() {
+// Consulta Firebase (tanto los que están mirando como los confirmados)
+async function cargarTodoDesdeFirebase() {
   try {
-    const respuesta = await fetch(`${FIREBASE_DB_URL}/after_confirmados.json`);
-    const datos = await respuesta.json();
+    const [respConf, respViendo] = await Promise.all([
+      fetch(`${FIREBASE_DB_URL}/after_confirmados.json`),
+      fetch(`${FIREBASE_DB_URL}/after_viendo.json`)
+    ]);
 
-    if (datos) {
-      listaConfirmadosAfter = Object.values(datos).reverse();
-    } else {
-      listaConfirmadosAfter = [];
-    }
-    renderizarListaAfter();
-  } catch (error) {
-    console.error("Error leyendo lista de Firebase:", error);
-  }
+    const datosConf = await respConf.json();
+    const datosViendo = await respViendo.json();
+
+    listaConfirmadosAfter = datosConf ? Object.values(datosConf).reverse() : [];
+    listaViendoAfter = datosViendo ? Object.values(datosViendo) : [];
+
+    renderizarListasAfter();
+  } catch (e) {}
 }
+
+// Limpia el estado "mirando" si el invitado cierra la pestaña del navegador
+window.addEventListener('beforeunload', eliminarPresenciaFirebase);
 
 document.getElementById('btn-es')?.addEventListener('click', () => actualizarIdiomaPrograma('es'));
 document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdiomaPrograma('pt'));
 
-// Carga inicial y refresco automático cada 8 segundos
-cargarConfirmadosDesdeFirebase();
-setInterval(cargarConfirmadosDesdeFirebase, 8000);
+// Refresco en tiempo real cada 4 segundos mientras el modal está abierto
+setInterval(() => {
+  const modal = document.getElementById('modal-after-overlay');
+  if (modal && modal.classList.contains('abierto')) {
+    notificarEnLineaFirebase();
+    cargarTodoDesdeFirebase();
+  }
+}, 4000);
 
 </script>
 <style>
@@ -4053,9 +4120,9 @@ setInterval(cargarConfirmadosDesdeFirebase, 8000);
   0% { transform: scale(0.8); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
-/* Contenedor principal alineado al ancho de la imagen */
+/* Contenedor de la imagen del Programa */
 .programa-imagen-wrapper {
-  max-width: 720px;
+  max-width: 680px;
   margin: 15px auto;
   padding: 0 12px;
   box-sizing: border-box;
@@ -4091,51 +4158,97 @@ setInterval(cargarConfirmadosDesdeFirebase, 8000);
 }
 
 .btn-overlay-after:hover {
-  background-color: rgba(255, 255, 255, 0.22);
-  box-shadow: 0 0 10px rgba(158, 179, 152, 0.85);
+  background-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 12px rgba(158, 179, 152, 0.9);
 }
 
-/* Panel desplegable alineado debajo de la hoja */
-.panel-after-oculto {
+/* VENTANA MODAL CENTRADA SOBRE LA PÁGINA */
+.modal-after-backdrop {
   display: none;
-  width: 100%;
-  margin-top: 16px;
-  padding: 18px;
-  background: #fdfbf4;
-  border: 1.5px dashed #8a9a86;
-  border-radius: 12px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(25, 30, 24, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
   box-sizing: border-box;
+}
+
+.modal-after-backdrop.abierto {
+  display: flex;
+  animation: fadeInModal 0.2s ease;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-after-ventana {
+  position: relative;
+  background: #fdfbf4;
+  border: 2px solid #d5cebc;
+  border-radius: 16px;
+  max-width: 820px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
   text-align: left;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
 }
 
-.panel-after-oculto.abierto {
-  display: block;
-  animation: aparecerSuave 0.25s ease;
+.btn-cerrar-modal {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: #ece7d8;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #444444;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@keyframes aparecerSuave {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
+.btn-cerrar-modal:hover {
+  background: #dcd4c0;
 }
 
-/* División en 2 columnas dentro del panel desplegable */
+.modal-after-titulo {
+  margin: 0 0 12px 0;
+  font-size: 1.25rem;
+  color: #3d4c3b;
+}
+
+/* División en 2 columnas dentro del modal */
 .after-grid-dos-columnas {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
   align-items: flex-start;
+  margin-top: 8px;
 }
 
 .after-col-izq {
-  flex: 1 1 340px;
+  flex: 1 1 360px;
 }
 
 .after-col-der {
-  flex: 1 1 250px;
+  flex: 1 1 260px;
 }
 
-/* Estilos Columna Izquierda (Precios, ID y Formulario) */
 .after-locales {
   display: flex;
   flex-direction: column;
@@ -4169,7 +4282,7 @@ setInterval(cargarConfirmadosDesdeFirebase, 8000);
 
 .monedas-extra {
   color: #666666;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
 
 .nota-moneda {
@@ -4188,7 +4301,7 @@ setInterval(cargarConfirmadosDesdeFirebase, 8000);
   color: #7a5c12;
   padding: 8px 12px;
   border-radius: 6px;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   margin-bottom: 12px;
 }
 
@@ -4239,7 +4352,7 @@ setInterval(cargarConfirmadosDesdeFirebase, 8000);
   cursor: not-allowed;
 }
 
-/* Estilos Columna Derecha (Lista en vivo) */
+/* Lista derecha en tiempo real */
 .lista-after-box {
   background: #ffffff;
   border: 1px solid #e2dfd5;
@@ -4275,13 +4388,12 @@ setInterval(cargarConfirmadosDesdeFirebase, 8000);
   display: flex;
   flex-direction: column;
   gap: 2px;
-  animation: aparecerSuave 0.25s ease;
 }
 
 .estado-espera {
   background-color: #fffdf5;
   border: 1.5px dashed #e0b84c;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .estado-confirmado {
