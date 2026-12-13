@@ -4228,286 +4228,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
-let idiomaActualPrograma = 'es';
-let listaConfirmadosAfter = [];
-let listaViendoAfter = [];
-let modoAdminAfter = false;
-let clicsAdminAfter = 0;
 
-// 1. Identificador único permanente guardado en el teléfono/PC de cada invitado
-let MI_DISPOSITIVO_ID = localStorage.getItem('boda_after_device_id');
-if (!MI_DISPOSITIVO_ID) {
-  MI_DISPOSITIVO_ID = 'dev_' + Math.random().toString(36).substring(2, 12) + Date.now();
-  localStorage.setItem('boda_after_device_id', MI_DISPOSITIVO_ID);
-}
-
-const MI_SESION_AFTER_ID = 'guest_' + Math.random().toString(36).substring(2, 10);
-let timerEscribirAfter = null;
-
-function abrirModalAfter() {
-  const modal = document.getElementById('modal-after-overlay');
-  if (modal) {
-    modal.classList.add('abierto');
-    notificarEnLineaFirebase();
-    cargarTodoDesdeFirebase();
-  }
-}
-
-function cerrarModalAfter() {
-  const modal = document.getElementById('modal-after-overlay');
-  if (modal) {
-    modal.classList.remove('abierto');
-    eliminarPresenciaFirebase();
-  }
-}
-
-function cerrarModalSiFondo(event) {
-  if (event.target.id === 'modal-after-overlay') {
-    cerrarModalAfter();
-  }
-}
-
-// Truco secreto para los novios: tocar 5 veces el título "Lista del After" activa/desactiva el modo admin
-function activarModoAdminSecreto() {
-  clicsAdminAfter++;
-  if (clicsAdminAfter >= 5) {
-    modoAdminAfter = !modoAdminAfter;
-    clicsAdminAfter = 0;
-    alert(modoAdminAfter 
-      ? "🔓 Modo Novios activado: ahora puedes eliminar cualquier registro." 
-      : "🔒 Modo Novios desactivado.");
-    renderizarListasAfter();
-  }
-}
-
-function actualizarIdiomaPrograma(idioma) {
-  idiomaActualPrograma = idioma;
-
- document.querySelectorAll('[data-es]').forEach(el => {
-  el.textContent = el.getAttribute(`data-${idioma}`);
-});
-
-  const inputNombre = document.getElementById('after-nombre-invitado');
-  if (inputNombre) {
-    inputNombre.placeholder = inputNombre.getAttribute(`data-placeholder-${idioma}`);
-  }
-  renderizarListasAfter();
-}
-
-function notificarEnLineaFirebase() {
-  clearTimeout(timerEscribirAfter);
-  timerEscribirAfter = setTimeout(async () => {
-    const inputNombre = document.getElementById('after-nombre-invitado');
-    const selectLocal = document.getElementById('after-opcion-local');
-    if (!inputNombre || !selectLocal) return;
-
-    const nombre = inputNombre.value.trim();
-    const local = selectLocal.value;
-
-    const payload = {
-      nombre: nombre || (idiomaActualPrograma === 'pt' ? 'Convidado(a) olhando...' : 'Invitado(a) mirando...'),
-      local: nombre ? local : (idiomaActualPrograma === 'pt' ? 'Decidindo...' : 'Decidiendo...'),
-      timestamp: Date.now()
-    };
-
-    try {
-      await fetch(`${FIREBASE_DB_URL}/after_viendo/${MI_SESION_AFTER_ID}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      cargarTodoDesdeFirebase();
-    } catch (e) {}
-  }, 300);
-}
-
-async function eliminarPresenciaFirebase() {
-  try {
-    await fetch(`${FIREBASE_DB_URL}/after_viendo/${MI_SESION_AFTER_ID}.json`, {
-      method: 'DELETE'
-    });
-  } catch (e) {}
-}
-
-// Dibuja la lista mostrando la X SOLO en los registros propios (o en modo admin)
-function renderizarListasAfter() {
-  const contEspera = document.getElementById('contenedor-en-espera');
-  const ulConfirmados = document.getElementById('lista-confirmados-after');
-  const tituloLista = document.querySelector('.lista-after-titulo');
-  if (!contEspera || !ulConfirmados) return;
-
-  if (tituloLista) {
-    const textoBase = idiomaActualPrograma === 'pt' ? '🎉 Lista do After' : '🎉 Lista del After';
-    tituloLista.innerHTML = `<span onclick="activarModoAdminSecreto()" style="cursor:pointer;">${textoBase}</span><span class="contador-total-badge">Total: ${listaConfirmadosAfter.length}</span>`;
-  }
-
-  // 1. Personas mirando / decidiendo
-  const ahora = Date.now();
-  const activos = listaViendoAfter.filter(v => (ahora - v.timestamp) < 45000);
-  const badgeEspera = idiomaActualPrograma === 'pt' 
-    ? "⏳ Vendo / Aguardando confirmação" 
-    : "⏳ Mirando / En espera de confirmar";
-
-  contEspera.innerHTML = activos.map(v => `
-    <div class="item-lista-after estado-espera">
-      <span class="badge-estado badge-espera">${badgeEspera}</span>
-      <strong>${v.nombre}</strong>
-      <small>${v.local}</small>
-    </div>
-  `).join('');
-
-  // 2. Lista definitiva numerada
-  if (listaConfirmadosAfter.length === 0) {
-    const txtVacio = idiomaActualPrograma === 'pt' 
-      ? "Ainda não há confirmados. Seja o primeiro!" 
-      : "Aún no hay confirmados. ¡Sé el primero!";
-    ulConfirmados.innerHTML = `<li class="lista-vacia-msg">${txtVacio}</li>`;
-    return;
-  }
-
-  const total = listaConfirmadosAfter.length;
-  const titleEliminar = idiomaActualPrograma === 'pt' ? "Cancelar minha confirmação" : "Cancelar mi confirmación";
-
-  ulConfirmados.innerHTML = listaConfirmadosAfter.map((item, index) => {
-    const numeroCorrelativo = total - index;
-    // Verifica si este registro pertenece a este teléfono/PC o si está activo el modo novios
-    const esMio = (item.dispositivoId === MI_DISPOSITIVO_ID) || modoAdminAfter;
-
-    const botonEliminarHTML = esMio 
-      ? `<button type="button" 
-                 class="btn-eliminar-confirmado" 
-                 onclick="eliminarConfirmacionAfter('${item.id}', '${item.nombre.replace(/'/g, "\\'")}')"
-                 title="${titleEliminar}">✕</button>`
-      : '';
-
-    return `
-      <li class="item-lista-after estado-confirmado">
-        <div class="item-header-after">
-          <div>
-            <span class="numero-invitado-after">#${numeroCorrelativo}</span>
-            <span class="badge-estado badge-confirmado">✅ Confirmado(a)</span>
-          </div>
-          ${botonEliminarHTML}
-        </div>
-        <strong>${item.nombre}</strong>
-        <small>${item.local}</small>
-      </li>
-    `;
-  }).join('');
-}
-
-async function eliminarConfirmacionAfter(idFirebase, nombreInvitado) {
-  const msgConfirm = idiomaActualPrograma === 'pt'
-    ? `Deseja cancelar a confirmação de ${nombreInvitado}?`
-    : `¿Seguro que deseas cancelar la confirmación de ${nombreInvitado}?`;
-
-  if (!confirm(msgConfirm)) return;
-
-  try {
-    const resp = await fetch(`${FIREBASE_DB_URL}/after_confirmados/${idFirebase}.json`, {
-      method: 'DELETE'
-    });
-    if (resp.ok) {
-      await cargarTodoDesdeFirebase();
-    }
-  } catch (e) {
-    alert("No se pudo cancelar en este momento. Intenta nuevamente.");
-  }
-}
-
-async function registrarConfirmacionAfter() {
-  const inputNombre = document.getElementById('after-nombre-invitado');
-  const selectLocal = document.getElementById('after-opcion-local');
-  const btnEnviar = document.getElementById('btn-enviar-after');
-
-  const nombre = inputNombre.value.trim();
-  const local = selectLocal.value;
-
-  if (!nombre) {
-    alert(idiomaActualPrograma === 'pt' 
-      ? "Por favor, digite seu Nome e Sobrenome antes de confirmar." 
-      : "Por favor, escribe tu Nombre y Apellido antes de confirmar.");
-    inputNombre.focus();
-    return;
-  }
-
-  const yaExiste = listaConfirmadosAfter.some(
-    item => item.nombre.toLowerCase() === nombre.toLowerCase()
-  );
-  if (yaExiste) {
-    const msgDuplicado = idiomaActualPrograma === 'pt'
-      ? `${nombre} já está na lista!`
-      : `¡${nombre} ya está en la lista!`;
-    alert(msgDuplicado);
-    return;
-  }
-
-  btnEnviar.disabled = true;
-
-  // Guarda el registro asociado a la llave única de este dispositivo
-  const nuevoRegistro = {
-    nombre: nombre,
-    local: local,
-    dispositivoId: MI_DISPOSITIVO_ID,
-    fecha: new Date().toISOString()
-  };
-
-  try {
-    const respuesta = await fetch(`${FIREBASE_DB_URL}/after_confirmados.json`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(nuevoRegistro)
-    });
-
-    if (respuesta.ok) {
-      inputNombre.value = "";
-      await eliminarPresenciaFirebase();
-      await cargarTodoDesdeFirebase();
-    }
-  } catch (error) {
-    alert("Error de conexión con la lista. Intenta nuevamente.");
-  } finally {
-    btnEnviar.disabled = false;
-  }
-}
-
-async function cargarTodoDesdeFirebase() {
-  try {
-    const [respConf, respViendo] = await Promise.all([
-      fetch(`${FIREBASE_DB_URL}/after_confirmados.json`),
-      fetch(`${FIREBASE_DB_URL}/after_viendo.json`)
-    ]);
-
-    const datosConf = await respConf.json();
-    const datosViendo = await respViendo.json();
-
-    if (datosConf) {
-      listaConfirmadosAfter = Object.entries(datosConf)
-        .map(([id, val]) => ({ id, ...val }))
-        .reverse();
-    } else {
-      listaConfirmadosAfter = [];
-    }
-
-    listaViendoAfter = datosViendo ? Object.values(datosViendo) : [];
-    renderizarListasAfter();
-  } catch (e) {}
-}
-
-window.addEventListener('beforeunload', eliminarPresenciaFirebase);
-
-document.getElementById('btn-es')?.addEventListener('click', () => actualizarIdiomaPrograma('es'));
-document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdiomaPrograma('pt'));
-
-cargarTodoDesdeFirebase();
-
-setInterval(() => {
-  const modal = document.getElementById('modal-after-overlay');
-  if (modal && modal.classList.contains('abierto')) {
-    notificarEnLineaFirebase();
-    cargarTodoDesdeFirebase();
-  }
-}, 4000);
 let idiomaActualPrograma = 'es';
 let listaConfirmadosAfter = [];
 let listaViendoAfter = [];
@@ -4528,25 +4249,27 @@ let timerEscribirAfter = null;
 function contactarCambistaAlexander() {
   const num = "56946793445";
   const texto = "Hola Alexander! Vengo de parte de Jonatan (la boda en Cochabamba) y me gustaría cotizar cambio de CLP a Bs.";
-  const dominio = "wa" + "." + "me";
-  window.open("https://" + dominio + "/" + num + "?text=" + encodeURIComponent(texto), "_blank");
+  window.open("https://wa.me" + num + "?text=" + encodeURIComponent(texto), "_blank");
 }
-function abrirTiendaApp(app) {
-  const urls = {
-    indrive_android: ['https://', 'https://google.com', '/store/apps/details?id=sinet.startup.inDriver'],
-    indrive_ios:     ['https://', 'https://apple.com', '/app/indrive-save-on-city-rides/id780125801'],
-    yango_android:   ['https://', 'https://google.com', '/store/apps/details?id=com.yandex.yango'],
-    yango_ios:       ['https://', 'https://apple.com', '/app/yango-different-rides/id1437157286']
-  };
 
-  if (urls[app]) {
-    window.open(urls[app].join(''), '_blank');
+function abrirTiendaApp(app) {
+  let destino = "";
+  if (app === 'indrive_android') {
+    destino = "https://google.com";
+  } else if (app === 'indrive_ios') {
+    destino = "https://apple.com";
+  } else if (app === 'yango_android') {
+    destino = "https://google.com";
+  } else if (app === 'yango_ios') {
+    destino = "https://apple.com";
+  }
+  if (destino !== "") {
+    window.open(destino, "_blank");
   }
 }
 
 function abrirMapsCasasCambio() {
-  const partesMaps = ['https://', 'www.google.com', '/maps/search/casas+de+cambio+Cochabamba+Bolivia'];
-  window.open(partesMaps.join(''), '_blank');
+  window.open("https://google.com", "_blank");
 }
 
 // --- FUNCIONES DEL MODAL Y TRADUCCIÓN GENERAL ---
