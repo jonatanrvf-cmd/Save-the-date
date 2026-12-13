@@ -1350,6 +1350,61 @@ body.admin-mode .wish-item {
   from { opacity: 0; transform: scale(0.95); }
   to { opacity: 1; transform: scale(1); }
 }
+/* Encabezado con contador total */
+.lista-after-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contador-total-badge {
+  background-color: #5a6e58;
+  color: #ffffff;
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+/* Fila superior de cada tarjeta (Estado + Número + Botón X) */
+.item-header-after {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.numero-invitado-after {
+  background-color: #ece8dd;
+  color: #4a463d;
+  font-weight: bold;
+  font-size: 0.75rem;
+  padding: 1px 7px;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+
+.btn-eliminar-confirmado {
+  background: transparent;
+  border: 1px solid #e0d8c8;
+  color: #999999;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+
+.btn-eliminar-confirmado:hover {
+  background-color: #ffeaea;
+  border-color: #e57373;
+  color: #c62828;
+}
 
 </style>
 </head>
@@ -3866,11 +3921,9 @@ let idiomaActualPrograma = 'es';
 let listaConfirmadosAfter = [];
 let listaViendoAfter = [];
 
-// Identificador único de esta sesión para rastrear quién está mirando/decidiendo en tiempo real
 const MI_SESION_AFTER_ID = 'guest_' + Math.random().toString(36).substring(2, 10);
 let timerEscribirAfter = null;
 
-// Abre la ventana modal centrada y avisa a Firebase que hay alguien mirando
 function abrirModalAfter() {
   const modal = document.getElementById('modal-after-overlay');
   if (modal) {
@@ -3880,7 +3933,6 @@ function abrirModalAfter() {
   }
 }
 
-// Cierra la ventana modal y quita la presencia temporal de "viendo"
 function cerrarModalAfter() {
   const modal = document.getElementById('modal-after-overlay');
   if (modal) {
@@ -3895,7 +3947,6 @@ function cerrarModalSiFondo(event) {
   }
 }
 
-// Traduce textos entre Español y Portugués
 function actualizarIdiomaPrograma(idioma) {
   idiomaActualPrograma = idioma;
 
@@ -3910,7 +3961,6 @@ function actualizarIdiomaPrograma(idioma) {
   renderizarListasAfter();
 }
 
-// Envía a Firebase el estado en vivo ("viendo / escribiendo" sin confirmar aún)
 function notificarEnLineaFirebase() {
   clearTimeout(timerEscribirAfter);
   timerEscribirAfter = setTimeout(async () => {
@@ -3924,7 +3974,6 @@ function notificarEnLineaFirebase() {
     const payload = {
       nombre: nombre || (idiomaActualPrograma === 'pt' ? 'Convidado(a) olhando...' : 'Invitado(a) mirando...'),
       local: nombre ? local : (idiomaActualPrograma === 'pt' ? 'Decidindo...' : 'Decidiendo...'),
-      tieneNombre: nombre.length > 0,
       timestamp: Date.now()
     };
 
@@ -3947,16 +3996,25 @@ async function eliminarPresenciaFirebase() {
   } catch (e) {}
 }
 
-// Dibuja en la columna derecha tanto los que están mirando/en espera como los confirmados
+// Dibuja la lista numerada (#1, #2...), el contador general y el botón X
 function renderizarListasAfter() {
   const contEspera = document.getElementById('contenedor-en-espera');
   const ulConfirmados = document.getElementById('lista-confirmados-after');
+  const tituloLista = document.querySelector('.lista-after-titulo');
   if (!contEspera || !ulConfirmados) return;
 
-  // 1. Renderizar personas activas mirando / decidiendo (últimos 45 segundos)
+  // Actualiza el título con el conteo general automático
+  if (tituloLista) {
+    const textoBase = idiomaActualPrograma === 'pt' ? '🎉 Lista do After' : '🎉 Lista del After';
+    const textoTotal = idiomaActualPrograma === 'pt' 
+      ? `Total: ${listaConfirmadosAfter.length}` 
+      : `Total: ${listaConfirmadosAfter.length}`;
+    tituloLista.innerHTML = `<span>${textoBase}</span><span class="contador-total-badge">${textoTotal}</span>`;
+  }
+
+  // 1. Personas mirando / decidiendo
   const ahora = Date.now();
   const activos = listaViendoAfter.filter(v => (ahora - v.timestamp) < 45000);
-
   const badgeEspera = idiomaActualPrograma === 'pt' 
     ? "⏳ Vendo / Aguardando confirmação" 
     : "⏳ Mirando / En espera de confirmar";
@@ -3969,7 +4027,7 @@ function renderizarListasAfter() {
     </div>
   `).join('');
 
-  // 2. Renderizar lista definitiva de confirmados
+  // 2. Lista definitiva numerada
   if (listaConfirmadosAfter.length === 0) {
     const txtVacio = idiomaActualPrograma === 'pt' 
       ? "Ainda não há confirmados. Seja o primeiro!" 
@@ -3978,18 +4036,51 @@ function renderizarListasAfter() {
     return;
   }
 
-  const badgeConf = idiomaActualPrograma === 'pt' ? "✅ Confirmado(a)" : "✅ Confirmado(a)";
+  const total = listaConfirmadosAfter.length;
+  const titleEliminar = idiomaActualPrograma === 'pt' ? "Cancelar confirmação" : "Cancelar confirmación";
 
-  ulConfirmados.innerHTML = listaConfirmadosAfter.map(item => `
-    <li class="item-lista-after estado-confirmado">
-      <span class="badge-estado badge-confirmado">${badgeConf}</span>
-      <strong>${item.nombre}</strong>
-      <small>${item.local}</small>
-    </li>
-  `).join('');
+  ulConfirmados.innerHTML = listaConfirmadosAfter.map((item, index) => {
+    // El más reciente arriba tiene el número más alto (ej: #4, #3, #2, #1)
+    const numeroCorrelativo = total - index;
+    return `
+      <li class="item-lista-after estado-confirmado">
+        <div class="item-header-after">
+          <div>
+            <span class="numero-invitado-after">#${numeroCorrelativo}</span>
+            <span class="badge-estado badge-confirmado">✅ Confirmado(a)</span>
+          </div>
+          <button type="button" 
+                  class="btn-eliminar-confirmado" 
+                  onclick="eliminarConfirmacionAfter('${item.id}', '${item.nombre.replace(/'/g, "\\'")}')"
+                  title="${titleEliminar}">✕</button>
+        </div>
+        <strong>${item.nombre}</strong>
+        <small>${item.local}</small>
+      </li>
+    `;
+  }).join('');
 }
 
-// Guarda la confirmación definitiva en Firebase y quita de "en espera"
+// Elimina una confirmación de Firebase si alguien se retracta
+async function eliminarConfirmacionAfter(idFirebase, nombreInvitado) {
+  const msgConfirm = idiomaActualPrograma === 'pt'
+    ? `Deseja cancelar a confirmação de ${nombreInvitado}?`
+    : `¿Seguro que deseas cancelar la confirmación de ${nombreInvitado}?`;
+
+  if (!confirm(msgConfirm)) return;
+
+  try {
+    const resp = await fetch(`${FIREBASE_DB_URL}/after_confirmados/${idFirebase}.json`, {
+      method: 'DELETE'
+    });
+    if (resp.ok) {
+      await cargarTodoDesdeFirebase();
+    }
+  } catch (e) {
+    alert("No se pudo cancelar en este momento. Intenta nuevamente.");
+  }
+}
+
 async function registrarConfirmacionAfter() {
   const inputNombre = document.getElementById('after-nombre-invitado');
   const selectLocal = document.getElementById('after-opcion-local');
@@ -4033,7 +4124,7 @@ async function registrarConfirmacionAfter() {
   }
 }
 
-// Consulta Firebase (tanto los que están mirando como los confirmados)
+// Lee desde Firebase conservando el ID único de cada registro
 async function cargarTodoDesdeFirebase() {
   try {
     const [respConf, respViendo] = await Promise.all([
@@ -4044,20 +4135,27 @@ async function cargarTodoDesdeFirebase() {
     const datosConf = await respConf.json();
     const datosViendo = await respViendo.json();
 
-    listaConfirmadosAfter = datosConf ? Object.values(datosConf).reverse() : [];
-    listaViendoAfter = datosViendo ? Object.values(datosViendo) : [];
+    if (datosConf) {
+      listaConfirmadosAfter = Object.entries(datosConf)
+        .map(([id, val]) => ({ id, ...val }))
+        .reverse();
+    } else {
+      listaConfirmadosAfter = [];
+    }
 
+    listaViendoAfter = datosViendo ? Object.values(datosViendo) : [];
     renderizarListasAfter();
   } catch (e) {}
 }
 
-// Limpia el estado "mirando" si el invitado cierra la pestaña del navegador
 window.addEventListener('beforeunload', eliminarPresenciaFirebase);
 
 document.getElementById('btn-es')?.addEventListener('click', () => actualizarIdiomaPrograma('es'));
 document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdiomaPrograma('pt'));
 
-// Refresco en tiempo real cada 4 segundos mientras el modal está abierto
+// Carga inicial para mostrar el conteo desde que abren la pestaña
+cargarTodoDesdeFirebase();
+
 setInterval(() => {
   const modal = document.getElementById('modal-after-overlay');
   if (modal && modal.classList.contains('abierto')) {
