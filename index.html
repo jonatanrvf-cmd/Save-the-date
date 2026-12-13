@@ -1914,143 +1914,247 @@ body.admin-mode .wish-item {
       <button class="btn btn-outline" id="back-0" onclick="openTab('inicio', null)">← Volver al inicio</button>
     </div>
 
-       <div class="programa-container">
-  <h2 class="programa-titulo" data-es="Programa del Día" data-pt="Programação do Dia">Programa del Día</h2>
+      <!-- Fuente escrita a mano (Google Fonts) -->
+<link href="https://googleapis.com" rel="stylesheet">
 
-  <ul class="timeline-list">
-    <li class="timeline-item">
-      <span class="timeline-hora">15:00</span>
-      <span class="timeline-texto" data-es="Llegada de invitados" data-pt="Chegada dos convidados">Llegada de invitados</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">15:30</span>
-      <span class="timeline-texto" data-es="Inicio de la ceremonia" data-pt="Início da cerimônia">Inicio de la ceremonia</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">16:30</span>
-      <span class="timeline-texto" data-es="Fin de la ceremonia (aprox.)" data-pt="Fim da cerimônia (aprox.)">Fin de la ceremonia (aprox.)</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">16:45 - 17:45</span>
-      <span class="timeline-texto" data-es="Cóctel y juegos en el jardín" data-pt="Coquetel e jogos no jardim">Cóctel y juegos en el jardín</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">18:00</span>
-      <span class="timeline-texto" data-es="Brindis sorpresa" data-pt="Brinde surpresa">Brindis sorpresa</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">18:15</span>
-      <span class="timeline-texto" data-es="Fotos de los novios y fotos protocolares" data-pt="Fotos dos noivos e fotos protocolares">Fotos de los novios y fotos protocolares</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">18:45</span>
-      <span class="timeline-texto" data-es="Lanzamiento del ramo" data-pt="Lançamento do buquê">Lanzamiento del ramo</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">19:00</span>
-      <span class="timeline-texto" data-es="Entrada al salón" data-pt="Entrada no salão">Entrada al salón</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">19:15</span>
-      <span class="timeline-texto" data-es="Discursos" data-pt="Discursos">Discursos</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">19:40</span>
-      <span class="timeline-texto" data-es="Cena" data-pt="Jantar">Cena</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">20:30</span>
-      <span class="timeline-texto" data-es="Corte de la torta" data-pt="Corte do bolo">Corte de la torta</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">20:40</span>
-      <span class="timeline-texto" data-es="Vals de los novios" data-pt="Primeira dança dos noivos">Vals de los novios</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">20:45</span>
-      <span class="timeline-texto" data-es="Baile del novio con su madre" data-pt="Dança do noivo com a mãe">Baile del novio con su madre</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">20:50</span>
-      <span class="timeline-texto" data-es="Baile de la novia con su padre" data-pt="Dança da noiva com o pai">Baile de la novia con su padre</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">21:00</span>
-      <span class="timeline-texto" data-es="¡Inicio de la fiesta!" data-pt="Início da festa!">¡Inicio de la fiesta!</span>
-    </li>
-    <li class="timeline-item">
-      <span class="timeline-hora">01:00</span>
-      <span class="timeline-texto" data-es="Fin de la recepción en el salón" data-pt="Fim da recepção no salão">Fin de la recepción en el salón</span>
-    </li>
+<!-- PÁGINA: PROGRAMA -->
+<div id="programa" class="tab-panel">
+  <div class="hoja-papel">
+    <div class="hoja-margen"></div>
 
-    <!-- Bloque Especial After: Alice Park y Alice Club -->
-    <li class="timeline-item timeline-after">
-      <span class="timeline-hora" data-es="01:15 en adelante" data-pt="A partir das 01:15">01:15 en adelante</span>
-      <div class="timeline-texto">
-        <strong class="after-titulo" data-es="¡La fiesta continúa! (After)" data-pt="A festa continua! (After)">¡La fiesta continúa! (After)</strong>
-        
-        <div class="after-locales">
-          <div class="local-card">
-            <h4>🎉 Alice Park <small data-es="(Disco principal • Cierra 03:00 AM)" data-pt="(Balada principal • Fecha às 03:00)">(Disco principal • Cierra 03:00 AM)</small></h4>
-            <p class="precio-local">
-              <strong data-es="Entrada:" data-pt="Entrada:">Entrada:</strong> 50 Bs 
-              <span class="monedas-extra">(≈ $4.270 CLP / R$ 25,25 / $4,27 USD)</span>
-            </p>
+    <!-- Dibujos decorativos de florcitas inspirados en los apuntes de Meli -->
+    <svg class="doodle-hoja doodle-top-izq" viewBox="0 0 100 100" fill="none" stroke="#b55d75" stroke-width="2" stroke-linecap="round">
+      <circle cx="25" cy="25" r="2" fill="#b55d75"/>
+      <circle cx="35" cy="35" r="1.5" fill="#b55d75"/>
+      <path d="M55 60 C45 45, 65 45, 55 60 C70 50, 70 70, 55 60 C65 75, 45 75, 55 60 C40 70, 40 50, 55 60 Z"/>
+      <circle cx="55" cy="60" r="3"/>
+    </svg>
+
+    <svg class="doodle-hoja doodle-flor-titulo" viewBox="0 0 100 100" fill="none" stroke="#b55d75" stroke-width="1.8" stroke-linecap="round">
+      <path d="M50 50 C30 20, 70 20, 50 50 C80 30, 80 70, 50 50 C70 80, 30 80, 50 50 C20 70, 20 30, 50 50 Z"/>
+      <path d="M50 50 C25 35, 35 20, 50 50 C65 20, 75 35, 50 50 C75 65, 65 80, 50 50 C35 80, 25 65, 50 50 Z"/>
+      <circle cx="50" cy="50" r="5"/>
+    </svg>
+
+    <svg class="doodle-hoja doodle-top-der" viewBox="0 0 100 100" fill="none" stroke="#b55d75" stroke-width="1.8" stroke-linecap="round">
+      <path d="M40 40 C30 25, 50 25, 40 40 C55 30, 55 50, 40 40 C50 55, 30 55, 40 40 C25 50, 25 30, 40 40 Z"/>
+      <circle cx="40" cy="40" r="2.5"/>
+      <circle cx="75" cy="35" r="2"/>
+      <circle cx="75" cy="50" r="1.5" fill="#b55d75"/>
+    </svg>
+
+    <svg class="doodle-hoja doodle-ramita-izq" viewBox="0 0 80 120" fill="none" stroke="#b55d75" stroke-width="1.8" stroke-linecap="round">
+      <path d="M25 95 Q40 60 55 25"/>
+      <path d="M48 40 C35 35, 35 25, 48 40 Z"/>
+      <path d="M51 35 C65 30, 65 20, 51 35 Z"/>
+      <path d="M40 60 C25 55, 25 45, 40 60 Z"/>
+      <path d="M43 55 C58 50, 58 40, 43 55 Z"/>
+      <path d="M33 78 C20 73, 20 63, 33 78 Z"/>
+    </svg>
+
+    <svg class="doodle-hoja doodle-flor-alta-der" viewBox="0 0 100 180" fill="none" stroke="#b55d75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Tallo con corona y hojas alargadas + puntitos abajo -->
+      <path d="M45 35 L42 20 L48 28 L52 18 L55 28 L61 20 L58 35 L55 110 L48 110 Z"/>
+      <path d="M48 100 C20 90, 20 108, 48 105"/>
+      <path d="M55 100 C85 88, 85 106, 55 105"/>
+      <path d="M48 108 C22 112, 25 125, 48 112"/>
+      <path d="M55 108 C80 112, 78 125, 55 112"/>
+      <circle cx="51" cy="122" r="2.5"/>
+      <circle cx="43" cy="130" r="2.5"/><circle cx="59" cy="130" r="2.5"/>
+      <circle cx="36" cy="139" r="2.5"/><circle cx="51" cy="139" r="2.5"/><circle cx="66" cy="139" r="2.5"/>
+      <circle cx="30" cy="148" r="2.5"/><circle cx="44" cy="148" r="2.5"/><circle cx="58" cy="148" r="2.5"/><circle cx="72" cy="148" r="2.5"/>
+    </svg>
+
+    <svg class="doodle-hoja doodle-medio-der" viewBox="0 0 100 120" fill="none" stroke="#b55d75" stroke-width="1.8" stroke-linecap="round">
+      <path d="M65 25 C55 12, 75 12, 65 25 C78 15, 78 35, 65 25 C75 38, 55 38, 65 25 C52 35, 52 15, 65 25 Z"/>
+      <circle cx="65" cy="25" r="2.5"/>
+      <path d="M35 75 C20 55, 50 55, 35 75 C55 60, 55 90, 35 75 C50 95, 20 95, 35 75 C15 90, 15 60, 35 75 Z"/>
+      <circle cx="35" cy="75" r="4"/>
+    </svg>
+
+    <svg class="doodle-hoja doodle-bottom-izq" viewBox="0 0 120 140" fill="none" stroke="#b55d75" stroke-width="1.8" stroke-linecap="round">
+      <path d="M25 45 C15 30, 35 25, 32 40 C28 50, 15 55, 25 65 C32 72, 40 65, 35 60"/>
+      <path d="M40 90 C28 75, 52 75, 40 90 C55 78, 55 102, 40 90 C52 105, 28 105, 40 90 C25 102, 25 78, 40 90 Z"/>
+      <circle cx="40" cy="90" r="3"/>
+      <path d="M85 115 C75 105, 95 105, 85 115 C95 105, 95 125, 85 115 C95 125, 75 125, 85 115 C75 125, 75 105, 85 115 Z"/>
+    </svg>
+
+    <svg class="doodle-hoja doodle-bottom-der" viewBox="0 0 140 120" fill="none" stroke="#b55d75" stroke-width="1.8" stroke-linecap="round">
+      <path d="M105 35 C95 20, 115 20, 105 35 C120 25, 120 45, 105 35 C115 50, 95 50, 105 35 C90 45, 90 25, 105 35 Z"/>
+      <circle cx="105" cy="35" r="3"/>
+      <path d="M35 95 Q75 95 110 85"/>
+      <path d="M55 93 C50 82, 62 82, 58 93"/>
+      <path d="M75 90 C70 79, 82 79, 78 90"/>
+      <path d="M95 87 C90 76, 102 76, 98 87"/>
+      <path d="M118 85 C108 70, 128 70, 118 85 C133 75, 133 95, 118 85 C128 100, 108 100, 118 85 C103 95, 103 75, 118 85 Z"/>
+      <circle cx="118" cy="85" r="3"/>
+    </svg>
+
+    <!-- Título en Banderín Dibujado a Mano -->
+    <div class="banderin-wrapper">
+      <svg class="banderin-svg" viewBox="0 0 340 75" preserveAspectRatio="none" fill="none" stroke="#b55d75" stroke-width="2" stroke-linejoin="round">
+        <!-- Cola izquierda del banderín -->
+        <path d="M52 22 L15 24 L32 41 L15 58 L58 55 L52 46" fill="#fdfbf4"/>
+        <!-- Cola derecha del banderín -->
+        <path d="M288 22 L325 24 L308 41 L325 58 L282 55 L288 46" fill="#fdfbf4"/>
+        <!-- Cartel central -->
+        <path d="M48 12 Q170 6 292 12 L290 50 Q170 46 50 50 Z" fill="#fdfbf4"/>
+      </svg>
+      <h2 class="programa-titulo-mano" data-es="Programa" data-pt="Programação">Programa</h2>
+    </div>
+
+    <!-- Lista de Horarios -->
+    <ul class="timeline-hoja">
+      <li class="renglon-hoja">
+        <span class="hora-mano">15:00</span>
+        <span class="texto-mano" data-es="Llegada de invitados" data-pt="Chegada dos convidados">Llegada de invitados</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">15:30</span>
+        <span class="texto-mano" data-es="Inicio de la ceremonia" data-pt="Início da cerimônia">Inicio de la ceremonia</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">16:30</span>
+        <span class="texto-mano" data-es="Fin de la ceremonia (aprox.)" data-pt="Fim da cerimônia (aprox.)">Fin de la ceremonia (aprox.)</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">16:45 - 17:45</span>
+        <span class="texto-mano" data-es="Cóctel y juegos en el jardín" data-pt="Coquetel e jogos no jardim">Cóctel y juegos en el jardín</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">18:00</span>
+        <span class="texto-mano" data-es="Brindis sorpresa" data-pt="Brinde surpresa">Brindis sorpresa</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">18:15</span>
+        <span class="texto-mano" data-es="Fotos de los novios y fotos protocolares" data-pt="Fotos dos noivos e fotos protocolares">Fotos de los novios y fotos protocolares</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">18:45</span>
+        <span class="texto-mano" data-es="Lanzamiento del ramo" data-pt="Lançamento do buquê">Lanzamiento del ramo</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">19:00</span>
+        <span class="texto-mano" data-es="Entrada al salón" data-pt="Entrada no salão">Entrada al salón</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">19:15</span>
+        <span class="texto-mano" data-es="Discursos" data-pt="Discursos">Discursos</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">19:40</span>
+        <span class="texto-mano" data-es="Cena" data-pt="Jantar">Cena</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">20:30</span>
+        <span class="texto-mano" data-es="Corte de la torta" data-pt="Corte do bolo">Corte de la torta</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">20:40</span>
+        <span class="texto-mano" data-es="Vals de los novios" data-pt="Primeira dança dos noivos">Vals de los novios</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">20:45</span>
+        <span class="texto-mano" data-es="Baile del novio con su madre" data-pt="Dança do noivo com a mãe">Baile del novio con su madre</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">20:50</span>
+        <span class="texto-mano" data-es="Baile de la novia con su padre" data-pt="Dança da noiva com o pai">Baile de la novia con su padre</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">21:00</span>
+        <span class="texto-mano" data-es="¡Inicio de la fiesta!" data-pt="Início da festa!">¡Inicio de la fiesta!</span>
+      </li>
+      <li class="renglon-hoja">
+        <span class="hora-mano">01:00</span>
+        <span class="texto-mano" data-es="Fin de la recepción en el salón" data-pt="Fim da recepção no salão">Fin de la recepción en el salón</span>
+      </li>
+
+      <!-- Fila del After con botón "Confirma aquí" al costado -->
+      <li class="renglon-hoja renglon-after-trigger">
+        <div class="after-linea-principal">
+          <div class="after-texto-izq">
+            <span class="hora-mano" data-es="01:15 +" data-pt="01:15 +">01:15 +</span>
+            <span class="texto-mano" data-es="¡La fiesta continúa! (After)" data-pt="A festa continua! (After)">¡La fiesta continúa! (After)</span>
           </div>
-
-          <div class="local-card">
-            <h4>🔥 Alice Club <small data-es="(Al lado • Desde las 03:00 AM en adelante)" data-pt="(Ao lado • A partir das 03:00)">(Al lado • Desde las 03:00 AM en adelante)</small></h4>
-            <p class="precio-local">
-              <strong data-es="Entrada:" data-pt="Entrada:">Entrada:</strong> 100 Bs 
-              <span class="monedas-extra">(≈ $8.550 CLP / R$ 50,50 / $8,55 USD)</span>
-            </p>
-          </div>
-        </div>
-
-        <p class="nota-moneda" 
-           data-es="* El pago en la entrada es únicamente en Bolivianos (Bs). Los valores en CLP, R$ y USD son solo informativos y aproximados." 
-           data-pt="* O pagamento na entrada é feito apenas em Bolivianos (Bs). Os valores em CLP, R$ e USD são apenas informativos e aproximados.">
-           * El pago en la entrada es únicamente en Bolivianos (Bs). Los valores en CLP, R$ y USD son solo informativos y aproximados.
-        </p>
-
-        <div class="after-aviso-id">
-          <span>🪪</span>
-          <p data-es="Importante: Es obligatorio presentar Cédula de Identidad (Carnet) o Pasaporte físico para ingresar." 
-             data-pt="Importante: É obrigatório apresentar Documento de Identidade (RG/CNH) ou Passaporte físico para entrar.">
-             Importante: Es obligatorio presentar Cédula de Identidad (Carnet) o Pasaporte físico para ingresar.
-          </p>
-        </div>
-
-        <div class="after-form">
-          <p class="form-instruccion" data-es="Anota tu nombre y elige a cuál(es) te sumas:" data-pt="Escreva seu nome e escolha onde você vai:">
-            Anota tu nombre y elige a cuál(es) te sumas:
-          </p>
           
-          <input type="text" 
-                 id="after-nombre-invitado" 
-                 class="input-after" 
-                 placeholder="Nombre y Apellido" 
-                 data-placeholder-es="Nombre y Apellido" 
-                 data-placeholder-pt="Nome e Sobrenome">
-
-          <select id="after-opcion-local" class="select-after">
-            <option value="Alice Park (hasta 3 AM)" data-es="Solo Alice Park (hasta 03:00 AM)" data-pt="Apenas Alice Park (até 03:00)">Solo Alice Park (hasta 03:00 AM)</option>
-            <option value="Alice Club (desde 3 AM)" data-es="Solo Alice Club (desde 03:00 AM)" data-pt="Apenas Alice Club (a partir das 03:00)">Solo Alice Club (desde 03:00 AM)</option>
-            <option value="Ambos (Alice Park + Alice Club)" data-es="¡Ambos! (Alice Park + Alice Club)" data-pt="Ambos! (Alice Park + Alice Club)">¡Ambos! (Alice Park + Alice Club)</option>
-          </select>
-
           <button type="button" 
-                  id="btn-enviar-after" 
-                  class="btn-after" 
-                  onclick="enviarConfirmacionAfter()"
-                  data-es="Confirmar asistencia por WhatsApp" 
-                  data-pt="Confirmar presença pelo WhatsApp">
-            Confirmar asistencia por WhatsApp
+                  id="btn-toggle-after" 
+                  class="btn-abrir-after" 
+                  onclick="toggleInfoAfter()"
+                  data-es="Confirma aquí" 
+                  data-pt="Confirme aqui">
+            Confirma aquí
           </button>
         </div>
-      </div>
-    </li>
-  </ul>
+
+        <!-- Panel desplegable oculto inicialmente -->
+        <div id="panel-info-after" class="panel-after-oculto">
+          <div class="after-locales">
+            <div class="local-card">
+              <h4>🎉 Alice Park <small data-es="(Disco principal • Cierra 03:00 AM)" data-pt="(Balada principal • Fecha às 03:00)">(Disco principal • Cierra 03:00 AM)</small></h4>
+              <p class="precio-local">
+                 <strong data-es="Entrada:" data-pt="Entrada:">Entrada:</strong> 50 Bs 
+                <span class="monedas-extra">(≈ $4.270 CLP / R$ 25,25 / $4,27 USD)</span>
+              </p>
+            </div>
+
+            <div class="local-card">
+              <h4>🔥 Alice Club <small data-es="(Al lado • Desde las 03:00 AM en adelante)" data-pt="(Ao lado • A partir das 03:00)">(Al lado • Desde las 03:00 AM en adelante)</small></h4>
+              <p class="precio-local">
+                <strong data-es="Entrada:" data-pt="Entrada:">Entrada:</strong> 100 Bs 
+                <span class="monedas-extra">(≈ $8.550 CLP / R$ 50,50 / $8,55 USD)</span>
+              </p>
+            </div>
+          </div>
+
+          <p class="nota-moneda" 
+             data-es="* El pago en la entrada es únicamente en Bolivianos (Bs). Los valores en CLP, R$ y USD son solo informativos y aproximados." 
+             data-pt="* O pagamento na entrada é feito apenas em Bolivianos (Bs). Os valores em CLP, R$ e USD são apenas informativos e aproximados.">
+             * El pago en la entrada es únicamente en Bolivianos (Bs). Los valores en CLP, R$ y USD son solo informativos y aproximados.
+          </p>
+
+          <div class="after-aviso-id">
+            <span>🪪</span>
+            <p data-es="Importante: Es obligatorio presentar Cédula de Identidad (Carnet) o Pasaporte físico para ingresar." 
+               data-pt="Importante: É obrigatório apresentar Documento de Identidade (RG/CNH) ou Passaporte físico para entrar.">
+               Importante: Es obligatorio presentar Cédula de Identidad (Carnet) o Pasaporte físico para ingresar.
+            </p>
+          </div>
+
+          <div class="after-form">
+            <p class="form-instruccion" data-es="Anota tu nombre y elige a cuál(es) te sumas:" data-pt="Escreva seu nome e escolha onde você vai:">
+              Anota tu nombre y elige a cuál(es) te sumas:
+            </p>
+            
+            <input type="text" 
+                   id="after-nombre-invitado" 
+                   class="input-after" 
+                   placeholder="Nombre y Apellido" 
+                   data-placeholder-es="Nombre y Apellido" 
+                   data-placeholder-pt="Nome e Sobrenome">
+
+            <select id="after-opcion-local" class="select-after">
+              <option value="Alice Park (hasta 3 AM)" data-es="Solo Alice Park (hasta 03:00 AM)" data-pt="Apenas Alice Park (até 03:00)">Solo Alice Park (hasta 03:00 AM)</option>
+              <option value="Alice Club (desde 3 AM)" data-es="Solo Alice Club (desde 03:00 AM)" data-pt="Apenas Alice Club (a partir das 03:00)">Solo Alice Club (desde 03:00 AM)</option>
+              <option value="Ambos (Alice Park + Alice Club)" data-es="¡Ambos! (Alice Park + Alice Club)" data-pt="Ambos! (Alice Park + Alice Club)">¡Ambos! (Alice Park + Alice Club)</option>
+            </select>
+
+            <button type="button" 
+                    id="btn-enviar-after" 
+                    class="btn-after" 
+                    onclick="enviarConfirmacionAfter()"
+                    data-es="Confirmar asistencia por WhatsApp" 
+                    data-pt="Confirmar presença pelo WhatsApp">
+              Confirmar asistencia por WhatsApp
+            </button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <button class="btn btn-outline" id="back-1" onclick="openTab('inicio', null)" style="margin-top: 20px;">← Volver al inicio</button>
 </div>
 
     <!-- PÁGINA: CONSEJOS DE VIAJE -->
@@ -3887,25 +3991,33 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
-        let idiomaActualPrograma = 'es';
+ let idiomaActualPrograma = 'es';
 
+// Despliega u oculta la información y formulario de Alice Park / Alice Club
+function toggleInfoAfter() {
+  const panel = document.getElementById('panel-info-after');
+  if (panel) {
+    panel.classList.toggle('abierto');
+  }
+}
+
+// Traduce toda la hoja del programa y el desplegable al cambiar entre Español y Portugués
 function actualizarIdiomaPrograma(idioma) {
   idiomaActualPrograma = idioma;
 
-  // Traduce todos los textos, títulos y opciones del select
-  document.querySelectorAll('.programa-container [data-es]').forEach(el => {
+  document.querySelectorAll('#programa [data-es]').forEach(el => {
     el.textContent = el.getAttribute(`data-${idioma}`);
   });
 
-  // Traduce el placeholder del campo Nombre y Apellido
   const inputNombre = document.getElementById('after-nombre-invitado');
   if (inputNombre) {
     inputNombre.placeholder = inputNombre.getAttribute(`data-placeholder-${idioma}`);
   }
 }
 
+// Valida el nombre y abre WhatsApp con el mensaje prellenado
 function enviarConfirmacionAfter() {
-  const telefono = "56900000000"; // <-- REEMPLAZA AQUÍ CON TU NÚMERO DE WHATSAPP (ej: 56912345678)
+  const telefono = "56900000000"; // <-- REEMPLAZA CON TU NÚMERO REAL (ej: 56912345678)
   const nombreInput = document.getElementById('after-nombre-invitado');
   const localSelect = document.getElementById('after-opcion-local');
   
@@ -3924,10 +4036,13 @@ function enviarConfirmacionAfter() {
     ? `Olá! Sou *${nombre}* e confirmo minha presença no after: *${localElegido}*.`
     : `¡Hola! Soy *${nombre}* y confirmo mi asistencia al after: *${localElegido}*.`;
 
-  // Formato oficial de enlace WhatsApp
-  const urlWhatsApp = `https://wa.me{telefono}?text=${encodeURIComponent(mensaje)}`;
+  const urlWhatsApp = "https://wa.me" + telefono + "?text=" + encodeURIComponent(mensaje);
   window.open(urlWhatsApp, '_blank');
 }
+
+// Conecta automáticamente con tus botones de cambio de idioma
+document.getElementById('btn-es')?.addEventListener('click', () => actualizarIdiomaPrograma('es'));
+document.getElementById('btn-pt')?.addEventListener('click', () => actualizarIdiomaPrograma('pt'));      
 
 </script>
 <style>
@@ -3983,57 +4098,176 @@ function enviarConfirmacionAfter() {
   0% { transform: scale(0.8); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
-  .programa-container {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 20px;
+ /* Hoja de cuaderno escrita a mano */
+.hoja-papel {
+  position: relative;
+  max-width: 650px;
+  margin: 15px auto;
+  padding: 35px 28px 45px 55px;
+  background-color: #fdfbf4;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 35px,
+    rgba(130, 155, 175, 0.22) 36px
+  );
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12), inset 0 0 30px rgba(215, 200, 170, 0.2);
+  border: 1px solid #e6dec8;
+  text-align: left;
+  overflow: hidden;
 }
 
-.programa-titulo {
-  text-align: center;
-  margin-bottom: 20px;
+.hoja-margen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 42px;
+  width: 1.5px;
+  background-color: rgba(210, 105, 105, 0.35);
 }
 
-.timeline-list {
+/* Banderín del Título */
+.banderin-wrapper {
+  position: relative;
+  width: 280px;
+  height: 62px;
+  margin: 0 auto 22px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.banderin-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.programa-titulo-mano {
+  position: relative;
+  z-index: 2;
+  font-family: 'Caveat', cursive;
+  font-size: 2.35em;
+  font-weight: 700;
+  color: #2c2a29;
+  margin: -10px 0 0 0;
+  line-height: 1;
+}
+
+/* Dibujos de florcitas dispersos */
+.doodle-hoja {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.78;
+  z-index: 1;
+}
+
+.doodle-top-izq { top: 12px; left: 6px; width: 42px; }
+.doodle-flor-titulo { top: 18px; left: 52px; width: 48px; }
+.doodle-top-der { top: 16px; right: 20px; width: 55px; }
+.doodle-ramita-izq { top: 135px; left: 2px; width: 38px; }
+.doodle-flor-alta-der { top: 205px; right: 12px; width: 65px; }
+.doodle-medio-der { top: 430px; right: 16px; width: 58px; }
+.doodle-bottom-izq { bottom: 12px; left: 4px; width: 65px; }
+.doodle-bottom-der { bottom: 10px; right: 12px; width: 95px; }
+
+/* Filas y tipografía manuscrita */
+.timeline-hoja {
+  position: relative;
+  z-index: 2;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.timeline-item {
+.renglon-hoja {
   display: flex;
-  align-items: flex-start;
-  padding: 12px 15px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  gap: 15px;
+  align-items: baseline;
+  min-height: 36px;
+  line-height: 36px;
+  gap: 12px;
 }
 
-.timeline-hora {
-  font-weight: bold;
-  min-width: 115px;
-  color: #5a6e58;
+.hora-mano {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55em;
+  font-weight: 700;
+  color: #6e473b;
+  min-width: 95px;
   flex-shrink: 0;
 }
 
-.timeline-texto {
-  flex: 1;
+.texto-mano {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55em;
+  font-weight: 500;
+  color: #2c2a29;
+}
+
+/* Botón desplegable "Confirma aquí" */
+.renglon-after-trigger {
+  flex-direction: column;
+  margin-top: 6px;
+}
+
+.after-linea-principal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.after-texto-izq {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.btn-abrir-after {
+  font-family: inherit;
+  background-color: #9eb398;
+  color: #ffffff;
+  border: none;
+  padding: 5px 14px;
+  border-radius: 16px;
+  font-size: 0.82em;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(90, 110, 88, 0.25);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-abrir-after:hover {
+  background-color: #7c9476;
+  transform: scale(1.04);
+}
+
+/* Panel desplegable oculto */
+.panel-after-oculto {
+  display: none;
+  width: 100%;
+  margin-top: 14px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px dashed #8a9a86;
+  border-radius: 10px;
+  box-sizing: border-box;
   line-height: 1.4;
 }
 
-/* Estilos sección After */
-.timeline-after {
-  background-color: #fdfbf7;
-  border: 1px dashed #c5b358;
-  border-radius: 12px;
-  margin-top: 18px;
-  padding: 18px 15px;
+.panel-after-oculto.abierto {
+  display: block;
+  animation: aparecerSuave 0.25s ease;
 }
 
-.after-titulo {
-  font-size: 1.15em;
-  color: #3d4c3b;
-  display: block;
-  margin-bottom: 12px;
+@keyframes aparecerSuave {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .after-locales {
@@ -4048,12 +4282,12 @@ function enviarConfirmacionAfter() {
   border: 1px solid #e2dfd5;
   border-left: 4px solid #5a6e58;
   border-radius: 6px;
-  padding: 10px 12px;
+  padding: 9px 12px;
 }
 
 .local-card h4 {
-  margin: 0 0 4px 0;
-  font-size: 0.96em;
+  margin: 0 0 3px 0;
+  font-size: 0.95em;
   color: #2c352b;
 }
 
@@ -4064,7 +4298,7 @@ function enviarConfirmacionAfter() {
 
 .precio-local {
   margin: 0;
-  font-size: 0.92em;
+  font-size: 0.9em;
 }
 
 .monedas-extra {
@@ -4077,7 +4311,6 @@ function enviarConfirmacionAfter() {
   color: #666666;
   font-style: italic;
   margin: 0 0 12px 2px;
-  line-height: 1.3;
 }
 
 .after-aviso-id {
@@ -4087,10 +4320,10 @@ function enviarConfirmacionAfter() {
   background-color: #fff8e6;
   border: 1px solid #f0d58c;
   color: #7a5c12;
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-radius: 6px;
-  font-size: 0.86em;
-  margin-bottom: 14px;
+  font-size: 0.85em;
+  margin-bottom: 12px;
 }
 
 .after-aviso-id p {
@@ -4133,21 +4366,29 @@ function enviarConfirmacionAfter() {
   font-weight: bold;
   cursor: pointer;
   margin-top: 4px;
-  transition: opacity 0.2s ease;
-}
-
-.btn-after:hover {
-  opacity: 0.9;
 }
 
 /* Ajuste responsivo para celulares */
 @media (max-width: 520px) {
-  .timeline-item {
-    flex-direction: column;
-    gap: 4px;
+  .hoja-papel {
+    padding: 25px 15px 35px 38px;
   }
-  .timeline-hora {
-    min-width: auto;
+  .hoja-margen {
+    left: 28px;
+  }
+  .banderin-wrapper {
+    width: 230px;
+    height: 54px;
+  }
+  .hora-mano {
+    min-width: 80px;
+    font-size: 1.4em;
+  }
+  .texto-mano {
+    font-size: 1.4em;
+  }
+  .doodle-flor-alta-der, .doodle-medio-der {
+    opacity: 0.45;
   }
 }
 
