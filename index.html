@@ -4252,19 +4252,20 @@ function contactarCambistaAlexander() {
   const url = "https:" + s + s + "wa.me" + s + num + "?text=" + encodeURIComponent(texto);
   window.open(url, "_blank");
 }
-
 function abrirTiendaApp(app) {
   const s = String.fromCharCode(47);
+  const dGoogle = ["play", "google", "com"].join(".");
+  const dApple = ["apps", "apple", "com"].join(".");
   let url = "";
 
   if (app === 'indrive_android') {
-    url = "https:" + s + s + "https://google.com" + s + "store" + s + "apps" + s + "details?id=sinet.startup.inDriver";
+    url = "https:" + s + s + dGoogle + s + "store" + s + "apps" + s + "details?id=sinet.startup.inDriver";
   } else if (app === 'indrive_ios') {
-    url = "https:" + s + s + "https://apple.com" + s + "app" + s + "indrive-save-on-city-rides" + s + "id780125801";
+    url = "https:" + s + s + dApple + s + "app" + s + "indrive-save-on-city-rides" + s + "id780125801";
   } else if (app === 'yango_android') {
-    url = "https:" + s + s + "https://google.com" + s + "store" + s + "apps" + s + "details?id=com.yandex.yango";
+    url = "https:" + s + s + dGoogle + s + "store" + s + "apps" + s + "details?id=com.yandex.yango";
   } else if (app === 'yango_ios') {
-    url = "https:" + s + s + "https://apple.com" + s + "app" + s + "yango-different-rides" + s + "id1437157286";
+    url = "https:" + s + s + dApple + s + "app" + s + "yango-different-rides" + s + "id1437157286";
   }
 
   if (url !== "") {
@@ -4274,7 +4275,8 @@ function abrirTiendaApp(app) {
 
 function abrirMapsCasasCambio() {
   const s = String.fromCharCode(47);
-  const url = "https:" + s + s + "https://google.com" + s + "maps" + s + "search" + s + "casas+de+cambio+Cochabamba+Bolivia";
+  const dMaps = ["www", "google", "com"].join(".");
+  const url = "https:" + s + s + dMaps + s + "maps" + s + "search" + s + "casas+de+cambio+Cochabamba+Bolivia";
   window.open(url, "_blank");
 }
 
