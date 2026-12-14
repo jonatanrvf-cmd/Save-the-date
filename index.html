@@ -2427,18 +2427,6 @@ Solo la boda es aquí 🇧🇴, después nos iremos de Luna de Miel a Santiago �
   
       <script>
     // 1. Función para cambiar entre pestañas y volver al inicio
-  let timerTooltipPostit = null;
-
-function mostrarTooltipPostitMovil() {
-  const btn = document.getElementById('indicador-postits');
-  if (!btn) return;
-  btn.classList.add('mostrar-texto');
-  clearTimeout(timerTooltipPostit);
-  timerTooltipPostit = setTimeout(() => {
-    btn.classList.remove('mostrar-texto');
-  }, 2500);
-}
-
 function openTab(tabId, btn) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
   
@@ -2451,31 +2439,18 @@ function openTab(tabId, btn) {
     floatBack.classList.toggle('visible', tabId !== 'inicio');
   }
 
-  // Controla el dedito en portada y el movimiento de las otras pestañas dentro de las secciones
-  const indPostits = document.getElementById('indicador-postits');
+  // Mantiene el oleaje en las pestañas (en inicio se mueven las 4; dentro de una sección, las otras 3)
   const navPostits = document.querySelector('.postit-nav');
-
-  if (indPostits) {
-    indPostits.style.display = (tabId === 'inicio') ? 'flex' : 'none';
-    indPostits.classList.remove('mostrar-texto');
-  }
-
   if (navPostits) {
+    navPostits.classList.add('animar-pestanas');
     navPostits.querySelectorAll('.postit-tab').forEach(tab => tab.classList.remove('pestana-actual'));
-    if (btn && btn.classList.contains('postit-tab')) {
+    if (tabId !== 'inicio' && btn && btn.classList.contains('postit-tab')) {
       btn.classList.add('pestana-actual');
-    }
-
-    if (tabId === 'inicio') {
-      navPostits.classList.remove('animar-pestanas');
-    } else {
-      navPostits.classList.add('animar-pestanas');
     }
   }
   
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
     // 2. Cuenta regresiva hasta el 09 de enero de 2027 a las 16:00 (hora Bolivia)
     const weddingDate = new Date("2027-01-09T16:00:00-04:00").getTime();
 
@@ -2805,7 +2780,6 @@ const WISHES_PT = {
   setText('btn-cancel-claim', isPt ? 'Cancelar' : 'Cancelar');
   setText('btn-mode-solo', isPt ? '🙋‍♂️ Presentear sozinho' : '🙋‍♂️ Regalar solo');
   setText('btn-mode-grupo', isPt ? '👥 Presentear em grupo' : '👥 Regalar en grupo');
-setText('txt-tooltip-postit', isPt ? 'Informações importantes' : 'Informaciones importantes');
 
   const guestInput = document.getElementById('claim-guest-name');
   if (guestInput) {
