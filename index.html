@@ -1435,11 +1435,16 @@ body.admin-mode .wish-item {
     </nav>
   </div>
   <!-- 4 Post-its mini desplegables en el borde derecho -->
-  <button type="button" class="indicador-postits" id="indicador-postits" onclick="mostrarTooltipPostitMovil()" aria-label="Informaciones importantes">
-    <span class="dedito-pulso">👇</span>
+       <button type="button" class="indicador-postits" id="indicador-postits" onclick="mostrarTooltipPostitMovil()" aria-label="Informaciones importantes">
+    <span class="flecha-boda-pulso">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a624c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="4" x2="12" y2="19"></line>
+        <polyline points="6 13 12 19 18 13"></polyline>
+      </svg>
+    </span>
     <span class="texto-tooltip-postit" id="txt-tooltip-postit">Informaciones importantes</span>
   </button>
-  <nav class="postit-nav" aria-label="Secciones">
+     <nav class="postit-nav" aria-label="Secciones">
   <button class="postit-tab tab-1" onclick="openTab('deseos', this)">🎁 <span id="t-deseos">Lista de deseos</span></button>
   <button class="postit-tab tab-2" onclick="openTab('programa', this)">🕰️ <span id="t-prog">Programa</span></button>
   <button class="postit-tab tab-3" onclick="openTab('viaje', this)">✈️ <span id="t-viaje">Consejos de viaje</span></button>
@@ -2809,6 +2814,7 @@ const WISHES_PT = {
   setText('btn-cancel-claim', isPt ? 'Cancelar' : 'Cancelar');
   setText('btn-mode-solo', isPt ? '🙋‍♂️ Presentear sozinho' : '🙋‍♂️ Regalar solo');
   setText('btn-mode-grupo', isPt ? '👥 Presentear em grupo' : '👥 Regalar en grupo');
+setText('txt-tooltip-postit', isPt ? 'Informações importantes' : 'Informaciones importantes');
 
   const guestInput = document.getElementById('claim-guest-name');
   if (guestInput) {
@@ -5653,7 +5659,7 @@ setInterval(() => {
 
 .lugar-card h4 { margin: 0 0 5px 0; font-size: 0.95rem; color: #2c352b; }
 .lugar-card p { margin: 0; font-size: 0.84rem; color: #555555; line-height: 1.4; }
-/* Dedito indicador en la portada */
+/* Flecha botánica indicadora en la portada */
 .indicador-postits {
   position: fixed;
   right: 8px;
@@ -5669,11 +5675,17 @@ setInterval(() => {
   gap: 6px;
 }
 
-.dedito-pulso {
-  display: inline-block;
-  font-size: 1.35rem;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
-  animation: latidoDedito 1.3s infinite ease-in-out;
+.flecha-boda-pulso {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(253, 251, 247, 0.92);
+  border: 1.5px solid #c5a059;
+  box-shadow: 0 3px 10px rgba(90, 98, 76, 0.22);
+  animation: latidoDedito 1.4s infinite ease-in-out;
 }
 
 .texto-tooltip-postit {
@@ -5700,7 +5712,7 @@ setInterval(() => {
   }
 }
 
-/* Teléfono: se muestra al tocar el dedito */
+/* Teléfono: se muestra al tocar la flechita */
 .indicador-postits.mostrar-texto .texto-tooltip-postit {
   opacity: 1;
   transform: translateX(0);
@@ -5708,7 +5720,7 @@ setInterval(() => {
 
 @keyframes latidoDedito {
   0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(5px) scale(1.15); }
+  50% { transform: translateY(5px) scale(1.12); }
 }
 
 @media (max-width: 600px) {
@@ -5716,8 +5728,13 @@ setInterval(() => {
     right: 4px;
     top: 38%;
   }
-  .dedito-pulso {
-    font-size: 1.25rem;
+  .flecha-boda-pulso {
+    width: 28px;
+    height: 28px;
+  }
+  .flecha-boda-pulso svg {
+    width: 18px;
+    height: 18px;
   }
   .texto-tooltip-postit {
     font-size: 0.66rem;
