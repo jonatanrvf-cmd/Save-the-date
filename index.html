@@ -4396,41 +4396,50 @@ function cerrarModalAfter() {
     eliminarPresenciaFirebase();
   }
 }
-// --- FUNCIONES DEL MODAL RSVP (PRIVADO PARA ADMINISTRADORES) ---
+// --- FUNCIONES DEL MODAL RSVP (INDIVIDUAL Y PRIVADO) ---
 function abrirModalRsvp() {
     const modal = document.getElementById('modal-rsvp-overlay');
-    if (modal) modal.classList.add('abierto');
+    const mensajeExito = document.getElementById('mensaje-exito-rsvp');
+    if (mensajeExito) mensajeExito.style.display = 'none';
+    if (modal) {
+        modal.style.display = 'flex';
+    }
 }
 
 function cerrarModalRsvp() {
     const modal = document.getElementById('modal-rsvp-overlay');
-    if (modal) modal.classList.remove('abierto');
+    if (modal) {
+        modal.style.display = 'none';
+    }
 }
 
 async function guardarRsvpPrivado() {
     const inputNombre = document.getElementById('rsvp-nombre');
+    const inputApellido = document.getElementById('rsvp-apellido');
     const selectAsistencia = document.getElementById('rsvp-asistencia');
-    const inputCupos = document.getElementById('rsvp-cupos');
+    const botonEnviar = document.getElementById('btn-enviar-rsvp');
     const mensajeExito = document.getElementById('mensaje-exito-rsvp');
 
     const nombre = inputNombre.value.trim();
+    const apellido = inputApellido.value.trim();
     const esPt = (typeof idiomaActualPrograma !== 'undefined' && idiomaActualPrograma === 'pt');
 
-    if (!nombre) {
-        alert(esPt ? 'Por favor, digite seu nome.' : 'Por favor, escribe tu nombre.');
+    if (!nombre || !apellido) {
+        alert(esPt ? 'Por favor, digite seu nome e sobrenome.' : 'Por favor, escribe tu nombre y tu apellido.');
         return;
     }
 
+    botonEnviar.disabled = true;
+
     const registro = {
         nombre: nombre,
+        apellido: apellido,
         asistencia: selectAsistencia.value,
-        personas: parseInt(inputCupos.value) || 1,
         fecha: new Date().toLocaleString()
     };
 
     try {
-        // IMPORTANTE: Cambia esta URL por la misma de tu Firebase (pero terminada en /rsvp_invitados.json)
-       const respuesta = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados.json`, {
+        const respuesta = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados.json`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(registro)
@@ -4438,7 +4447,7 @@ async function guardarRsvpPrivado() {
 
         if (respuesta.ok) {
             inputNombre.value = '';
-            inputCupos.value = '1';
+            inputApellido.value = '';
             mensajeExito.style.display = 'block';
             mensajeExito.textContent = esPt 
                 ? '¡Obrigado! Seu registro foi enviado aos noivos.' 
@@ -4446,6 +4455,8 @@ async function guardarRsvpPrivado() {
         }
     } catch (error) {
         alert(esPt ? 'Erro ao enviar.' : 'Error al enviar. Intenta nuevamente.');
+    } finally {
+        botonEnviar.disabled = false;
     }
 }
 
@@ -5944,50 +5955,63 @@ setInterval(() => {
     <button class="btn-cerrar-dress" id="dc-btn" onclick="cerrarDressCode()">¡Entendido!</button>
   </div>
 </div>
-<!-- MODAL: REGISTRO DE INVITADOS / RSVP -->
-<div id="modal-rsvp-overlay" class="modal-overlay" onclick="if(event.target === this) cerrarModalRsvp()">
-    <div class="modal-contenido" style="max-width: 420px; text-align: center;">
-        <button type="button" class="cerrar-modal" onclick="cerrarModalRsvp()">✕</button>
+<!-- VENTANA FLOTANTE INDEPENDIENTE: REGISTRO DE INVITADOS / RSVP -->
+<div id="modal-rsvp-overlay" 
+     onclick="if(event.target === this) cerrarModalRsvp()"
+     style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
+    
+    <div style="background: #fdfbf7; border-radius: 16px; padding: 28px 24px; max-width: 420px; width: 100%; position: relative; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
         
-        <h2 data-es="Registro de Invitados / RSVP" data-pt="Registro de Convidados / RSVP">
+        <button type="button" 
+                onclick="cerrarModalRsvp()" 
+                aria-label="Cerrar" 
+                style="position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 20px; cursor: pointer; color: #555;">
+            ✕
+        </button>
+        
+        <h2 style="text-align: center; margin-bottom: 6px;" 
+            data-es="Registro de Invitados / RSVP" 
+            data-pt="Registro de Convidados / RSVP">
             Registro de Invitados / RSVP
         </h2>
-        <p data-es="Por favor, confirma tu asistencia antes de la boda." 
-           data-pt="Por favor, confirme sua presença antes do casamento.">
-            Por favor, confirma tu asistencia antes de la boda.
+        
+        <p style="text-align: center; font-size: 14px; margin-bottom: 18px; color: #555;" 
+           data-es="Por favor, completa tus datos de forma individual para confirmar tu asistencia." 
+           data-pt="Por favor, preencha seus dados individualmente para confirmar sua presença.">
+            Por favor, completa tus datos de forma individual para confirmar tu asistencia.
         </p>
 
-        <input type="text" 
-               id="rsvp-nombre" 
-               class="input-after" 
-               placeholder="Nombre y Apellido" 
-               data-placeholder-es="Nombre y Apellido" 
-               data-placeholder-pt="Nome e Sobrenome"
-               style="width: 100%; margin-bottom: 10px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <input type="text" 
+                   id="rsvp-nombre" 
+                   class="input-after" 
+                   placeholder="Nombre" 
+                   data-placeholder-es="Nombre" 
+                   data-placeholder-pt="Nome">
 
-        <select id="rsvp-asistencia" class="select-after" style="width: 100%; margin-bottom: 10px;">
-            <option value="Asistiré" data-es="¡Sí, allí estaré!" data-pt="Sim, estarei lá!">¡Sí, allí estaré!</option>
-            <option value="No podré asistir" data-es="No podré asistir" data-pt="Não poderei ir">No podré asistir</option>
-        </select>
+            <input type="text" 
+                   id="rsvp-apellido" 
+                   class="input-after" 
+                   placeholder="Apellido" 
+                   data-placeholder-es="Apellido" 
+                   data-placeholder-pt="Sobrenome">
 
-        <input type="number" 
-               id="rsvp-cupos" 
-               class="input-after" 
-               min="1" max="10" value="1" 
-               placeholder="Cantidad de personas"
-               style="width: 100%; margin-bottom: 15px;">
+            <select id="rsvp-asistencia" class="select-after">
+                <option value="¡Sí, allí estaré!" data-es="¡Sí, allí estaré!" data-pt="Sim, estarei lá!">¡Sí, allí estaré!</option>
+                <option value="No podré asistir" data-es="No podré asistir" data-pt="Não poderei ir">No podré asistir</option>
+            </select>
 
-        <button type="button" 
-                id="btn-enviar-rsvp" 
-                class="btn-after" 
-                onclick="guardarRsvpPrivado()" 
-                style="width: 100%;"
-                data-es="Enviar Confirmación" 
-                data-pt="Enviar Confirmação">
-            Enviar Confirmación
-        </button>
+            <button type="button" 
+                    id="btn-enviar-rsvp" 
+                    class="btn-after" 
+                    onclick="guardarRsvpPrivado()" 
+                    data-es="Enviar Confirmación" 
+                    data-pt="Enviar Confirmação">
+                Enviar Confirmación
+            </button>
+        </div>
 
-        <p id="mensaje-exito-rsvp" style="display: none; margin-top: 12px; font-weight: bold; color: #2e7d32;"></p>
+        <p id="mensaje-exito-rsvp" style="display: none; margin-top: 14px; text-align: center; font-weight: bold; color: #2e7d32;"></p>
     </div>
 </div>
 
