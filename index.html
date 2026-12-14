@@ -3850,7 +3850,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.closest(".mini-calc-grupal")) return;
     setTimeout(gestionarCalculadoraGrupal, 100);
   });
-    // === MODAL DE TRANSFERENCIA CON 3 CUADRITOS INDEPENDIENTES Y WHATSAPP ===
+       // === MODAL DE TRANSFERENCIA CON 3 CUADRITOS INDEPENDIENTES Y WHATSAPP ===
   const LISTA_CUENTAS = [
     {
       bandera: "🇨🇱",
@@ -3890,14 +3890,48 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
+  const TELEFONOS_WSP = {
+    melissa: "59160389895",
+    jona: "56936377645"
+  };
+
+  function marcarRegresoDesdeWhatsApp(nombreRegalo) {
+    try {
+      localStorage.setItem("pendiente_festejo_boda", JSON.stringify({
+        activo: true,
+        regalo: nombreRegalo || "",
+        timestamp: Date.now()
+      }));
+    } catch (e) {}
+    esperandoRegresoWhatsApp = true;
+  }
+
+  function abrirWhatsAppConFestejo(dest, esPt, nombreRegalo) {
+    const telefono = TELEFONOS_WSP[dest];
+    const regaloTexto = nombreRegalo || (esPt ? "um presente" : "un regalo");
+    const mensaje = esPt
+      ? `Olá! Acabei de reservar o presente *${regaloTexto}* na lista de casamento de vocês 🎁✨. Segue o comprovante da transferência!`
+      : `¡Hola! Acabo de reservar el regalo *${regaloTexto}* en su lista de novios 🎁✨. ¡Aquí les envío la captura de mi transferencia!`;
+
+    marcarRegresoDesdeWhatsApp(regaloTexto);
+
+    const modal = document.querySelector(".modal-transferencia-overlay");
+    if (modal) modal.remove();
+
+    const domain = "wa" + "." + "me";
+    const urlWsp = `https://${domain}/${telefono}?text=${encodeURIComponent(mensaje)}`;
+    window.location.href = urlWsp;
+  }
+
   const abrirModalTransferencia = (esPt) => {
     const anterior = document.querySelector(".modal-transferencia-overlay");
     if (anterior) anterior.remove();
 
+    const nombreRegalo = ultimoRegaloMostrado || (esPt ? "um presente" : "un regalo");
     const overlay = document.createElement("div");
     overlay.className = "modal-transferencia-overlay";
 
-    const cuadritosHTML = LISTA_CUENTAS.map((c, idx) => {
+    const cuadritosHTML = LISTA_CUENTAS.map((c) => {
       const textoCopiar = `${c.nombre} | ${c.doc} | ${c.banco} | ${c.tipo} | ${c.numero} | ${c.correo}`;
       return `
         <div class="cuenta-card-item">
@@ -3932,6 +3966,27 @@ document.addEventListener("DOMContentLoaded", () => {
             : "Realiza el total de la transferencia a una de las siguientes cuentas y confirma enviando el mensaje:"}
         </p>
 
+        <div id="aviso-captura-copiado" style="display:none; background:#fff8e1; border:2px solid #ffb300; border-radius:14px; padding:12px 14px; margin:10px 0; text-align:center; box-shadow:0 6px 16px rgba(255,179,0,0.22); animation: fadeInModal 0.25s ease-out;">
+          <div style="font-weight:800; font-size:0.95rem; color:#8d5b00; margin-bottom:4px;">
+            ${esPt
+              ? "📸 ¡Não se esqueça de enviar o comprovante para Melissa ou Jonatan!"
+              : "📸 ¡No olvides mandar captura a Melissa o Jonatan!"}
+          </div>
+          <div style="font-size:0.8rem; color:#5c4500; margin-bottom:10px; line-height:1.35;">
+            ${esPt
+              ? "Envie o comprovante para que os noivos possam confirmar seu presente:"
+              : "Envía tu comprobante para que los novios puedan confirmar tu regalo:"}
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <button type="button" class="btn-wsp-aviso-top" data-dest="melissa" style="width:100%; padding:10px 12px; border:none; border-radius:12px; background:#25d366; color:#fff; font-weight:700; font-size:0.85rem; cursor:pointer; box-shadow:0 3px 8px rgba(37,211,102,0.3);">
+              💌 ${esPt ? "Melissa: +591 60389895 (Enviar agora)" : "Melissa: +591 60389895 (Enviar captura)"}
+            </button>
+            <button type="button" class="btn-wsp-aviso-top" data-dest="jona" style="width:100%; padding:10px 12px; border:none; border-radius:12px; background:#5a624c; color:#fff; font-weight:700; font-size:0.85rem; cursor:pointer;">
+              💌 ${esPt ? "Jonatan: +56 9 3637 7645 (Enviar agora)" : "Jonatan: +56 9 3637 7645 (Enviar captura)"}
+            </button>
+          </div>
+        </div>
+
         <div class="cuentas-grid-independientes">
           ${cuadritosHTML}
         </div>
@@ -3944,10 +3999,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <div class="wsp-confirm-group">
           <button type="button" class="btn-wsp-modal" data-dest="melissa">
-            💌 ${esPt ? "Enviar comprovante para Melissa" : "Enviar captura a Melissa"}
+            💌 ${esPt ? "Enviar comprovante para Melissa (+591 60389895)" : "Enviar captura a Melissa (+591 60389895)"}
           </button>
           <button type="button" class="btn-wsp-modal secundario" data-dest="jona">
-            💌 ${esPt ? "Enviar comprovante para Jonatan" : "Enviar captura a Jonatan"}
+            💌 ${esPt ? "Enviar comprovante para Jonatan (+56 9 3637 7645)" : "Enviar captura a Jonatan (+56 9 3637 7645)"}
           </button>
         </div>
       </div>
@@ -3955,82 +4010,58 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.body.appendChild(overlay);
 
-    // Botones de copiar individuales para cada cuadrito
+    const copiarTextoSeguro = async (texto) => {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        } catch (e) {}
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = texto;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      textarea.remove();
+      return true;
+    };
+
     overlay.querySelectorAll(".btn-copiar-cuenta").forEach((btnC) => {
-      btnC.onclick = () => {
-        navigator.clipboard.writeText(btnC.dataset.copy);
+      btnC.onclick = async () => {
+        await copiarTextoSeguro(btnC.dataset.copy);
+        marcarRegresoDesdeWhatsApp(nombreRegalo);
+
         const textoOriginal = btnC.textContent;
         btnC.textContent = esPt ? "✅ Copiado!" : "✅ ¡Copiado!";
         setTimeout(() => {
           btnC.textContent = textoOriginal;
         }, 1800);
+
+        const avisoTop = overlay.querySelector("#aviso-captura-copiado");
+        if (avisoTop) {
+          avisoTop.style.display = "block";
+          avisoTop.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       };
     });
 
-    // Cerrar con la X o tocando fuera
+    overlay.querySelectorAll(".btn-wsp-aviso-top, .btn-wsp-modal").forEach((btnWsp) => {
+      btnWsp.onclick = () => {
+        abrirWhatsAppConFestejo(btnWsp.dataset.dest, esPt, nombreRegalo);
+      };
+    });
+
     overlay.querySelector(".modal-transferencia-close").onclick = () => overlay.remove();
     overlay.onclick = (ev) => {
       if (ev.target === overlay) overlay.remove();
     };
-
-        // Botones de WhatsApp: abren directo la app en el celular o WhatsApp Web con el mensaje listo
-    const TELEFONOS_WSP = {
-      melissa: "59160389895", // <-- Pon aquí el WhatsApp de Melissa (ej. 59170000000 o 55...)
-      jona: "56936377645"     // <-- Pon aquí tu WhatsApp de Chile (ej. 56912345678)
-    };
-
-    overlay.querySelectorAll(".btn-wsp-modal").forEach((btnWsp) => {
-      btnWsp.onclick = () => {
-        const dest = btnWsp.dataset.dest; // 'melissa' o 'jona'
-        const telefono = TELEFONOS_WSP[dest];
-        const nombreRegalo = ultimoRegaloMostrado || (esPt ? "um presente" : "un regalo");
-
-        const mensaje = esPt
-          ? `Olá! Acabei de reservar o presente *${nombreRegalo}* na lista de casamento de vocês 🎁✨. Segue o comprovante da transferência!`
-          : `¡Hola! Acabo de reservar el regalo *${nombreRegalo}* en su lista de novios 🎁✨. ¡Aquí les envío la captura de mi transferencia!`;
-
-        const urlWsp = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
-
-        overlay.remove();
-
-        // Abre la aplicación de WhatsApp en el celular o pestaña nueva en PC
-              const linkTemp = document.createElement("a");
-        linkTemp.href = urlWsp;
-        linkTemp.target = "_blank";
-        linkTemp.rel = "noopener noreferrer";
-        document.body.appendChild(linkTemp);
-        linkTemp.click();
-        linkTemp.remove();
-
-        // Muestra el aviso final de agradecimiento en tu web
-        const avisoFinal = document.createElement("div");
-        avisoFinal.style.cssText = `
-          position: fixed;
-          bottom: 24px;
-          left: 50%;
-          transform: translateX(-50%);
-          background: #5a624c;
-          color: #ffffff;
-          padding: 14px 22px;
-          border-radius: 16px;
-          font-size: 0.92rem;
-          font-weight: bold;
-          box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-          z-index: 10001;
-          text-align: center;
-          max-width: 90%;
-        `;
-        avisoFinal.innerHTML = esPt
-          ? "💛 Muito obrigado! Não se esqueça de anexar o comprovante no WhatsApp. 😊"
-          : "💛 ¡Muchas gracias! No olvides adjuntar la captura en WhatsApp. 😊";
-
-        document.body.appendChild(avisoFinal);
-        setTimeout(() => avisoFinal.remove(), 6000);
-      };
-    });  
   };
 
-  // Intercepta el clic en "Anotarme en este regalo" / "Reservar este presente"
   document.addEventListener("click", (e) => {
     const btnConfirmar = e.target.closest("button");
     if (!btnConfirmar) return;
@@ -4051,7 +4082,6 @@ document.addEventListener("DOMContentLoaded", () => {
       textoBtn.includes("reservar este presente");
 
     setTimeout(() => {
-      // Oculta SOLO el cartel verde pequeño de agradecimiento (sin tocar los contenedores padres)
       const cajas = Array.from(document.querySelectorAll("div")).filter(
         (d) =>
           d.innerText &&
@@ -4069,28 +4099,52 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 120);
   });
 });
- let esperandoRegresoWhatsApp = false;
+
+let esperandoRegresoWhatsApp = false;
 let animacionActiva = false;
 let temporizadorGracias;
 
-// Detecta automáticamente cualquier clic hacia WhatsApp
+function verificarYMostrarFestejoMovil() {
+  let pendienteStorage = false;
+  try {
+    const raw = localStorage.getItem("pendiente_festejo_boda");
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (data && data.activo && (Date.now() - data.timestamp) < 7200000) {
+        pendienteStorage = true;
+      }
+      localStorage.removeItem("pendiente_festejo_boda");
+    }
+  } catch (e) {}
+
+  if (esperandoRegresoWhatsApp || pendienteStorage) {
+    esperandoRegresoWhatsApp = false;
+    setTimeout(() => {
+      mostrarPantallaGracias();
+    }, 350);
+  }
+}
+
 document.addEventListener("click", function(e) {
   const enlace = e.target.closest("a");
-  if (enlace && (enlace.href.includes("wa.me") || enlace.href.includes("whatsapp.com"))) {
-    esperandoRegresoWhatsApp = true;
+  if (enlace && (enlace.href.includes("wa" + ".me") || enlace.href.includes("whatsapp.com"))) {
+    marcarRegresoDesdeWhatsApp("");
   }
 });
 
-// Muestra el festejo cuando el invitado vuelve a la página
 document.addEventListener("visibilitychange", function() {
-  if (document.visibilityState === "visible" && esperandoRegresoWhatsApp) {
-    esperandoRegresoWhatsApp = false;
-    mostrarPantallaGracias();
+  if (document.visibilityState === "visible") {
+    verificarYMostrarFestejoMovil();
   }
 });
+window.addEventListener("focus", verificarYMostrarFestejoMovil);
+window.addEventListener("pageshow", verificarYMostrarFestejoMovil);
 
 function mostrarPantallaGracias() {
-  const esPortugues = typeof esPt !== "undefined" && esPt;
+  const esPortugues = document.documentElement.lang === "pt" || window.currentLang === "pt";
+  const pantalla = document.getElementById("pantalla-gracias");
+  if (!pantalla) return;
+
   document.getElementById("titulo-gracias").textContent = esPortugues
     ? "Muito obrigado pelo seu presente!"
     : "¡Muchas gracias por tu regalo!";
@@ -4101,13 +4155,14 @@ function mostrarPantallaGracias() {
     ? "Continuar na página"
     : "Continuar en la página";
 
-  document.getElementById("pantalla-gracias").style.display = "flex";
+  pantalla.style.zIndex = "99999";
+  pantalla.style.setProperty("display", "flex", "important");
   iniciarFestejo();
 
   clearTimeout(temporizadorGracias);
   temporizadorGracias = setTimeout(() => {
     cerrarPantallaGracias();
-  }, 4500);
+  }, 5500);
 }
 
 function cerrarPantallaGracias() {
