@@ -1434,17 +1434,8 @@ body.admin-mode .wish-item {
       <button class="lang-btn" id="btn-pt" onclick="setLanguage('pt')">Português</button>
     </nav>
   </div>
-  <!-- 4 Post-its mini desplegables en el borde derecho -->
-       <button type="button" class="indicador-postits" id="indicador-postits" onclick="mostrarTooltipPostitMovil()" aria-label="Informaciones importantes">
-    <span class="flecha-boda-pulso">
-            <svg width="26" height="44" viewBox="0 0 24 44" fill="none" stroke="#5a624c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="12" y1="2" x2="12" y2="39"></line>
-        <polyline points="6 33 12 39 18 33"></polyline>
-      </svg>
-    </span>
-    <span class="texto-tooltip-postit" id="txt-tooltip-postit">Informaciones importantes</span>
-  </button>
-     <nav class="postit-nav" aria-label="Secciones">
+       <!-- 4 Post-its mini desplegables en el borde derecho -->
+  <nav class="postit-nav animar-pestanas" aria-label="Secciones">
   <button class="postit-tab tab-1" onclick="openTab('deseos', this)">🎁 <span id="t-deseos">Lista de deseos</span></button>
   <button class="postit-tab tab-2" onclick="openTab('programa', this)">🕰️ <span id="t-prog">Programa</span></button>
   <button class="postit-tab tab-3" onclick="openTab('viaje', this)">✈️ <span id="t-viaje">Consejos de viaje</span></button>
@@ -5659,92 +5650,28 @@ setInterval(() => {
 
 .lugar-card h4 { margin: 0 0 5px 0; font-size: 0.95rem; color: #2c352b; }
 .lugar-card p { margin: 0; font-size: 0.84rem; color: #555555; line-height: 1.4; }
-/* Flecha botánica indicadora en la portada */
-.indicador-postits {
-  position: fixed;
-  right: 10px;
-  top: 33%; /* Punto medio exacto sobre el primer post-it */
-  background: transparent;
-  border: none;
-  padding: 4px;
-  z-index: 999;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
+/* Guiño escalonado cada 3.8s para las pestañas laterales */
+@keyframes guinoPostit {
+  0%, 75%, 100% { transform: translateX(0); }
+  85% { transform: translateX(-7px); }
+  92% { transform: translateX(-2px); }
 }
 
-.flecha-boda-pulso {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  animation: flechaDestelloDorado 1.5s infinite ease-in-out;
+.postit-nav.animar-pestanas .postit-tab.tab-1:not(.pestana-actual) {
+  animation: guinoPostit 3.8s infinite ease-in-out 0.2s;
+}
+.postit-nav.animar-pestanas .postit-tab.tab-2:not(.pestana-actual) {
+  animation: guinoPostit 3.8s infinite ease-in-out 0.5s;
+}
+.postit-nav.animar-pestanas .postit-tab.tab-3:not(.pestana-actual) {
+  animation: guinoPostit 3.8s infinite ease-in-out 0.8s;
+}
+.postit-nav.animar-pestanas .postit-tab.tab-4:not(.pestana-actual) {
+  animation: guinoPostit 3.8s infinite ease-in-out 1.1s;
 }
 
-.flecha-boda-pulso svg {
-  width: 26px;
-  height: 44px; /* Palito largo y estilizado */
-  stroke: #5a624c;
-  stroke-width: 2.3;
-  transition: stroke 0.3s ease;
-}
-
-@keyframes flechaDestelloDorado {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-    filter: drop-shadow(0 1px 2px rgba(90, 98, 76, 0.25));
-  }
-  50% {
-    transform: translateY(6px) scale(1.15);
-    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.95)) drop-shadow(0 0 12px rgba(255, 215, 0, 0.65));
-  }
-}
-
-.texto-tooltip-postit {
-  background: #5a624c;
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 12px;
-  white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  opacity: 0;
-  transform: translateX(8px);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  order: -1;
-}
-
-@media (hover: hover) {
-  .indicador-postits:hover .texto-tooltip-postit {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.indicador-postits.mostrar-texto .texto-tooltip-postit {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-@media (max-width: 600px) {
-  .indicador-postits {
-    right: 6px;
-    top: 35%;
-  }
-  .flecha-boda-pulso svg {
-    width: 22px;
-    height: 38px;
-  }
-  .texto-tooltip-postit {
-    font-size: 0.66rem;
-    padding: 4px 8px;
-  }
+.postit-nav.animar-pestanas .postit-tab:hover {
+  animation: none;
 }
 
 /* Guiño escalonado cada 3.8s para las OTRAS pestañas cuando estás dentro de una sección */
