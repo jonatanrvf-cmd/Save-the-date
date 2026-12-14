@@ -1437,9 +1437,9 @@ body.admin-mode .wish-item {
   <!-- 4 Post-its mini desplegables en el borde derecho -->
        <button type="button" class="indicador-postits" id="indicador-postits" onclick="mostrarTooltipPostitMovil()" aria-label="Informaciones importantes">
     <span class="flecha-boda-pulso">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a624c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="12" y1="4" x2="12" y2="19"></line>
-        <polyline points="6 13 12 19 18 13"></polyline>
+            <svg width="26" height="44" viewBox="0 0 24 44" fill="none" stroke="#5a624c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="2" x2="12" y2="39"></line>
+        <polyline points="6 33 12 39 18 33"></polyline>
       </svg>
     </span>
     <span class="texto-tooltip-postit" id="txt-tooltip-postit">Informaciones importantes</span>
@@ -5663,7 +5663,7 @@ setInterval(() => {
 .indicador-postits {
   position: fixed;
   right: 10px;
-  top: 28%;
+  top: 33%; /* Punto medio exacto sobre el primer post-it */
   background: transparent;
   border: none;
   padding: 4px;
@@ -5686,8 +5686,8 @@ setInterval(() => {
 }
 
 .flecha-boda-pulso svg {
-  width: 24px;
-  height: 36px;
+  width: 26px;
+  height: 44px; /* Palito largo y estilizado */
   stroke: #5a624c;
   stroke-width: 2.3;
   transition: stroke 0.3s ease;
@@ -5699,7 +5699,7 @@ setInterval(() => {
     filter: drop-shadow(0 1px 2px rgba(90, 98, 76, 0.25));
   }
   50% {
-    transform: translateY(6px) scale(1.18);
+    transform: translateY(6px) scale(1.15);
     filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.95)) drop-shadow(0 0 12px rgba(255, 215, 0, 0.65));
   }
 }
@@ -5720,7 +5720,6 @@ setInterval(() => {
   order: -1;
 }
 
-/* PC: se muestra al pasar el puntero por encima */
 @media (hover: hover) {
   .indicador-postits:hover .texto-tooltip-postit {
     opacity: 1;
@@ -5728,7 +5727,6 @@ setInterval(() => {
   }
 }
 
-/* Teléfono: se muestra al tocar la flechita */
 .indicador-postits.mostrar-texto .texto-tooltip-postit {
   opacity: 1;
   transform: translateX(0);
@@ -5737,11 +5735,11 @@ setInterval(() => {
 @media (max-width: 600px) {
   .indicador-postits {
     right: 6px;
-    top: 30%;
+    top: 35%;
   }
   .flecha-boda-pulso svg {
-    width: 20px;
-    height: 30px;
+    width: 22px;
+    height: 38px;
   }
   .texto-tooltip-postit {
     font-size: 0.66rem;
