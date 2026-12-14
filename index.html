@@ -5649,7 +5649,7 @@ setInterval(() => {
   85% { transform: translateX(-7px); }
   92% { transform: translateX(-2px); }
 }
-
+/* 1. Tiempos base (cuando aún no ha aparecido la pestaña actual) */
 .postit-nav.animar-pestanas .postit-tab.tab-1:not(.pestana-actual) {
   animation: guinoPostit 3.8s infinite ease-in-out 0.2s;
 }
@@ -5661,6 +5661,17 @@ setInterval(() => {
 }
 .postit-nav.animar-pestanas .postit-tab.tab-4:not(.pestana-actual) {
   animation: guinoPostit 3.8s infinite ease-in-out 1.1s;
+}
+
+/* 2. Ajuste automático: adelanta 0.3s a todas las pestañas que estén DESPUÉS de la actual */
+.postit-nav.animar-pestanas .pestana-actual ~ .postit-tab.tab-2 {
+  animation-delay: 0.2s;
+}
+.postit-nav.animar-pestanas .pestana-actual ~ .postit-tab.tab-3 {
+  animation-delay: 0.5s;
+}
+.postit-nav.animar-pestanas .pestana-actual ~ .postit-tab.tab-4 {
+  animation-delay: 0.8s;
 }
 
 .postit-nav.animar-pestanas .postit-tab:hover {
