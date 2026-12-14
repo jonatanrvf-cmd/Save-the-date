@@ -5662,8 +5662,8 @@ setInterval(() => {
 /* Flecha botánica indicadora en la portada */
 .indicador-postits {
   position: fixed;
-  right: 8px;
-  top: 36%;
+  right: 10px;
+  top: 28%;
   background: transparent;
   border: none;
   padding: 4px;
@@ -5679,13 +5679,29 @@ setInterval(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(253, 251, 247, 0.92);
-  border: 1.5px solid #c5a059;
-  box-shadow: 0 3px 10px rgba(90, 98, 76, 0.22);
-  animation: latidoDedito 1.4s infinite ease-in-out;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  animation: flechaDestelloDorado 1.5s infinite ease-in-out;
+}
+
+.flecha-boda-pulso svg {
+  width: 24px;
+  height: 36px;
+  stroke: #5a624c;
+  stroke-width: 2.3;
+  transition: stroke 0.3s ease;
+}
+
+@keyframes flechaDestelloDorado {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 1px 2px rgba(90, 98, 76, 0.25));
+  }
+  50% {
+    transform: translateY(6px) scale(1.18);
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.95)) drop-shadow(0 0 12px rgba(255, 215, 0, 0.65));
+  }
 }
 
 .texto-tooltip-postit {
@@ -5718,23 +5734,14 @@ setInterval(() => {
   transform: translateX(0);
 }
 
-@keyframes latidoDedito {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(5px) scale(1.12); }
-}
-
 @media (max-width: 600px) {
   .indicador-postits {
-    right: 4px;
-    top: 38%;
-  }
-  .flecha-boda-pulso {
-    width: 28px;
-    height: 28px;
+    right: 6px;
+    top: 30%;
   }
   .flecha-boda-pulso svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 30px;
   }
   .texto-tooltip-postit {
     font-size: 0.66rem;
