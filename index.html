@@ -4396,86 +4396,278 @@ function cerrarModalAfter() {
     eliminarPresenciaFirebase();
   }
 }
-// --- FUNCIONES DEL MODAL RSVP (INDIVIDUAL Y PRIVADO) ---
+        // --- LISTA OFICIAL DE INVITADOS (EDITABLE) ---
+const LISTA_OFICIAL_INVITADOS = [
+    // --- NOVIOS ---
+    { nombre: "Melissa Peres de Meneses", tieneAcompanante: false },
+    { nombre: "Jonatan Ricardo Vasquez Fica", tieneAcompanante: false },
+
+    // --- FAMILIA Y AMIGOS NOVIO (JONATAN) ---
+    { nombre: "Silvia Karina Fica Rivera", tieneAcompanante: false },
+    { nombre: "Ricardo Dagoberto Vasquez Mendez", tieneAcompanante: false },
+    { nombre: "Javiera Emilia Vasquez Olmos", tieneAcompanante: false },
+    { nombre: "Karina Estrella Vasquez Fica", tieneAcompanante: false },
+    { nombre: "Roberto Santander", tieneAcompanante: false },
+    { nombre: "Bahitiare", tieneAcompanante: false },
+    { nombre: "Ricardo Esteban Vasquez Fica", tieneAcompanante: false },
+    { nombre: "Julio", tieneAcompanante: false },
+    { nombre: "Ariel", tieneAcompanante: true },
+    { nombre: "Kevin Fito", tieneAcompanante: false },
+    { nombre: "Jaime", tieneAcompanante: false },
+    { nombre: "Iris Lucero", tieneAcompanante: false },
+    { nombre: "Alexandra Pinochet", tieneAcompanante: true },
+    { nombre: "Walter Rodriguez", tieneAcompanante: false },
+    { nombre: "Diego Samper", tieneAcompanante: false },
+    { nombre: "Jose Varela", tieneAcompanante: false },
+    { nombre: "Felipe Torres", tieneAcompanante: false },
+    { nombre: "Carlos Ale Tapia", tieneAcompanante: true },
+    { nombre: "Camila Nakagawa", tieneAcompanante: true },
+    { nombre: "Cristian Garcia", tieneAcompanante: true },
+    { nombre: "Juan Pablo Yuraseck", tieneAcompanante: true },
+    { nombre: "Andres", tieneAcompanante: false },
+    { nombre: "Damari", tieneAcompanante: false },
+    { nombre: "Javi", tieneAcompanante: false },
+    { nombre: "Yeihko", tieneAcompanante: false },
+    { nombre: "Alexander Chiang", tieneAcompanante: true },
+    { nombre: "Cristobal", tieneAcompanante: true },
+    { nombre: "I Kai Lam", tieneAcompanante: false },
+
+    // --- FAMILIA Y AMIGOS NOVIA (MELISSA) ---
+    { nombre: "Oscar de Meneses", tieneAcompanante: false },
+    { nombre: "Charlene", tieneAcompanante: false },
+    { nombre: "Christieli", tieneAcompanante: false },
+    { nombre: "Thiago", tieneAcompanante: false },
+    { nombre: "Nicole", tieneAcompanante: false },
+    { nombre: "Karina", tieneAcompanante: false },
+    { nombre: "Maria Elisa", tieneAcompanante: false },
+    { nombre: "Camila Peres de Meneses", tieneAcompanante: true },
+    { nombre: "Mana", tieneAcompanante: false },
+    { nombre: "Margarita", tieneAcompanante: false },
+    { nombre: "Nete", tieneAcompanante: true },
+    { nombre: "Sandra Peres", tieneAcompanante: false },
+    { nombre: "Hamilton", tieneAcompanante: false },
+    { nombre: "Daniel", tieneAcompanante: false },
+    { nombre: "Shawn", tieneAcompanante: false },
+    { nombre: "Richi", tieneAcompanante: false },
+    { nombre: "Paola", tieneAcompanante: false },
+    { nombre: "Lucas", tieneAcompanante: true },
+    { nombre: "Nuria", tieneAcompanante: true },
+    { nombre: "Miguel", tieneAcompanante: false },
+    { nombre: "Nancy", tieneAcompanante: false }
+];
+
+function normalizarTextoRsvp(texto) {
+    return (texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, "")
+        .trim()
+        .replace(/\s+/g, "_");
+}
+
+function esModoNoviosActivo() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('meliyjona2027') === '1';
+}
+
+function toggleCamposRsvpTipo() {
+    const tipo = document.getElementById('rsvp-tipo').value;
+    document.getElementById('bloque-quien-acompana').style.display = (tipo === 'acompanante') ? 'block' : 'none';
+    document.getElementById('bloque-acompanante-titular').style.display = (tipo === 'titular') ? 'block' : 'none';
+}
+
 function abrirModalRsvp() {
     const modal = document.getElementById('modal-rsvp-overlay');
     const mensajeExito = document.getElementById('mensaje-exito-rsvp');
     if (mensajeExito) mensajeExito.style.display = 'none';
-    if (modal) {
-        modal.style.display = 'flex';
+    if (modal) modal.style.display = 'flex';
+
+    const panelAdmin = document.getElementById('panel-admin-rsvp');
+    if (panelAdmin && esModoNoviosActivo()) {
+        panelAdmin.style.display = 'block';
+        cargarPanelAdminRsvp();
     }
 }
 
 function cerrarModalRsvp() {
     const modal = document.getElementById('modal-rsvp-overlay');
-    if (modal) {
-        modal.style.display = 'none';
-    }
+    if (modal) modal.style.display = 'none';
 }
 
 async function guardarRsvpPrivado() {
-    const inputNombre = document.getElementById('rsvp-nombre');
-    const inputApellido = document.getElementById('rsvp-apellido');
-    const selectAsistencia = document.getElementById('rsvp-asistencia');
+    const tipo = document.getElementById('rsvp-tipo').value;
+    const nombreCompleto = document.getElementById('rsvp-nombre-completo').value.trim();
+    const titularAsociado = document.getElementById('rsvp-titular-asociado').value.trim();
+    const correo = document.getElementById('rsvp-correo').value.trim();
+    const whatsapp = document.getElementById('rsvp-whatsapp').value.trim();
+    const asistencia = document.getElementById('rsvp-asistencia').value;
+    const acompananteDeclarado = document.getElementById('rsvp-compania').value.trim();
+    const ninosCantidad = parseInt(document.getElementById('rsvp-ninos').value) || 0;
+    const ninosDetalle = document.getElementById('rsvp-ninos-detalle').value.trim();
+    const dieta = document.getElementById('rsvp-dieta').value.trim();
     const botonEnviar = document.getElementById('btn-enviar-rsvp');
     const mensajeExito = document.getElementById('mensaje-exito-rsvp');
 
-    const nombre = inputNombre.value.trim();
-    const apellido = inputApellido.value.trim();
     const esPt = (typeof idiomaActualPrograma !== 'undefined' && idiomaActualPrograma === 'pt');
 
-    if (!nombre || !apellido) {
-        alert(esPt ? 'Por favor, digite seu nome e sobrenome.' : 'Por favor, escribe tu nombre y tu apellido.');
+    if (!nombreCompleto || !correo || !whatsapp) {
+        alert(esPt ? 'Por favor, preencha nome completo, e-mail e WhatsApp.' : 'Por favor, completa tu nombre completo, correo y WhatsApp.');
         return;
+    }
+
+    if (tipo === 'acompanante' && !titularAsociado) {
+        alert(esPt ? 'Por favor, informe o nome completo de quem te convidou.' : 'Por favor, escribe el nombre completo del invitado a quien acompañas.');
+        return;
+    }
+
+    const tragosSeleccionados = Array.from(document.querySelectorAll('input[name="rsvp-trago"]:checked')).map(cb => cb.value);
+    const clavePersona = normalizarTextoRsvp(nombreCompleto);
+    if (!clavePersona) return;
+
+    let enListaOficial = false;
+    let cupoAcompananteOficial = false;
+
+    if (tipo === 'titular') {
+        const encontrado = LISTA_OFICIAL_INVITADOS.find(inv => normalizarTextoRsvp(inv.nombre) === clavePersona);
+        if (encontrado) {
+            enListaOficial = true;
+            cupoAcompananteOficial = encontrado.tieneAcompanante;
+        }
+    } else {
+        const claveTitular = normalizarTextoRsvp(titularAsociado);
+        const titularEncontrado = LISTA_OFICIAL_INVITADOS.find(inv => normalizarTextoRsvp(inv.nombre) === claveTitular);
+        if (titularEncontrado && titularEncontrado.tieneAcompanante) {
+            enListaOficial = true;
+        }
     }
 
     botonEnviar.disabled = true;
 
     const registro = {
-        nombre: nombre,
-        apellido: apellido,
-        asistencia: selectAsistencia.value,
-        fecha: new Date().toLocaleString()
+        tipo: tipo,
+        nombreCompleto: nombreCompleto,
+        claveNormalizada: clavePersona,
+        titularAsociado: tipo === 'acompanante' ? titularAsociado : '',
+        claveTitularAsociado: tipo === 'acompanante' ? normalizarTextoRsvp(titularAsociado) : '',
+        correo: correo,
+        whatsapp: whatsapp,
+        asistencia: asistencia,
+        acompananteDeclarado: tipo === 'titular' ? acompananteDeclarado : '',
+        claveAcompananteDeclarado: tipo === 'titular' ? normalizarTextoRsvp(acompananteDeclarado) : '',
+        enListaOficial: enListaOficial,
+        cupoAcompananteOficial: cupoAcompananteOficial,
+        ninosCantidad: ninosCantidad,
+        ninosDetalle: ninosDetalle || 'Ninguno',
+        dieta: dieta || 'Ninguna',
+        tragos: tragosSeleccionados.length > 0 ? tragosSeleccionados : ['No especificado'],
+        fechaActualizacion: new Date().toLocaleString()
     };
 
     try {
-        const respuesta = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados.json`, {
-            method: 'POST',
+        const respuesta = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados/${clavePersona}.json`, {
+            method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(registro)
         });
 
         if (respuesta.ok) {
-            inputNombre.value = '';
-            inputApellido.value = '';
             mensajeExito.style.display = 'block';
             mensajeExito.textContent = esPt 
-                ? '¡Obrigado! Seu registro foi enviado aos noivos.' 
-                : '¡Gracias! Tu registro ha sido enviado a los novios.';
+                ? '¡Obrigado! Seu registro foi salvo com sucesso.' 
+                : '¡Gracias! Tu registro ha sido guardado correctamente.';
+            if (esModoNoviosActivo()) cargarPanelAdminRsvp();
         }
     } catch (error) {
-        alert(esPt ? 'Erro ao enviar.' : 'Error al enviar. Intenta nuevamente.');
+        alert(esPt ? 'Erro ao enviar.' : 'Error al guardar. Intenta nuevamente.');
     } finally {
         botonEnviar.disabled = false;
     }
 }
 
-function cerrarModalSiFondo(event) {
-  if (event.target.id === 'modal-after-overlay') {
-    cerrarModalAfter();
-  }
-}
+async function cargarPanelAdminRsvp() {
+    const resumenDiv = document.getElementById('admin-rsvp-resumen');
+    const listaDiv = document.getElementById('admin-rsvp-lista');
+    if (!resumenDiv || !listaDiv) return;
 
-function activarModoAdminSecreto() {
-  clicsAdminAfter++;
-  if (clicsAdminAfter >= 5) {
-    modoAdminAfter = !modoAdminAfter;
-    clicsAdminAfter = 0;
-    alert(modoAdminAfter 
-      ? "🔓 Modo Novios activado: ahora puedes eliminar cualquier registro." 
-      : "🔒 Modo Novios desactivado.");
-    renderizarListasAfter();
-  }
+    try {
+        const res = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados.json`);
+        const data = (await res.json()) || {};
+        const registros = Object.values(data);
+
+        let confirmadosValidos = 0;
+        let totalNinos = 0;
+        const conteoTragos = { Vodka: 0, Ron: 0, Pisco: 0, Vino: 0, Whisky: 0, "Sin alcohol": 0 };
+        let htmlTarjetas = '';
+
+        LISTA_OFICIAL_INVITADOS.forEach(oficial => {
+            const claveOf = normalizarTextoRsvp(oficial.nombre);
+            const regTitular = data[claveOf];
+
+            if (regTitular) {
+                const asiste = regTitular.asistencia === 'Asistire';
+                const listaTragosTitular = Array.isArray(regTitular.tragos) ? regTitular.tragos : [];
+                if (asiste) {
+                    confirmadosValidos++;
+                    totalNinos += (regTitular.ninosCantidad || 0);
+                    listaTragosTitular.forEach(t => { if (conteoTragos[t] !== undefined) conteoTragos[t]++; });
+                }
+
+                htmlTarjetas += `<div style="background: #fff; padding: 8px 10px; border-radius: 8px; border-left: 4px solid ${asiste ? '#2e7d32' : '#c62828'};">
+                    <strong>${oficial.nombre}</strong> — ${asiste ? '✅ Asiste' : '❌ No asiste'}<br>
+                    <span style="color:#555;">📱 ${regTitular.whatsapp} | ✉️ ${regTitular.correo}</span><br>
+                    <span style="color:#555;">👶 Niños: ${regTitular.ninosCantidad} (${regTitular.ninosDetalle}) | 🍽 Dieta: ${regTitular.dieta}</span><br>
+                    <span style="color:#555;">🍹 Tragos: ${listaTragosTitular.join(', ')}</span>
+                    ${oficial.tieneAcompanante ? `<br>👥 Acompañante declarado: <b>${regTitular.acompananteDeclarado || 'Aún sin definir'}</b>` : ''}
+                </div>`;
+
+                if (oficial.tieneAcompanante && regTitular.claveAcompananteDeclarado) {
+                    const regAcomp = data[regTitular.claveAcompananteDeclarado];
+                    if (regAcomp && regAcomp.claveTitularAsociado === claveOf) {
+                        const acompAsiste = regAcomp.asistencia === 'Asistire';
+                        const listaTragosAcomp = Array.isArray(regAcomp.tragos) ? regAcomp.tragos : [];
+                        if (acompAsiste) {
+                            confirmadosValidos++;
+                            totalNinos += (regAcomp.ninosCantidad || 0);
+                            listaTragosAcomp.forEach(t => { if (conteoTragos[t] !== undefined) conteoTragos[t]++; });
+                        }
+                        htmlTarjetas += `<div style="background: #f4f8ff; padding: 8px 10px; border-radius: 8px; margin-left: 14px; border-left: 4px solid #1565c0;">
+                            <strong>↳ Acompañante vigente: ${regAcomp.nombreCompleto}</strong> (de ${oficial.nombre}) — ${acompAsiste ? '✅ Asiste' : '❌ No asiste'}<br>
+                            <span style="color:#555;">📱 ${regAcomp.whatsapp} | 🍽 Dieta: ${regAcomp.dieta} | 🍹 Tragos: ${listaTragosAcomp.join(', ')}</span>
+                        </div>`;
+                    } else {
+                        htmlTarjetas += `<div style="background: #fff8e1; padding: 6px 10px; border-radius: 8px; margin-left: 14px; border-left: 4px solid #f9a825;">
+                            ↳ Acompañante <b>${regTitular.acompananteDeclarado}</b> aún no llena su registro individual.
+                        </div>`;
+                    }
+                }
+            } else {
+                htmlTarjetas += `<div style="background: #f5f5f5; padding: 6px 10px; border-radius: 8px; color: #777;">
+                    ⏳ <strong>${oficial.nombre}</strong> ${oficial.tieneAcompanante ? '(+1)' : ''} — Pendiente de respuesta
+                </div>`;
+            }
+        });
+
+        registros.forEach(reg => {
+            const clave = reg.claveNormalizada;
+            const esOficial = LISTA_OFICIAL_INVITADOS.some(o => normalizarTextoRsvp(o.nombre) === clave);
+            if (!esOficial) {
+                const titular = data[reg.claveTitularAsociado];
+                const esAcompVigente = titular && titular.claveAcompananteDeclarado === clave;
+                if (!esAcompVigente) {
+                    htmlTarjetas += `<div style="background: #ffebee; padding: 6px 10px; border-radius: 8px; border-left: 4px solid #c62828; color: #b71c1c;">
+                        ⚠️ <strong>${reg.nombreCompleto}</strong> — No vigente / Reemplazado o fuera de lista oficial (no suma en estadísticas).
+                    </div>`;
+                }
+            }
+        });
+
+        resumenDiv.innerHTML = `<strong>📊 Confirmados válidos:</strong> ${confirmadosValidos} adultos | <strong>👶 Niños guardería:</strong> ${totalNinos}<br>
+            <strong>🍹 Preferencias de tragos:</strong> Vodka (${conteoTragos.Vodka}) · Ron (${conteoTragos.Ron}) · Pisco (${conteoTragos.Pisco}) · Vino (${conteoTragos.Vino}) · Whisky (${conteoTragos.Whisky}) · Sin alcohol (${conteoTragos["Sin alcohol"]})`;
+        listaDiv.innerHTML = htmlTarjetas;
+    } catch (e) {
+        resumenDiv.textContent = 'Error al cargar el panel administrador.';
+    }
 }
 
 function actualizarIdiomaPrograma(idioma) {
@@ -5955,12 +6147,12 @@ setInterval(() => {
     <button class="btn-cerrar-dress" id="dc-btn" onclick="cerrarDressCode()">¡Entendido!</button>
   </div>
 </div>
-<!-- VENTANA FLOTANTE INDEPENDIENTE: REGISTRO DE INVITADOS / RSVP -->
+<!-- VENTANA FLOTANTE INDEPENDIENTE: REGISTRO DE INVITADOS / RSVP + MODO NOVIOS -->
 <div id="modal-rsvp-overlay" 
      onclick="if(event.target === this) cerrarModalRsvp()"
      style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
     
-    <div style="background: #fdfbf7; border-radius: 16px; padding: 28px 24px; max-width: 420px; width: 100%; position: relative; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
+    <div style="background: #fdfbf7; border-radius: 16px; padding: 26px 22px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);">
         
         <button type="button" 
                 onclick="cerrarModalRsvp()" 
@@ -5975,36 +6167,127 @@ setInterval(() => {
             Registro de Invitados / RSVP
         </h2>
         
-        <p style="text-align: center; font-size: 14px; margin-bottom: 18px; color: #555;" 
-           data-es="Por favor, completa tus datos de forma individual para confirmar tu asistencia." 
-           data-pt="Por favor, preencha seus dados individualmente para confirmar sua presença.">
-            Por favor, completa tus datos de forma individual para confirmar tu asistencia.
+        <p style="text-align: center; font-size: 13.5px; margin-bottom: 14px; color: #555;" 
+           data-es="Completa tus datos de forma individual. Si luego necesitas cambiar tu acompañante o preferencias, vuelve a enviar el formulario con tu mismo nombre completo." 
+           data-pt="Preencha seus dados individualmente. Se precisar alterar seu acompanhante ou preferências depois, envie o formulário novamente com seu mesmo nome completo.">
+            Completa tus datos de forma individual. Si luego necesitas cambiar tu acompañante o preferencias, vuelve a enviar el formulario con tu mismo nombre completo.
         </p>
 
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-            <input type="text" 
-                   id="rsvp-nombre" 
-                   class="input-after" 
-                   placeholder="Nombre" 
-                   data-placeholder-es="Nombre" 
-                   data-placeholder-pt="Nome">
-
-            <input type="text" 
-                   id="rsvp-apellido" 
-                   class="input-after" 
-                   placeholder="Apellido" 
-                   data-placeholder-es="Apellido" 
-                   data-placeholder-pt="Sobrenome">
-
-            <select id="rsvp-asistencia" class="select-after">
-                <option value="¡Sí, allí estaré!" data-es="¡Sí, allí estaré!" data-pt="Sim, estarei lá!">¡Sí, allí estaré!</option>
-                <option value="No podré asistir" data-es="No podré asistir" data-pt="Não poderei ir">No podré asistir</option>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <select id="rsvp-tipo" class="select-after" onchange="toggleCamposRsvpTipo()">
+                <option value="titular" data-es="Soy invitado(a) titular" data-pt="Sou convidado(a) titular">Soy invitado(a) titular</option>
+                <option value="acompanante" data-es="Soy acompañante de un invitado(a)" data-pt="Sou acompanhante de um convidado(a)">Soy acompañante de un invitado(a)</option>
             </select>
 
+            <input type="text" 
+                   id="rsvp-nombre-completo" 
+                   class="input-after" 
+                   placeholder="Tu Nombre Completo (sin tildes, ej. Camila Nakagawa) *" 
+                   data-placeholder-es="Tu Nombre Completo (ej. Camila Nakagawa) *" 
+                   data-placeholder-pt="Seu Nome Completo (ex. Camila Nakagawa) *">
+
+            <div id="bloque-quien-acompana" style="display: none; background: #fff8e7; padding: 10px 12px; border-radius: 10px; border: 1px solid #f0d999;">
+                <label for="rsvp-titular-asociado" style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #6b4e00;"
+                       data-es="¿De quién eres acompañante? (Nombre completo del invitado titular) *:"
+                       data-pt="De quem você é acompanhante? (Nome completo do convidado titular) *:">
+                    ¿De quién eres acompañante? (Nombre completo del invitado titular) *:
+                </label>
+                <input type="text" 
+                       id="rsvp-titular-asociado" 
+                       class="input-after" 
+                       style="width: 100%;"
+                       placeholder="Nombre completo de quien te invitó" 
+                       data-placeholder-es="Nombre completo de quien te invitó" 
+                       data-placeholder-pt="Nome completo de quem te convidou">
+            </div>
+
+            <input type="email" 
+                   id="rsvp-correo" 
+                   class="input-after" 
+                   placeholder="Correo electrónico *" 
+                   data-placeholder-es="Correo electrónico *" 
+                   data-placeholder-pt="E-mail *">
+
+            <input type="tel" 
+                   id="rsvp-whatsapp" 
+                   class="input-after" 
+                   placeholder="Número de WhatsApp (ej. +56 9 1234 5678) *" 
+                   data-placeholder-es="Número de WhatsApp (ej. +56 9 1234 5678) *" 
+                   data-placeholder-pt="Número de WhatsApp (ex. +55 11 91234-5678) *">
+
+            <select id="rsvp-asistencia" class="select-after">
+                <option value="Asistire" data-es="¡Sí, allí estaré!" data-pt="Sim, estarei lá!">¡Sí, allí estaré!</option>
+                <option value="No podre asistir" data-es="No podré asistir" data-pt="Não poderei ir">No podré asistir</option>
+            </select>
+
+            <div id="bloque-acompanante-titular" style="background: rgba(0,0,0,0.03); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);">
+                <label for="rsvp-compania" style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #333;"
+                       data-es="Si tienes cupo de acompañante, escribe su nombre completo:"
+                       data-pt="Se tiver direito a acompanhante, escreva o nome completo dele(a):">
+                    Si tienes cupo de acompañante, escribe su nombre completo:
+                </label>
+                <input type="text" 
+                       id="rsvp-compania" 
+                       class="input-after" 
+                       style="width: 100%; margin-bottom: 6px;"
+                       placeholder="Nombre completo de tu acompañante (o déjalo vacío)" 
+                       data-placeholder-es="Nombre completo de tu acompañante (o déjalo vacío)" 
+                       data-placeholder-pt="Nome completo do acompanhante (ou deixe vazio)">
+                <p style="font-size: 11.5px; line-height: 1.35; color: #666; margin: 0;"
+                   data-es="(Nota: Anotar aquí a tu acompañante NO reemplaza su registro individual; él o ella también debe llenar este formulario. Si cambias de acompañante más adelante, vuelve a enviar tu registro y el anterior se eliminará automáticamente)."
+                   data-pt="(Nota: Indicar aqui seu acompanhante NÃO substitui o registro individual dele(a); ele(a) também deve preencher este formulário. Se trocar de acompanhante depois, reenvie seu registro e o anterior será removido automaticamente).">
+                    (Nota: Anotar aquí a tu acompañante NO reemplaza su registro individual; él o ella también debe llenar este formulario. Si cambias de acompañante más adelante, vuelve a enviar tu registro y el anterior se eliminará automáticamente).
+                </p>
+            </div>
+
+            <div style="background: rgba(0,0,0,0.03); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);">
+                <label for="rsvp-ninos" style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #333;"
+                       data-es="¿Asistirás con niños? (Tendremos guardería):"
+                       data-pt="Você irá com crianças? (Teremos recreação/babá):">
+                    ¿Asistirás con niños? (Tendremos guardería):
+                </label>
+                <select id="rsvp-ninos" class="select-after" style="width: 100%; margin-bottom: 6px;">
+                    <option value="0" data-es="No asisto con niños" data-pt="Não vou com crianças">No asisto con niños</option>
+                    <option value="1" data-es="Sí, 1 niño/a" data-pt="Sim, 1 criança">Sí, 1 niño/a</option>
+                    <option value="2" data-es="Sí, 2 niños/as" data-pt="Sim, 2 crianças">Sí, 2 niños/as</option>
+                    <option value="3" data-es="Sí, 3 o más niños/as" data-pt="Sim, 3 ou mais crianças">Sí, 3 o más niños/as</option>
+                </select>
+                <input type="text" 
+                       id="rsvp-ninos-detalle" 
+                       class="input-after" 
+                       style="width: 100%;"
+                       placeholder="Edades y si usarán guardería (ej. 4 años, sí usa guardería)" 
+                       data-placeholder-es="Edades y si usarán guardería (ej. 4 años, sí usa guardería)" 
+                       data-placeholder-pt="Idades e se usarão recreação (ex. 4 anos, sim)">
+            </div>
+
+            <input type="text" 
+                   id="rsvp-dieta" 
+                   class="input-after" 
+                   placeholder="Alergias o dieta especial (ej. vegetariano, celíaco) - opcional" 
+                   data-placeholder-es="Alergias o dieta especial (ej. vegetariano, celíaco) - opcional" 
+                   data-placeholder-pt="Alergias ou dieta especial (ex. vegetariano, celíaco) - opcional">
+
+            <div style="background: rgba(0,0,0,0.03); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);">
+                <span style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 8px; color: #333;"
+                      data-es="¿Qué tragos prefieres tomar? (Puedes marcar varios):"
+                      data-pt="Quais bebidas você prefere? (Pode marcar várias):">
+                    ¿Qué tragos prefieres tomar? (Puedes marcar varios):
+                </span>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13px;">
+                    <label><input type="checkbox" name="rsvp-trago" value="Vodka"> Vodka</label>
+                    <label><input type="checkbox" name="rsvp-trago" value="Ron"> Ron</label>
+                    <label><input type="checkbox" name="rsvp-trago" value="Pisco"> Pisco</label>
+                    <label><input type="checkbox" name="rsvp-trago" value="Vino"> Vino</label>
+                    <label><input type="checkbox" name="rsvp-trago" value="Whisky"> Whisky</label>
+                    <label><input type="checkbox" name="rsvp-trago" value="Sin alcohol"> Sin alcohol / Jugos</label>
+                </div>
+            </div>
             <button type="button" 
                     id="btn-enviar-rsvp" 
                     class="btn-after" 
                     onclick="guardarRsvpPrivado()" 
+                    style="margin-top: 4px;"
                     data-es="Enviar Confirmación" 
                     data-pt="Enviar Confirmação">
                 Enviar Confirmación
@@ -6012,8 +6295,19 @@ setInterval(() => {
         </div>
 
         <p id="mensaje-exito-rsvp" style="display: none; margin-top: 14px; text-align: center; font-weight: bold; color: #2e7d32;"></p>
+
+        <div id="panel-admin-rsvp" style="display: none; margin-top: 22px; padding-top: 16px; border-top: 2px dashed #ccc;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 style="margin: 0; font-size: 16px;">👑 Panel Admin RSVP (Modo Novios)</h3>
+                <button type="button" onclick="cargarPanelAdminRsvp()" style="padding: 4px 10px; border-radius: 8px; border: 1px solid #aaa; background: #fff; cursor: pointer; font-size: 12px;">🔄 Actualizar</button>
+            </div>
+            <div id="admin-rsvp-resumen" style="background: #eef5ee; padding: 10px; border-radius: 10px; font-size: 12.5px; margin-bottom: 12px; line-height: 1.5;">
+                Cargando estadísticas...
+            </div>
+            <div id="admin-rsvp-lista" style="display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; max-height: 300px; overflow-y: auto;"></div>
+        </div>
     </div>
 </div>
-
+                      
 </body>
 </html>
