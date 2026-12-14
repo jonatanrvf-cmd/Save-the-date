@@ -3519,18 +3519,15 @@ async function toggleDepositLock(id, lockState) {
         });
       });
 }
-        function filterWishCategory(event, groupId) {
+      function filterWishCategory(event, groupId) {
   const groups = document.querySelectorAll('.wish-group');
   const buttons = document.querySelectorAll('.wish-tab-btn');
-  // Mostrar la flechita roja de los regalos al elegir una categoría
-    document.querySelectorAll('.indicador-regalo').forEach(function(el) {
-    el.style.display = 'inline-flex';
-    const esPt = document.documentElement.lang === 'pt';
-    el.innerHTML = esPt ? '👉 Agora escolha uma opção!' : '👉 ¡Ahora elige una opción!';
-  });
+  const esPt = document.documentElement.lang === 'pt';
 
   buttons.forEach(btn => btn.classList.remove('active'));
-  event.currentTarget.classList.add('active');
+  if (event && event.currentTarget) {
+    event.currentTarget.classList.add('active');
+  }
 
   if (groupId === 'grupo-todos') {
     groups.forEach(group => group.classList.add('active'));
@@ -3539,7 +3536,22 @@ async function toggleDepositLock(id, lockState) {
     const target = document.getElementById(groupId);
     if (target) target.classList.add('active');
   }
+
+  // Muestra la flechita roja y desliza la pantalla hasta las opciones
+  const indicadores = document.querySelectorAll('.indicador-regalo');
+  indicadores.forEach(function(el) {
+    el.style.display = 'inline-flex';
+    el.innerHTML = esPt ? '👉 Agora escolha uma opção!' : '👉 ¡Ahora elige una opción!';
+  });
+
+  const primerIndicador = document.querySelector('.indicador-regalo') || document.getElementById('wish-list-container');
+  if (primerIndicador) {
+    setTimeout(() => {
+      primerIndicador.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  }
 }
+
 // Ejecutar al cargar la página
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof convertirMonedasEnLista === "function") convertirMonedasEnLista();
