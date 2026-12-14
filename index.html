@@ -4471,10 +4471,26 @@ function esModoNoviosActivo() {
     return params.get('meliyjona2027') === '1';
 }
 
+function verificarCupoAcompananteEnVivo() {
+    const tipo = document.getElementById('rsvp-tipo').value;
+    const nombre = document.getElementById('rsvp-nombre-completo').value;
+    const bloqueAcomp = document.getElementById('bloque-acompanante-titular');
+    if (!bloqueAcomp) return;
+
+    if (tipo !== 'titular') {
+        bloqueAcomp.style.display = 'none';
+        return;
+    }
+
+    const clave = normalizarTextoRsvp(nombre);
+    const encontrado = LISTA_OFICIAL_INVITADOS.find(inv => normalizarTextoRsvp(inv.nombre) === clave);
+    bloqueAcomp.style.display = (encontrado && encontrado.tieneAcompanante) ? 'block' : 'none';
+}
+
 function toggleCamposRsvpTipo() {
     const tipo = document.getElementById('rsvp-tipo').value;
     document.getElementById('bloque-quien-acompana').style.display = (tipo === 'acompanante') ? 'block' : 'none';
-    document.getElementById('bloque-acompanante-titular').style.display = (tipo === 'titular') ? 'block' : 'none';
+    verificarCupoAcompananteEnVivo();
 }
 
 function abrirModalRsvp() {
@@ -6178,14 +6194,14 @@ setInterval(() => {
                 <option value="titular" data-es="Soy invitado(a) titular" data-pt="Sou convidado(a) titular">Soy invitado(a) titular</option>
                 <option value="acompanante" data-es="Soy acompañante de un invitado(a)" data-pt="Sou acompanhante de um convidado(a)">Soy acompañante de un invitado(a)</option>
             </select>
-
             <input type="text" 
                    id="rsvp-nombre-completo" 
                    class="input-after" 
-                   placeholder="Tu Nombre Completo (sin tildes, ej. Camila Nakagawa) *" 
-                   data-placeholder-es="Tu Nombre Completo (ej. Camila Nakagawa) *" 
-                   data-placeholder-pt="Seu Nome Completo (ex. Camila Nakagawa) *">
-
+                   oninput="verificarCupoAcompananteEnVivo()"
+                   placeholder="Tu Nombre Completo (sin tildes, ej. Osvaldo Rojas) *" 
+                   data-placeholder-es="Tu Nombre Completo (ej. Osvaldo Rojas) *" 
+                   data-placeholder-pt="Seu Nome Completo (ex. Osvaldo Rojas) *">
+            
             <div id="bloque-quien-acompana" style="display: none; background: #fff8e7; padding: 10px 12px; border-radius: 10px; border: 1px solid #f0d999;">
                 <label for="rsvp-titular-asociado" style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #6b4e00;"
                        data-es="¿De quién eres acompañante? (Nombre completo del invitado titular) *:"
@@ -6219,28 +6235,27 @@ setInterval(() => {
                 <option value="Asistire" data-es="¡Sí, allí estaré!" data-pt="Sim, estarei lá!">¡Sí, allí estaré!</option>
                 <option value="No podre asistir" data-es="No podré asistir" data-pt="Não poderei ir">No podré asistir</option>
             </select>
-
-            <div id="bloque-acompanante-titular" style="background: rgba(0,0,0,0.03); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);">
-                <label for="rsvp-compania" style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #333;"
-                       data-es="Si tienes cupo de acompañante, escribe su nombre completo:"
-                       data-pt="Se tiver direito a acompanhante, escreva o nome completo dele(a):">
-                    Si tienes cupo de acompañante, escribe su nombre completo:
+            <div id="bloque-acompanante-titular" style="display: none; background: rgba(46, 125, 50, 0.06); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(46, 125, 50, 0.25);">
+                <label for="rsvp-compania" style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2e7d32;"
+                       data-es="✨ Tienes cupo de acompañante (+1). Escribe su nombre completo:"
+                       data-pt="✨ Você tem direito a acompanhante (+1). Escreva o nome completo dele(a):">
+                    ✨ Tienes cupo de acompañante (+1). Escribe su nombre completo:
                 </label>
                 <input type="text" 
                        id="rsvp-compania" 
                        class="input-after" 
                        style="width: 100%; margin-bottom: 6px;"
-                       placeholder="Nombre completo de tu acompañante (o déjalo vacío)" 
-                       data-placeholder-es="Nombre completo de tu acompañante (o déjalo vacío)" 
-                       data-placeholder-pt="Nome completo do acompanhante (ou deixe vazio)">
-                <p style="font-size: 11.5px; line-height: 1.35; color: #666; margin: 0;"
-                   data-es="(Nota: Anotar aquí a tu acompañante NO reemplaza su registro individual; él o ella también debe llenar este formulario. Si cambias de acompañante más adelante, vuelve a enviar tu registro y el anterior se eliminará automáticamente)."
-                   data-pt="(Nota: Indicar aqui seu acompanhante NÃO substitui o registro individual dele(a); ele(a) também deve preencher este formulário. Se trocar de acompanhante depois, reenvie seu registro e o anterior será removido automaticamente).">
-                    (Nota: Anotar aquí a tu acompañante NO reemplaza su registro individual; él o ella también debe llenar este formulario. Si cambias de acompañante más adelante, vuelve a enviar tu registro y el anterior se eliminará automáticamente).
+                       placeholder="Nombre completo de tu acompañante" 
+                       data-placeholder-es="Nombre completo de tu acompañante" 
+                       data-placeholder-pt="Nome completo do acompanhante">
+                <p style="font-size: 11.5px; line-height: 1.35; color: #555; margin: 0;"
+                   data-es="(Nota: Anotar aquí a tu acompañante NO reemplaza su registro individual; él o ella también debe llenar este formulario)."
+                   data-pt="(Nota: Indicar aqui seu acompanhante NÃO substitui o registro individual dele(a); ele(a) também deve preencher este formulário).">
+                    (Nota: Anotar aquí a tu acompañante NO reemplaza su registro individual; él o ella también debe llenar este formulario).
                 </p>
             </div>
 
-            <div style="background: rgba(0,0,0,0.03); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);">
+                       <div style="background: rgba(0,0,0,0.03); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);">
                 <label for="rsvp-ninos" style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #333;"
                        data-es="¿Asistirás con niños? (Tendremos guardería):"
                        data-pt="Você irá com crianças? (Teremos recreação/babá):">
