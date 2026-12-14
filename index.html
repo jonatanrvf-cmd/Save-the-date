@@ -2448,7 +2448,11 @@ function openTab(tabId, btn) {
       btn.classList.add('pestana-actual');
     }
   }
-  
+    const idiomaActivo = document.documentElement.lang || window.currentLang || 'es';
+  if (typeof setLanguage === 'function') {
+    setLanguage(idiomaActivo);
+  }
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
     // 2. Cuenta regresiva hasta el 09 de enero de 2027 a las 16:00 (hora Bolivia)
@@ -2821,8 +2825,7 @@ const WISHES_PT = {
   if (nameBox) {
     nameBox.placeholder = isPt ? 'Seu nome (ex: Carlos Silva)' : 'Tu nombre (ej: Carlos Pérez)';
   }
-
-    // Traducción automática de las 30 tarjetas de regalos (w1 a w30)
+  // Traducción automática y blindada de las 30 tarjetas de regalos (w1 a w30)
   for (let i = 1; i <= 30; i++) {
     const id = 'w' + i;
     const item = document.getElementById('item-' + id);
@@ -2832,30 +2835,46 @@ const WISHES_PT = {
     const descEl = item.querySelector('.wish-desc');
     const hintEl = item.querySelector('.wish-variants-hint');
     const groupEl = item.querySelector('.wish-group-hint');
-    const ptData = WISHES_PT[id];
+    const ptData = (typeof WISHES_PT !== 'undefined') ? WISHES_PT[id] : null;
 
     if (titleEl) {
-      if (!titleEl.dataset.es) titleEl.dataset.es = titleEl.textContent;
-      titleEl.textContent = (isPt && ptData && ptData.title) ? ptData.title : titleEl.dataset.es;
+      if (!titleEl.dataset.es && titleEl.textContent.trim() !== '') {
+        titleEl.dataset.es = titleEl.textContent.trim();
+      }
+      const nuevoTitulo = (isPt && ptData && ptData.title) ? ptData.title : titleEl.dataset.es;
+      if (nuevoTitulo) titleEl.textContent = nuevoTitulo;
     }
+
     if (descEl) {
-      if (!descEl.dataset.es) descEl.dataset.es = descEl.textContent;
-      descEl.textContent = (isPt && ptData && ptData.desc) ? ptData.desc : descEl.dataset.es;
+      if (!descEl.dataset.es && descEl.textContent.trim() !== '') {
+        descEl.dataset.es = descEl.textContent.trim();
+      }
+      const nuevaDesc = (isPt && ptData && ptData.desc) ? ptData.desc : descEl.dataset.es;
+      if (nuevaDesc) descEl.textContent = nuevaDesc;
     }
+
     if (hintEl) {
-      if (!hintEl.dataset.es) hintEl.dataset.es = hintEl.textContent;
-      hintEl.textContent = (isPt && ptData && ptData.hint) ? ptData.hint : hintEl.dataset.es;
+      if (!hintEl.dataset.es && hintEl.textContent.trim() !== '') {
+        hintEl.dataset.es = hintEl.textContent.trim();
+      }
+      const nuevoHint = (isPt && ptData && ptData.hint) ? ptData.hint : hintEl.dataset.es;
+      if (nuevoHint) hintEl.textContent = nuevoHint;
     }
+
     if (groupEl) {
-      if (!groupEl.dataset.es) groupEl.dataset.es = groupEl.textContent;
-      groupEl.textContent = (isPt && ptData && ptData.group) ? ptData.group : groupEl.dataset.es;
+      if (!groupEl.dataset.es && groupEl.textContent.trim() !== '') {
+        groupEl.dataset.es = groupEl.textContent.trim();
+      }
+      const nuevoGroup = (isPt && ptData && ptData.group) ? ptData.group : groupEl.dataset.es;
+      if (nuevoGroup) groupEl.textContent = nuevoGroup;
     }
   }
 
-      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
-      document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
-      document.documentElement.lang = lang;
-    }
+  document.getElementById('btn-es')?.classList.toggle('active', lang === 'es');
+  document.getElementById('btn-pt')?.classList.toggle('active', lang === 'pt');
+  document.documentElement.lang = lang;
+}
+    
             let selectedWishes = [];
 
     function toggleWish(el, name, usdPrice) {
