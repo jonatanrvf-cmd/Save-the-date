@@ -2516,9 +2516,13 @@ function openTab(tabId, btn) {
         tx1: "<strong>Aplicaciones:</strong> InDrive y Yango funcionan muy bien y muestran la tarifa antes de subir.",
         tx2: "<strong>Radio Taxi Móvil Cristo:</strong> +591 4 4222222 (24 hrs)",
         tx3: "<strong>Radio Taxi Imperial:</strong> +591 4 4404040 (24 hrs)",
-        back: "← Volver al inicio"
+        back: "← Volver al inicio",
+        updateMsg: "✨ ¡La página tiene una nueva actualización!",
+updateBtn: "Recargar",
       },
       pt: {
+        updateMsg: "✨ A página tem uma nova atualização!",
+        updateBtn: "Recarregar",
         tDeseos: "Lista de desejos", tProg: "Programação", tViaje: "Dicas de viagem", tTaxis: "Extras / Ajudas",
         quote: "“Fronteiras, distâncias e caminhos diferentes nos trouxeram até este momento. Porque algumas histórias simplesmente estavam destinadas a se encontrar.”",
         lblDays: "Dias",
@@ -2724,6 +2728,8 @@ const WISHES_PT = {
   function setLanguage(lang)
   {
     const t = translations[lang];
+        setText('update-text', t.updateMsg);
+    setText('update-btn', t.updateBtn);
       setText('t-deseos', t.tDeseos);
       setText('t-prog', t.tProg);
       setText('t-viaje', t.tViaje);
@@ -6323,6 +6329,40 @@ setInterval(() => {
         </div>
     </div>
 </div>
-                      
+<!-- Banner de Nueva Actualización -->
+<div id="updateBanner" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#2c3e50; color:#fff; padding:14px 20px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.25); z-index:99999; font-family:inherit; font-size:14px; align-items:center; gap:12px; max-width:90%; width:max-content;">
+  <span id="update-text">✨ ¡La página tiene una nueva actualización!</span>
+  <button id="update-btn" onclick="recargarPagina()" style="background:#d4af37; color:#111; border:none; padding:8px 14px; border-radius:8px; font-weight:bold; cursor:pointer; white-space:nowrap;">
+    Recargar
+  </button>
+</div>
+
+<script>
+ <script>
+  // CAMBIA ESTE NÚMERO CADA VEZ QUE SUBAS CAMBIOS (ej: "1.1", "1.2", etc.)
+  const VERSION_ACTUAL = "1.0";
+
+  function verificarActualizacion() {
+    const versionGuardada = localStorage.getItem("boda_version");
+
+    if (!versionGuardada) {
+      localStorage.setItem("boda_version", VERSION_ACTUAL);
+      return;
+    }
+
+    if (versionGuardada !== VERSION_ACTUAL) {
+      const banner = document.getElementById("updateBanner");
+      if (banner) banner.style.display = "flex";
+    }
+  }
+
+  function recargarPagina() {
+    localStorage.setItem("boda_version", VERSION_ACTUAL);
+    window.location.reload(true);
+  }
+
+  window.addEventListener("load", verificarActualizacion);
+</script>
+                  
 </body>
 </html>
