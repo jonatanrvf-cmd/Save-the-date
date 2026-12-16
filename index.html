@@ -1541,13 +1541,13 @@ Solo la boda es aquí 🇧🇴, después nos iremos de Luna de Miel a Santiago �
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-2')">
-    <span class="tab-icon">🍳</span>
-    <span class="tab-label" id="tab-lbl-2">Cocina</span>
+    <span class="tab-icon">🛁</span>
+    <span class="tab-label" id="tab-lbl-2">Baño y Limpieza</span>
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-3')">
-    <span class="tab-icon">🏡</span>
-    <span class="tab-label" id="tab-lbl-3">Orden y Casa</span>
+    <span class="tab-icon">🍳</span>
+    <span class="tab-label" id="tab-lbl-3">Cocina</span>
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-4')">
@@ -1556,13 +1556,18 @@ Solo la boda es aquí 🇧🇴, después nos iremos de Luna de Miel a Santiago �
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-5')">
-    <span class="tab-icon">⚡</span>
-    <span class="tab-label" id="tab-lbl-5">Electro</span>
+    <span class="tab-icon">🪴</span>
+    <span class="tab-label" id="tab-lbl-5">Jardín</span>
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-6')">
+    <span class="tab-icon">📚</span>
+    <span class="tab-label" id="tab-lbl-6">Oficina y Biblioteca</span>
+  </button>
+
+  <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-7')">
     <span class="tab-icon">🌟</span>
-    <span class="tab-label" id="tab-lbl-6">Los Grandes</span>
+    <span class="tab-label" id="tab-lbl-7">Los Grandes</span>
   </button>
 
   <button type="button" class="wish-tab-btn" onclick="filterWishCategory(event, 'grupo-todos')">
@@ -1571,382 +1576,448 @@ Solo la boda es aquí 🇧🇴, después nos iremos de Luna de Miel a Santiago �
   </button>
 </div>
 
-        <div class="wish-grid" id="wish-list-container">
-          <div class="indicador-regalo">
-  <span>👉 ¡Ahora elige una opción!</span>
+<div class="wish-grid" id="wish-list-container">
+  <div class="indicador-regalo">
+    <span>👉 ¡Ahora elige una opción!</span>
+  </div>
+
+  <!-- 1. APORTE LIBRE -->
+  <div id="grupo-1" class="wish-group active">
+    <div class="wish-category-header" style="margin-top: 0;">
+      <div class="wish-category-title">✨ 1. Aporte Libre (Siempre disponible)</div>
+      <div class="wish-category-sub">Para detalles de última hora y gustos varios en nuestro nuevo hogar.</div>
+    </div>
+
+    <div class="wish-item" id="item-w1" onclick="openClaimPanel('w1', 'Fondo Detalles y emergencias del hogar', 0)">
+      <div>
+        <div class="wish-title">✨ Fondo "Detalles y emergencias del hogar"</div>
+        <div class="wish-desc">Un empujoncito libre para lo que vaya haciendo falta en casa (siempre disponible).</div>
+        <div class="wish-stock" id="stock-w1">Ilimitado</div>
+        <div class="wish-tags" id="tags-w1"></div>
+      </div>
+      <div class="wish-price">Libre</div>
+    </div>
+  </div>
+
+  <!-- 2. BAÑO, LIMPIEZA Y SEGURIDAD -->
+  <div id="grupo-2" class="wish-group">
+    <div class="wish-category-header">
+      <div class="wish-category-title">🛁 2. Baño, Limpieza y Seguridad</div>
+      <div class="wish-category-sub">Todo lo esencial para mantener la casa impecable y lista para cualquier imprevisto.</div>
+    </div>
+
+    <div class="wish-item" id="item-w2" onclick="openClaimPanel('w2', 'Secador de pelo iónico', 220)">
+      <div>
+        <div class="wish-title">💇‍♀️ Secador de pelo iónico "Cero frizz en las mañanas"</div>
+        <div class="wish-desc">Potente y ligero para salir listos sin pelear con el reloj.</div>
+        <div class="wish-stock" id="stock-w2">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w2"></div>
+      </div>
+      <div class="wish-price">220 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w3" onclick="openClaimPanel('w3', 'Set de toallas de algodón', 240)">
+      <div>
+        <div class="wish-title">🛁 Set de toallas de algodón "Modo spa en casa"</div>
+        <div class="wish-desc">Suaves y absorbentes. Puedes elegir una parte del juego o regalar el set completo.</div>
+        <div class="wish-variants-hint">1.º Toallas de cuerpo · 2.º Toallas de manos · 3.º Toallas de rostro y visitas</div>
+        <div class="wish-stock" id="stock-w3">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w3"></div>
+      </div>
+      <div class="wish-price">240 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w4" onclick="openClaimPanel('w4', 'Pack de aseo e higiene inicial', 285)">
+      <div>
+        <div class="wish-title">🧴 Pack de aseo e higiene inicial "Listos desde el día uno"</div>
+        <div class="wish-desc">Canasta básica para estrenar el baño sin tener que correr al súper el primer día.</div>
+        <div class="wish-variants-hint">1.º Papel higiénico y dispensadores · 2.º Jabones y champú · 3.º Desinfectantes y aromatizantes</div>
+        <div class="wish-stock" id="stock-w4">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w4"></div>
+      </div>
+      <div class="wish-price">285 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w5" onclick="openClaimPanel('w5', 'Kit de limpieza de pisos', 305)">
+      <div>
+        <div class="wish-title">🧹 Kit de limpieza de pisos "Operación casa reluciente"</div>
+        <div class="wish-desc">El equipo titular para dejar los pisos impecables sin esfuerzo.</div>
+        <div class="wish-variants-hint">1.º Escoba y pala con goma · 2.º Mopa giratoria · 3.º Balde escurridor y paños</div>
+        <div class="wish-stock" id="stock-w5">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w5"></div>
+      </div>
+      <div class="wish-price">305 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w6" onclick="openClaimPanel('w6', 'Combo lavandería y planchado', 415)">
+      <div>
+        <div class="wish-title">🧺 Combo lavandería "Ropa impecable sin complicaciones"</div>
+        <div class="wish-desc">Práctico y plegable para tener la ropa siempre lista y ordenada.</div>
+        <div class="wish-variants-hint">1.º Tendedero plegable de aluminio · 2.º Plancha a vapor · 3.º Pinzas y cesto de ropa</div>
+        <div class="wish-stock" id="stock-w6">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w6"></div>
+      </div>
+      <div class="wish-price">415 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w7" onclick="openClaimPanel('w7', 'Kit de herramientas y seguridad', 480)">
+      <div>
+        <div class="wish-title">🛠️ Kit de herramientas y seguridad "Para resolver cualquier imprevisto"</div>
+        <div class="wish-desc">Indispensable para colgar cuadros, apretar tornillos y tener un botiquín a mano.</div>
+        <div class="wish-variants-hint">1.º Caja de herramientas básica · 2.º Botiquín de primeros auxilios · 3.º Alargador y linterna</div>
+        <div class="wish-stock" id="stock-w7">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w7"></div>
+      </div>
+      <div class="wish-price">480 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w8" onclick="openClaimPanel('w8', 'Aspiradora doméstica', 650)">
+      <div>
+        <div class="wish-title">🌪️ Aspiradora doméstica "Adiós al polvo en minutos"</div>
+        <div class="wish-desc">Ligera y potente para mantener cada rincón limpio en tiempo récord.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 325 Bs c/u entre 2)</div>
+        <div class="wish-stock" id="stock-w8">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w8"></div>
+      </div>
+      <div class="wish-price">650 Bs</div>
+    </div>
+  </div>
+
+  <!-- 3. COCINA -->
+  <div id="grupo-3" class="wish-group">
+    <div class="wish-category-header">
+      <div class="wish-category-title">🍳 3. Cocina</div>
+      <div class="wish-category-sub">Todo lo necesario para cocinar rico, organizar la despensa y disfrutar cada comida.</div>
+    </div>
+
+    <div class="wish-item" id="item-w9" onclick="openClaimPanel('w9', 'Set de orden y almacenaje', 260)">
+      <div>
+        <div class="wish-title">🥡 Set de orden y almacenaje "Despensa bajo control"</div>
+        <div class="wish-desc">Para guardar alimentos frescos y mantener cada cosa en su lugar.</div>
+        <div class="wish-variants-hint">1.º Recipientes herméticos (tápers) · 2.º Frascos organizadores · 3.º Organizador de refrigerador</div>
+        <div class="wish-stock" id="stock-w9">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w9"></div>
+      </div>
+      <div class="wish-price">260 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w10" onclick="openClaimPanel('w10', 'Pack de utensilios y corte', 305)">
+      <div>
+        <div class="wish-title">🔪 Pack de utensilios y corte "Manos a la obra en la cocina"</div>
+        <div class="wish-desc">Los básicos de batalla para picar, revolver y preparar cualquier receta.</div>
+        <div class="wish-variants-hint">1.º Set de cuchillos de cocina · 2.º Tabla de picar reforzada · 3.º Espátulas, cucharón y pelador</div>
+        <div class="wish-stock" id="stock-w10">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w10"></div>
+      </div>
+      <div class="wish-price">305 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w11" onclick="openClaimPanel('w11', 'Set de vajilla y cubiertos', 435)">
+      <div>
+        <div class="wish-title">🍽️ Set de vajilla y cubiertos "Mesa lista para recibir"</div>
+        <div class="wish-desc">Juego completo para nuestras comidas diarias y cenas con visitas.</div>
+        <div class="wish-variants-hint">1.º Juego de platos (hondos y planos) · 2.º Vasos y tazas · 3.º Juego de cubiertos completo</div>
+        <div class="wish-stock" id="stock-w11">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w11"></div>
+      </div>
+      <div class="wish-price">435 Bs</div>
+    </div>
+
+      <div class="wish-item" id="item-w12" onclick="openClaimPanel('w12', 'Combo desayuno rápido', 480)">
+      <div>
+        <div class="wish-title">☕ Combo desayuno rápido "Mañanas con buena energía"</div>
+        <div class="wish-desc">Para preparar café, té, tostadas o jugos naturales en pocos minutos.</div>
+        <div class="wish-variants-hint">1.º Hervidor eléctrico de acero · 2.º Tostadora eléctrica · 3.º Licuadora para jugos y batidos</div>
+        <div class="wish-stock" id="stock-w12">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w12"></div>
+      </div>
+      <div class="wish-price">480 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w13" onclick="openClaimPanel('w13', 'Batería de cocina antiadherente', 630)">
+      <div>
+        <div class="wish-title">🍲 Batería de cocina "A prueba de recetas caseras"</div>
+        <div class="wish-desc">Ollas y sartenes resistentes para cocinar de todo sin que se pegue nada.</div>
+        <div class="wish-variants-hint">1.º Olla grande y mediana · 2.º Sartén antiadherente · 3.º Fuente para horno y colador</div>
+        <div class="wish-stock" id="stock-w13">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w13"></div>
+      </div>
+      <div class="wish-price">630 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w14" onclick="openClaimPanel('w14', 'Freidora de aire o microondas', 650)">
+      <div>
+        <div class="wish-title">🍟 Electrodoméstico de apoyo "Cocina práctica y sin esfuerzo"</div>
+        <div class="wish-desc">Nuestro mejor aliado para resolver almuerzos y cenas rápidas en minutos.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 325 Bs c/u entre 2)</div>
+        <div class="wish-stock" id="stock-w14">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w14"></div>
+      </div>
+      <div class="wish-price">650 Bs</div>
+    </div>
+  </div>
+  <!-- 4. DORMITORIO Y DESCANSO -->
+  <div id="grupo-4" class="wish-group">
+    <div class="wish-category-header">
+      <div class="wish-category-title">🛌 4. Dormitorio y Descanso</div>
+      <div class="wish-category-sub">Detalles acogedores para descansar bien y mantener la habitación ordenada.</div>
+    </div>
+
+    <div class="wish-item" id="item-w15" onclick="openClaimPanel('w15', 'Organización de ropa', 305)">
+      <div>
+        <div class="wish-title">👔 Organización de ropa "Cada prenda en su lugar"</div>
+        <div class="wish-desc">Complementos clave para aprovechar el clóset y mantener todo en orden.</div>
+        <div class="wish-variants-hint">1.º Set de colgadores antideslizantes · 2.º Cesto de ropa con tapa · 3.º Cajas organizadoras</div>
+        <div class="wish-stock" id="stock-w15">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w15"></div>
+      </div>
+      <div class="wish-price">305 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w16" onclick="openClaimPanel('w16', 'Abrigo de cama', 520)">
+      <div>
+        <div class="wish-title">🛏️ Abrigo de cama "Noches calentitas y acogedoras"</div>
+        <div class="wish-desc">Plumón térmico y cubrecama suave para dormir de lujo todo el año.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 260 Bs c/u entre 2)</div>
+        <div class="wish-stock" id="stock-w16">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w16"></div>
+      </div>
+      <div class="wish-price">520 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w17" onclick="openClaimPanel('w17', 'Set de almohadas y sábanas', 565)">
+      <div>
+        <div class="wish-title">😴 Set de almohadas y sábanas "Cinco minutitos más"</div>
+        <div class="wish-desc">Ropa de cama fresca y cómoda. Puedes regalar una parte o el juego completo.</div>
+        <div class="wish-variants-hint">1.º Par de almohadas ergonómicas · 2.º Juego de sábanas de algodón · 3.º Juego de sábanas de recambio</div>
+        <div class="wish-stock" id="stock-w17">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w17"></div>
+      </div>
+      <div class="wish-price">565 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w18" onclick="openClaimPanel('w18', 'Par de veladores', 740)">
+      <div>
+        <div class="wish-title">🪑 Par de veladores "Todo a mano junto a la cama"</div>
+        <div class="wish-desc">Mesas de noche prácticas para libros, lámparas y el despertador.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 370 Bs c/u entre 2)</div>
+        <div class="wish-stock" id="stock-w18">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w18"></div>
+      </div>
+      <div class="wish-price">740 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w19" onclick="openClaimPanel('w19', 'Clóset o cajonera', 1175)">
+      <div>
+        <div class="wish-title">🚪 Clóset o cajonera "Espacio de sobra para la ropa"</div>
+        <div class="wish-desc">Mueble amplio para guardar ropa doblada y mantener el dormitorio despejado.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 392 Bs c/u entre 3)</div>
+        <div class="wish-stock" id="stock-w19">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w19"></div>
+      </div>
+      <div class="wish-price">1.175 Bs</div>
+    </div>
+  </div>
+
+  <!-- 5. JARDÍN Y EXTERIOR -->
+  <div id="grupo-5" class="wish-group">
+    <div class="wish-category-header">
+      <div class="wish-category-title">🪴 5. Jardín y Exterior</div>
+      <div class="wish-category-sub">Para darle vida verde a nuestro rinconcito al aire libre.</div>
+    </div>
+
+    <div class="wish-item" id="item-w20" onclick="openClaimPanel('w20', 'Kit de jardinería', 240)">
+      <div>
+        <div class="wish-title">🌱 Kit de jardinería "Manos a la tierra"</div>
+        <div class="wish-desc">Herramientas básicas para plantar, podar y cuidar nuestro jardín.</div>
+        <div class="wish-variants-hint">1.º Pala y rastrillo de mano · 2.º Tijera de podar · 3.º Guantes de trabajo y pulverizador</div>
+        <div class="wish-stock" id="stock-w20">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w20"></div>
+      </div>
+      <div class="wish-price">240 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w21" onclick="openClaimPanel('w21', 'Set de riego', 305)">
+      <div>
+        <div class="wish-title">💧 Set de riego "Jardín siempre verde"</div>
+        <div class="wish-desc">Todo lo necesario para regar fácil sin enredos de manguera.</div>
+        <div class="wish-variants-hint">1.º Manguera flexible · 2.º Pistola de riego regulable · 3.º Regadera y conectores</div>
+        <div class="wish-stock" id="stock-w21">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w21"></div>
+      </div>
+      <div class="wish-price">305 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w22" onclick="openClaimPanel('w22', 'Maceteros y plantas', 370)">
+      <div>
+        <div class="wish-title">🌿 Maceteros y plantas "Un toque natural en casa"</div>
+        <div class="wish-desc">Para empezar nuestro pequeño jardín con plantas ornamentales o aromáticas.</div>
+        <div class="wish-variants-hint">1.º Set de maceteros · 2.º Tierra de hoja y compost · 3.º Plantas de exterior y semillas</div>
+        <div class="wish-stock" id="stock-w22">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w22"></div>
+      </div>
+      <div class="wish-price">370 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w23" onclick="openClaimPanel('w23', 'Ambiente exterior', 1020)">
+      <div>
+        <div class="wish-title">☀️ Ambiente exterior "Tardes de sol y descanso afuera"</div>
+        <div class="wish-desc">Mesa exterior con sillas o parrilla compacta para disfrutar al aire libre.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 340 Bs c/u entre 3)</div>
+        <div class="wish-stock" id="stock-w23">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w23"></div>
+      </div>
+      <div class="wish-price">1.020 Bs</div>
+    </div>
+  </div>
+  <!-- 6. OFICINA EN CASA Y BIBLIOTECA -->
+  <div id="grupo-6" class="wish-group">
+    <div class="wish-category-header">
+      <div class="wish-category-title">📚 6. Oficina en Casa y Biblioteca</div>
+      <div class="wish-category-sub">Un espacio cómodo y ordenado para trabajar, estudiar y leer tranquilos.</div>
+    </div>
+
+    <div class="wish-item" id="item-w24" onclick="openClaimPanel('w24', 'Set de organización de escritorio', 195)">
+      <div>
+        <div class="wish-title">🗂️ Organización de escritorio "Cero papeles perdidos"</div>
+        <div class="wish-desc">Pequeños aliados para mantener la mesa de trabajo despejada.</div>
+        <div class="wish-variants-hint">1.º Portalápices y libretas · 2.º Bandeja organizadora · 3.º Organizador de cables</div>
+        <div class="wish-stock" id="stock-w24">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w24"></div>
+      </div>
+      <div class="wish-price">195 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w25" onclick="openClaimPanel('w25', 'Iluminación de trabajo y lectura', 305)">
+      <div>
+        <div class="wish-title">💡 Iluminación de lectura "Luz perfecta para enfocarse"</div>
+        <div class="wish-desc">Lámpara articulada o de pie para leer y trabajar sin cansar la vista.</div>
+        <div class="wish-stock" id="stock-w25">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w25"></div>
+      </div>
+      <div class="wish-price">305 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w26" onclick="openClaimPanel('w26', 'Accesorios ergonómicos y tech', 305)">
+      <div>
+        <div class="wish-title">💻 Accesorios ergonómicos "Comodidad frente a la pantalla"</div>
+        <div class="wish-desc">Detalles prácticos para cuidar la postura y conectar los equipos con seguridad.</div>
+        <div class="wish-variants-hint">1.º Soporte elevador para notebook · 2.º Pad mouse ergonómico · 3.º Regleta con protección</div>
+        <div class="wish-stock" id="stock-w26">Disponibles: 3/3 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w26"></div>
+      </div>
+      <div class="wish-price">305 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w27" onclick="openClaimPanel('w27', 'Silla de escritorio ergonómica', 1000)">
+      <div>
+        <div class="wish-title">💺 Silla ergonómica "Soporte total para jornadas largas"</div>
+        <div class="wish-desc">Con respaldo lumbar y altura regulable para trabajar cómodos en casa.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 334 Bs c/u entre 3)</div>
+        <div class="wish-stock" id="stock-w27">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w27"></div>
+      </div>
+      <div class="wish-price">1.000 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w28" onclick="openClaimPanel('w28', 'Escritorio o estantería biblioteca', 1390)">
+      <div>
+        <div class="wish-title">📚 Escritorio o estantería "Nuestro rincón de lectura y trabajo"</div>
+        <div class="wish-desc">Mueble firme para organizar nuestros libros, carpetas y computador.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 464 Bs c/u entre 3)</div>
+        <div class="wish-stock" id="stock-w28">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w28"></div>
+      </div>
+      <div class="wish-price">1.390 Bs</div>
+    </div>
+  </div>
+
+  <!-- 7. LOS GRANDES -->
+  <div id="grupo-7" class="wish-group">
+    <div class="wish-category-header">
+      <div class="wish-category-title">🌟 7. Los Grandes — Regalos Estelares</div>
+      <div class="wish-category-sub">Los pilares de nuestro hogar: ideales para regalar entre varios amigos, familia o padrinos.</div>
+    </div>
+
+    <div class="wish-item" id="item-w29" onclick="openClaimPanel('w29', 'Columna de ducha (Shower)', 1130)">
+      <div>
+        <div class="wish-title">🚿 Columna de ducha (Shower) "Ducha tipo lluvia renovadora"</div>
+        <div class="wish-desc">Panel moderno con rociador superior y ducha teléfono para empezar el día con energía.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 377 Bs c/u entre 3)</div>
+        <div class="wish-stock" id="stock-w29">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w29"></div>
+      </div>
+      <div class="wish-price">1.130 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w30" onclick="openClaimPanel('w30', 'Juego de comedor', 1695)">
+      <div>
+        <div class="wish-title">🪑 Juego de comedor "El punto de encuentro de la casa"</div>
+        <div class="wish-desc">Mesa firme con 4 sillas para compartir almuerzos, charlas y sobremesas largas.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 424 Bs c/u entre 4)</div>
+        <div class="wish-stock" id="stock-w30">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w30"></div>
+      </div>
+      <div class="wish-price">1.695 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w31" onclick="openClaimPanel('w31', 'Lavadora automática', 2045)">
+      <div>
+        <div class="wish-title">🧺 Lavadora automática "Adiós al lavado a mano"</div>
+        <div class="wish-desc">Nuestra gran aliada semanal para tener la ropa limpia sin esfuerzo.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 512 Bs c/u entre 4)</div>
+        <div class="wish-stock" id="stock-w31">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w31"></div>
+      </div>
+      <div class="wish-price">2.045 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w32" onclick="openClaimPanel('w32', 'Cocina a gas con horno', 2175)">
+      <div>
+        <div class="wish-title">🔥 Cocina con horno "El corazón gastronómico del hogar"</div>
+        <div class="wish-desc">Cuatro quemadores y horno amplio para preparar desde el desayuno hasta un buen asado.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 544 Bs c/u entre 4)</div>
+        <div class="wish-stock" id="stock-w32">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w32"></div>
+      </div>
+      <div class="wish-price">2.175 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w33" onclick="openClaimPanel('w33', 'Sofá de living', 2390)">
+      <div>
+        <div class="wish-title">🛋️ Sofá de living "El rincón favorito para descansar"</div>
+        <div class="wish-desc">Cómodo y acogedor para tardes de película, lectura y recibir visitas.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 598 Bs c/u entre 4)</div>
+        <div class="wish-stock" id="stock-w33">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w33"></div>
+      </div>
+      <div class="wish-price">2.390 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w34" onclick="openClaimPanel('w34', 'Refrigerador No Frost', 2610)">
+      <div>
+        <div class="wish-title">🧊 Refrigerador No Frost "Espacio de sobra para toda la semana"</div>
+        <div class="wish-desc">Dos puertas con amplio espacio para frutas, bebidas frescas y compras del mes.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 653 Bs c/u entre 4)</div>
+        <div class="wish-stock" id="stock-w34">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w34"></div>
+      </div>
+      <div class="wish-price">2.610 Bs</div>
+    </div>
+
+    <div class="wish-item" id="item-w35" onclick="openClaimPanel('w35', 'Cama completa (Base + colchón)', 2780)">
+      <div>
+        <div class="wish-title">🛌 Cama completa "El descanso que nos merecemos"</div>
+        <div class="wish-desc">Base firme y colchón cómodo para recargar energías todas las noches.</div>
+        <div class="wish-group-hint">👥 Solo o en grupo (desde 695 Bs c/u entre 4)</div>
+        <div class="wish-stock" id="stock-w35">Disponible: 1/1 · Regalados: 0</div>
+        <div class="wish-tags" id="tags-w35"></div>
+      </div>
+      <div class="wish-price">2.780 Bs</div>
+    </div>
+  </div>
 </div>
-          <div id="grupo-1" class="wish-group active">
 
-          <!-- 1. APORTE LIBRE -->
-          <div class="wish-category-header" style="margin-top: 0;">
-            <div class="wish-category-title">✨ 1. Aporte Libre (Siempre disponible)</div>
-            <div class="wish-category-sub">Para detalles de última hora en la casa.</div>
-          </div>
-
-          <div class="wish-item" id="item-w1" onclick="openClaimPanel('w1', 'Fondo Emergencias del hogar y gustos varios', 0)">
-            <div>
-              <div class="wish-title">✨ Fondo "Emergencias del hogar, focos quemados y gustos varios"</div>
-              <div class="wish-desc">Para detalles de última hora en la casa (siempre disponible).</div>
-              <div class="wish-stock" id="stock-w1">Ilimitado</div>
-              <div class="wish-tags" id="tags-w1"></div>
-            </div>
-            <div class="wish-price">Libre</div>
-          </div>
-            </div>
-<div id="grupo-2" class="wish-group">
-          <!-- 2. COCINA Y COMEDOR -->
-          <div class="wish-category-header">
-            <div class="wish-category-title">🍳 2. Cocina y Comedor </div>
-            <div class="wish-category-sub">Todo lo indispensable para sobrevivir al primer mes sin pedir delivery todos los días.</div>
-          </div>
-
-          <div class="wish-item" id="item-w2" onclick="openClaimPanel('w2', 'Kit de esponjas Operación ollas brillantes', 95)">
-            <div>
-              <div class="wish-title">🧽 Kit de esponjas "Operación ollas brillantes"</div>
-              <div class="wish-desc">El verdadero héroe anónimo después de cada cena romántica.</div>
-              <div class="wish-variants-hint">1.º Para platos · 2.º Para ollas quemadas · 3.º Para vasos delicados</div>
-              <div class="wish-stock" id="stock-w2">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w2"></div>
-            </div>
-            <div class="wish-price">95 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w3" onclick="openClaimPanel('w3', 'Pack básico de cocina Orden, comida y cero olvidos', 155)">
-            <div>
-              <div class="wish-title">🥡 Pack básico de cocina "Orden, comida y cero olvidos"</div>
-              <div class="wish-desc">Trío infalible para mantener la cocina bajo control desde el día uno.</div>
-              <div class="wish-variants-hint">1.º Imanes de refri ("lista urgente") · 2.º Juego de cubiertos · 3.º Set de tuppers herméticos</div>
-              <div class="wish-stock" id="stock-w3">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w3"></div>
-            </div>
-            <div class="wish-price">155 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w4" onclick="openClaimPanel('w4', 'Tazas y vasos Sobrevivientes de desayunos con sueño', 165)">
-            <div>
-              <div class="wish-title">☕ Tazas y vasos "Sobrevivientes de desayunos con sueño"</div>
-              <div class="wish-desc">Resistentes a mañanas de lunes y brindis con visitas.</div>
-              <div class="wish-variants-hint">1.º Tazas XXL de café · 2.º Vasos para jugo · 3.º Vasos altos para visitas</div>
-              <div class="wish-stock" id="stock-w4">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w4"></div>
-            </div>
-            <div class="wish-price">165 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w5" onclick="openClaimPanel('w5', 'Organizador de refrigerador Tetris nivel experto', 175)">
-            <div>
-              <div class="wish-title">🧊 Organizador de refrigerador "Tetris nivel experto"</div>
-              <div class="wish-desc">Para que no se pierda nada al fondo de la nevera.</div>
-              <div class="wish-variants-hint">1.º Gaveta de frutas · 2.º Bandeja de lácteos · 3.º Contenedor de snacks</div>
-              <div class="wish-stock" id="stock-w5">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w5"></div>
-            </div>
-            <div class="wish-price">175 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w6" onclick="openClaimPanel('w6', 'Sartén antiadherente A prueba de chefs principiantes', 180)">
-            <div>
-              <div class="wish-title">🍳 Sartén antiadherente "A prueba de chefs principiantes"</div>
-              <div class="wish-desc">Para que el desayuno no termine pegado como cemento armado.</div>
-              <div class="wish-variants-hint">1.º Sartén de los huevos estrellados · 2.º Sartén para sellar carnes · 3.º Sartén para las verduras</div>
-              <div class="wish-stock" id="stock-w6">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w6"></div>
-            </div>
-            <div class="wish-price">180 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w7" onclick="openClaimPanel('w7', 'Set de ollas Para cocinar como la abuela', 195)">
-            <div>
-              <div class="wish-title">🍲 Set de ollas "Para cocinar como la abuela sin quemar el fondo"</div>
-              <div class="wish-desc">Indispensables para sopas, arroces y salsas caseras.</div>
-              <div class="wish-variants-hint">1.º Olla sopera grande · 2.º Olla mediana arrocera · 3.º Cacerola para salsas</div>
-              <div class="wish-stock" id="stock-w7">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w7"></div>
-            </div>
-            <div class="wish-price">195 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w8" onclick="openClaimPanel('w8', 'Pack hora del té Tardes de lluvia y buena charla', 200)">
-            <div>
-              <div class="wish-title">🫖 Pack hora del té "Tardes de lluvia y buena charla"</div>
-              <div class="wish-desc">Todo listo para recibir visitas con algo calentito.</div>
-              <div class="wish-variants-hint">1.º Hervidor eléctrico rápido · 2.º Termo gigante de varios litros · 3.º Set de individuales elegantes</div>
-              <div class="wish-stock" id="stock-w8">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w8"></div>
-            </div>
-            <div class="wish-price">200 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w9" onclick="openClaimPanel('w9', 'Especiero giratorio Chef con pinta de profesional', 220)">
-            <div>
-              <div class="wish-title">🧂 Especiero giratorio "Chef con pinta de profesional"</div>
-              <div class="wish-desc">Aunque solo sepamos usar sal, pimienta y orégano, se ve increíble.</div>
-              <div class="wish-variants-hint">1.º Condimentos básicos · 2.º Hierbas aromáticas · 3.º Picantes secretos</div>
-              <div class="wish-stock" id="stock-w9">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w9"></div>
-            </div>
-            <div class="wish-price">220 Bs</div>
-          </div>
-
-                   <div class="wish-item" id="item-w10" onclick="openClaimPanel('w10', 'Recetario de emergencia Del desastre culinario al aplauso', 240)">
-            <div>
-              <div class="wish-title">📖 Recetario de emergencia "Del desastre culinario al aplauso"</div>
-              <div class="wish-desc">Recetario de supervivencia para dejar de pedir comida por aplicación.</div>
-              <div class="wish-variants-hint">1.º Tomo I: Almuerzos sin humo · 2.º Tomo II: Postres comestibles</div>
-              <div class="wish-stock" id="stock-w10">Disponibles: 2/2 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w10"></div>
-            </div>
-            <div class="wish-price">240 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w11" onclick="openClaimPanel('w11', 'Set de platos y loza Para dejar de comer directo de la olla', 420)">
-            <div>
-              <div class="wish-title">🍽️ Set de platos y loza "Para dejar de comer directo de la olla"</div>
-              <div class="wish-desc">Vajilla completa de 16–20 piezas para estrenar mesa con todo a juego.</div>
-              <div class="wish-group-hint">👥 Solo o en grupo (desde 210 Bs c/u entre 2)</div>
-              <div class="wish-stock" id="stock-w11">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w11"></div>
-            </div>
-            <div class="wish-price">420 Bs</div>
-          </div>
-</div>
-          <div id="grupo-3" class="wish-group">
-          <!-- 3. ORDEN, LIMPIEZA Y SUPERVIVENCIA EN CASA -->
-          <div class="wish-category-header">
-            <div class="wish-category-title">🏡 3. Orden, Limpieza y Supervivencia en Casa </div>
-            <div class="wish-category-sub">Detalles prácticos, humor matrimonial y rescate para el día a día.</div>
-          </div>
-
-          <div class="wish-item" id="item-w12" onclick="openClaimPanel('w12', 'Vela aromática Huele a casa limpia', 110)">
-            <div>
-              <div class="wish-title">🕯️ Vela aromática "Huele a casa limpia aunque no hayamos barrido"</div>
-              <div class="wish-desc">Truco infalible cuando llegan visitas sin avisar.</div>
-              <div class="wish-variants-hint">1.º Aroma vainilla · 2.º Aroma bosque · 3.º Aroma café recién hecho</div>
-              <div class="wish-stock" id="stock-w12">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w12"></div>
-            </div>
-            <div class="wish-price">110 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w13" onclick="openClaimPanel('w13', 'Combo práctico Detalles que siempre faltan en casa', 125)">
-            <div>
-              <div class="wish-title">🧊 Combo práctico "Detalles que siempre faltan en casa"</div>
-              <div class="wish-desc">Esas pequeñas cosas que uno nota que faltan justo cuando las necesita.</div>
-              <div class="wish-variants-hint">1.º Moldes de hielo gigantes · 2.º Posavasos anti-manchas · 3.º Colgadores de ropa reforzados</div>
-              <div class="wish-stock" id="stock-w13">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w13"></div>
-            </div>
-            <div class="wish-price">125 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w14" onclick="openClaimPanel('w14', 'Bolsa de lavandería Escudo protector', 140)">
-            <div>
-              <div class="wish-title">🧺 Bolsa de lavandería "Escudo protector de ropa delicada"</div>
-              <div class="wish-desc">Evita que los suéteres salgan tamaño muñeca después del lavado.</div>
-              <div class="wish-variants-hint">1.º Ropa blanca · 2.º Ropa de color · 3.º Prendas delicadas</div>
-              <div class="wish-stock" id="stock-w14">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w14"></div>
-            </div>
-            <div class="wish-price">140 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w15" onclick="openClaimPanel('w15', 'Kit de supervivencia Crisis domésticas resueltas', 260)">
-            <div>
-              <div class="wish-title">🆘 Kit de supervivencia "Crisis domésticas resueltas"</div>
-              <div class="wish-desc">Rescate inmediato para llaves perdidas, visitas sorpresa y cortes de luz.</div>
-              <div class="wish-variants-hint">1.º Localizador de llaves perdidas · 2.º Canasto organizador de ropa · 3.º Lámpara de emergencia</div>
-              <div class="wish-stock" id="stock-w15">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w15"></div>
-            </div>
-            <div class="wish-price">260 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w16" onclick="openClaimPanel('w16', 'Planta resistente a dueños distraídos', 280)">
-            <div>
-              <div class="wish-title">🪴 Planta resistente a dueños distraídos</div>
-              <div class="wish-desc">Sobrevive a sequías extremas, olvidos de riego y cambios de humor.</div>
-              <div class="wish-variants-hint">1.º Para la sala · 2.º Para el balcón · 3.º Para el escritorio</div>
-              <div class="wish-stock" id="stock-w16">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w16"></div>
-            </div>
-            <div class="wish-price">280 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w17" onclick="openClaimPanel('w17', 'Manual El arte milenario de decirle Sí mi amor a la jefa', 290)">
-            <div>
-              <div class="wish-title">📘 Manual "El arte milenario de decirle 'Sí, mi amor' a la jefa" (Perfecto para el novio)</div>
-              <div class="wish-desc">Enciclopedia matrimonial con respuestas aprobadas para mantener la paz mundial.</div>
-              <div class="wish-variants-hint">1.º Tomo I: Nivel Principiante · 2.º Tomo II: Vive Feliz (Nivel Máster)</div>
-              <div class="wish-stock" id="stock-w17">Disponibles: 2/2 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w17"></div>
-            </div>
-            <div class="wish-price">290 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w18" onclick="openClaimPanel('w18', 'Kit gourmet anfitrión Picoteo, brindis y cero culpas', 350)">
-            <div>
-              <div class="wish-title">🍷 Kit gourmet anfitrión "Picoteo, brindis y cero culpas"</div>
-              <div class="wish-desc">Todo lo necesario para recibir amigos y pesar las calorías después.</div>
-              <div class="wish-variants-hint">1.º Tabla de picar gigante · 2.º Copas de vino para celebrar · 3.º Balanza de cocina ("la dieta empieza el lunes")</div>
-              <div class="wish-stock" id="stock-w18">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w18"></div>
-            </div>
-            <div class="wish-price">350 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w19" onclick="openClaimPanel('w19', 'Caja de herramientas Sí amor yo lo arreglo', 360)">
-            <div>
-              <div class="wish-title">🛠️ Caja de herramientas "Sí, amor, yo lo arreglo"</div>
-              <div class="wish-desc">Para colgar cuadros derechos al tercer intento (o tapar los agujeros anteriores).</div>
-              <div class="wish-stock" id="stock-w19">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w19"></div>
-            </div>
-            <div class="wish-price">360 Bs</div>
-          </div>
-</div>
-          <div id="grupo-4" class="wish-group">
-          <!-- 4. DORMITORIO Y BAÑO -->
-          <div class="wish-category-header">
-            <div class="wish-category-title">🛌 4. Dormitorio y Baño </div>
-            <div class="wish-category-sub">Para descansar bien después de armar la casa.</div>
-          </div>
-
-          <div class="wish-item" id="item-w20" onclick="openClaimPanel('w20', 'Juego de toallas extra esponjosas Modo spa en casa', 390)">
-            <div>
-              <div class="wish-title">🛁 Juego de toallas extra esponjosas "Modo spa en casa"</div>
-              <div class="wish-desc">Abrazan mejor que una frazada en invierno.</div>
-              <div class="wish-variants-hint">1.º Juego para ella · 2.º Juego para él · 3.º Juego para playa y piscina</div>
-              <div class="wish-stock" id="stock-w20">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w20"></div>
-            </div>
-            <div class="wish-price">390 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w21" onclick="openClaimPanel('w21', 'Combo descanso 5 minutitos más', 400)">
-            <div>
-              <div class="wish-title">🛌 Combo descanso "5 minutitos más"</div>
-              <div class="wish-desc">Tan suaves que apagar la alarma del lunes será deporte extremo.</div>
-              <div class="wish-variants-hint">1.º Sábanas de algodón fresco · 2.º Sábanas de invierno abrigado · 3.º Almohadas nube anti-tortícolis</div>
-              <div class="wish-stock" id="stock-w21">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w21"></div>
-            </div>
-            <div class="wish-price">400 Bs</div>
-          </div>
-            </div>
-          <div id="grupo-5" class="wish-group">
-          <!-- 5. ELECTRODOMÉSTICOS Y AYUDANTES DEL HOGAR -->
-          <div class="wish-category-header">
-            <div class="wish-category-title">⚡ 5. Electrodomésticos y Ayudantes del Hogar </div>
-            <div class="wish-category-sub">Puedes regalarlos solo o dividirlos entre varios amigos.</div>
-          </div>
-
-          <div class="wish-item" id="item-w22" onclick="openClaimPanel('w22', 'Cafetera salva-mañanas', 550)">
-            <div>
-              <div class="wish-title">☕ Cafetera salva-mañanas "No me hables antes del primer sorbo"</div>
-              <div class="wish-desc">Garantiza paz mundial en el desayuno todos los días del año.</div>
-              <div class="wish-group-hint">👥 Solo o en grupo (desde 275 Bs c/u entre 2)</div>
-              <div class="wish-stock" id="stock-w22">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w22"></div>
-            </div>
-            <div class="wish-price">550 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w23" onclick="openClaimPanel('w23', 'Arrocera eléctrica multifunción', 620)">
-            <div>
-              <div class="wish-title">🍚 Arrocera eléctrica multifunción "Arroz perfecto sin pegarse ni quemarse"</div>
-              <div class="wish-desc">Acompañamiento garantizado sin estar vigilando la olla cada dos minutos.</div>
-              <div class="wish-group-hint">👥 Solo o en grupo (desde 310 Bs c/u entre 2)</div>
-              <div class="wish-stock" id="stock-w23">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w23"></div>
-            </div>
-            <div class="wish-price">620 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w24" onclick="openClaimPanel('w24', 'Plancha a vapor vertical Adiós arrugas', 850)">
-            <div>
-              <div class="wish-title">🔥 Plancha a vapor vertical "Adiós a la ropa arrugada en 2 minutos"</div>
-              <div class="wish-desc">Porque nadie tiene tiempo (ni paciencia) para sacar la tabla de planchar.</div>
-              <div class="wish-group-hint">👥 Solo o en grupo (desde 284 Bs c/u entre 3)</div>
-              <div class="wish-stock" id="stock-w24">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w24"></div>
-            </div>
-            <div class="wish-price">850 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w25" onclick="openClaimPanel('w25', 'Freidora de aire Chef sin esfuerzo', 990)">
-            <div>
-              <div class="wish-title">🍟 Freidora de aire "Chef sin esfuerzo"</div>
-              <div class="wish-desc">Para cocinar rico sin quemar la cocina ni lavar tres ollas.</div>
-              <div class="wish-group-hint">👥 Solo o en grupo (desde 330 Bs c/u entre 3)</div>
-              <div class="wish-stock" id="stock-w25">Disponibles: 3/3 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w25"></div>
-            </div>
-            <div class="wish-price">990 Bs</div>
-          </div>
-</div>
-          <div id="grupo-6" class="wish-group">
-          <!-- 6. LOS GRANDES DEL HOGAR -->
-          <div class="wish-category-header">
-            <div class="wish-category-title">🌟 6. Los Grandes del Hogar — Regalos Estelares </div>
-            <div class="wish-category-sub">Precios reales de tienda: ideales para regalar entre varios amigos o padrinos (1 unidad c/u).</div>
-          </div>
-
-          <div class="wish-item" id="item-w26" onclick="openClaimPanel('w26', 'Aspiradora robot La mascota que sí limpia', 1650)">
-            <div>
-              <div class="wish-title">🧹 Aspiradora robot "La mascota que sí limpia"</div>
-              <div class="wish-desc">Trabaja en silencio mientras nosotros fingimos que estamos ordenando.</div>
-              <div class="wish-group-hint">👥 Solo o en grupo (desde 550 Bs c/u entre 3)</div>
-              <div class="wish-stock" id="stock-w26">Disponible: 1/1 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w26"></div>
-            </div>
-            <div class="wish-price">1.650 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w27" onclick="openClaimPanel('w27', 'Sofá cama Anti-castigos en el sillón', 2200)">
-            <div>
-              <div class="wish-title">🛋️ Sofá cama "Anti-castigos en el sillón"</div>
-              <div class="wish-desc">Por si algún día toca dormir en la sala, que sea con comodidad de hotel.</div>
-              <div class="wish-group-hint">👥 Solo o en grupo (desde 550 Bs c/u entre 4)</div>
-              <div class="wish-stock" id="stock-w27">Disponible: 1/1 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w27"></div>
-            </div>
-            <div class="wish-price">2.200 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w28" onclick="openClaimPanel('w28', 'Lavadora automática Fin de las montañas de ropa sucia', 3480)">
-            <div>
-              <div class="wish-title">🧺 Lavadora automática "Fin de las montañas de ropa sucia"</div>
-              <div class="wish-desc">Nuestra aliada definitiva para no volver a lavar nada a mano jamás.</div>
-              <div class="wish-group-hint">👥 Solo o en grupo (desde 870 Bs c/u entre 4)</div>
-              <div class="wish-stock" id="stock-w28">Disponible: 1/1 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w28"></div>
-            </div>
-            <div class="wish-price">3.480 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w29" onclick="openClaimPanel('w29', 'Smart TV 50 pulgadas para maratones de series', 3690)">
-            <div>
-              <div class="wish-title">📺 Smart TV 50" para maratones de series "Sin pelear por el control"</div>
-              <div class="wish-desc">Pantalla gigante para noches de película, frazada y delivery.</div>
-              <div class="wish-group-hint">👥 Solo o en grupo (desde 923 Bs c/u entre 4)</div>
-              <div class="wish-stock" id="stock-w29">Disponible: 1/1 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w29"></div>
-            </div>
-            <div class="wish-price">3.690 Bs</div>
-          </div>
-
-          <div class="wish-item" id="item-w30" onclick="openClaimPanel('w30', 'Refrigerador Donde por fin cabrá toda la comida', 3780)">
-            <div>
-              <div class="wish-title">🧊 Refrigerador "Donde por fin cabrá toda la comida de la semana"</div>
-              <div class="wish-desc">Espacio de sobra para frutas, bebidas heladas y tuppers del domingo.</div>
-              <div class="wish-group-hint">👥 Solo o en grupo (desde 945 Bs c/u entre 4)</div>
-              <div class="wish-stock" id="stock-w30">Disponible: 1/1 · Regalados: 0</div>
-              <div class="wish-tags" id="tags-w30"></div>
-            </div>
-            <div class="wish-price">3.780 Bs</div>
-          </div>
-        </div>
-          </div>
             <!-- Calculadora para dividir en grupo -->
             <div class="group-calc">
                 <div style="display: none; font-weight: 500; font-size: 0.9rem;" id="grp-title">👥 ¿Regalan en grupo? Dividan...</div>
@@ -2576,152 +2647,176 @@ updateBtn: "Recargar",
   }
 const WISHES_PT = {
   w1: {
-    title: '✨ Fundo "Emergências do lar, lâmpadas queimadas e gostos variados"',
-    desc: 'Para detalhes de última hora na casa (sempre disponível).'
+    title: '✨ Fundo "Detalhes e emergências do lar"',
+    desc: 'Uma ajudinha livre para o que for fazendo falta em casa (sempre disponível).'
   },
   w2: {
-    title: '🧽 Kit de esponjas "Operação panelas brilhantes"',
-    desc: 'O verdadeiro herói anônimo depois de cada jantar romântico.',
-    hint: '1.º Para pratos · 2.º Para panelas queimadas · 3.º Para copos delicados'
+    title: '💇‍♀️ Secador de cabelo iônico "Zero frizz nas manhãs"',
+    desc: 'Potente e leve para sairmos prontos sem brigar com o relógio.'
   },
   w3: {
-    title: '🥡 Pack básico de cozinha "Ordem, comida e zero esquecimentos"',
-    desc: 'Trio infalível para manter a cozinha sob controle desde o primeiro dia.',
-    hint: '1.º Ímãs de geladeira ("lista urgente") · 2.º Jogo de talheres · 3.º Kit de potes herméticos'
+    title: '🛁 Jogo de toalhas de algodão "Modo spa em casa"',
+    desc: 'Macias e absorventes. Você pode escolher uma parte do jogo ou presentear o kit completo.',
+    hint: '1.º Toalhas de banho · 2.º Toalhas de mão · 3.º Toalhas de rosto e visitas'
   },
   w4: {
-    title: '☕ Canecas e copos "Sobreviventes de cafés da manhã com sono"',
-    desc: 'Resistentes às manhãs de segunda-feira e brindes com visitas.',
-    hint: '1.º Canecas XXL de café · 2.º Copos para suco · 3.º Copos altos para visitas'
+    title: '🧴 Pack de higiene inicial "Prontos desde o primeiro dia"',
+    desc: 'Cesta básica para estrear o banheiro sem precisar correr ao mercado no primeiro dia.',
+    hint: '1.º Papel higiênico e suportes · 2.º Sabonetes e shampoo · 3.º Desinfetantes e aromatizadores'
   },
   w5: {
-    title: '🧊 Organizador de geladeira "Tetris nível expert"',
-    desc: 'Para que nada se perca no fundo da geladeira.',
-    hint: '1.º Gaveta de frutas · 2.º Bandeja de laticínios · 3.º Pote de snacks'
+    title: '🧹 Kit de limpeza de pisos "Operação casa brilhando"',
+    desc: 'A equipe titular para deixar o piso impecável sem esforço.',
+    hint: '1.º Vassoura e pá com borracha · 2.º Mop giratório · 3.º Balde espremedor e panos'
   },
   w6: {
-    title: '🍳 Frigideira antiaderente "À prova de chefs iniciantes"',
-    desc: 'Para que o café da manhã não termine grudado como cimento armado.',
-    hint: '1.º Frigideira dos ovos estrelados · 2.º Frigideira para selar carnes · 3.º Frigideira para legumes'
+    title: '🧺 Combo lavanderia "Roupa impecável sem complicação"',
+    desc: 'Prático e dobrável para manter as roupas sempre prontas e organizadas.',
+    hint: '1.º Varal dobrável de alumínio · 2.º Ferro a vapor · 3.º Pregadores e cesto de roupa'
   },
   w7: {
-    title: '🍲 Jogo de panelas "Para cozinhar como a vovó sem queimar o fundo"',
-    desc: 'Indispensáveis para sopas, arroz e molhos caseiros.',
-    hint: '1.º Panela de sopa grande · 2.º Panela média de arroz · 3.º Caçarola para molhos'
+    title: '🛠️ Kit de ferramentas e segurança "Para resolver qualquer imprevisto"',
+    desc: 'Indispensável para pendurar quadros, apertar parafusos e ter um kit médico à mão.',
+    hint: '1.º Caixa de ferramentas básica · 2.º Kit de primeiros socorros · 3.º Extensão elétrica e lanterna'
   },
   w8: {
-    title: '🫖 Kit hora do chá "Tardes de chuva e boa conversa"',
-    desc: 'Tudo pronto para receber visitas com algo quentinho.',
-    hint: '1.º Chaleira elétrica rápida · 2.º Garrafa térmica gigante · 3.º Jogo de americanos elegantes'
+    title: '🌪️ Aspirador de pó "Adeus à poeira em minutos"',
+    desc: 'Leve e potente para manter cada cantinho limpo em tempo recorde.',
+    group: '👥 Sozinho ou em grupo (a partir de 325 Bs cada entre 2)'
   },
   w9: {
-    title: '🧂 Porta-temperos giratório "Chef com cara de profissional"',
-    desc: 'Mesmo que a gente só saiba usar sal, pimenta e orégano, fica incrível.',
-    hint: '1.º Temperos básicos · 2.º Ervas aromáticas · 3.º Pimentas secretas'
+    title: '🥡 Kit de organização e despensa "Tudo sob controle"',
+    desc: 'Para guardar alimentos frescos e manter cada coisa no seu lugar.',
+    hint: '1.º Potes herméticos · 2.º Potes organizadores · 3.º Organizador de geladeira'
   },
   w10: {
-    title: '📖 Livro de receitas de emergência "Do desastre culinário aos aplausos"',
-    desc: 'Receitas de sobrevivência para parar de pedir comida por aplicativo.',
-    hint: '1.º Volume I: Almoços sem fumaça · 2.º Volume II: Sobremesas comestíveis'
+    title: '🔪 Pack de utensílios e corte "Mãos à obra na cozinha"',
+    desc: 'Os itens essenciais para picar, mexer e preparar qualquer receita.',
+    hint: '1.º Jogo de facas de cozinha · 2.º Tábua de corte reforçada · 3.º Espátulas, concha e descascador'
   },
   w11: {
-    title: '🍽️ Aparelho de jantar e louças "Para parar de comer direto da panela"',
-    desc: 'Aparelho completo de 16–20 peças para estrear a mesa combinando.',
-    group: '👥 Sozinho ou em grupo (a partir de 210 Bs cada entre 2)'
+    title: '🍽️ Aparelho de jantar e talheres "Mesa pronta para receber"',
+    desc: 'Conjunto completo para nossas refeições diárias e jantares com visitas.',
+    hint: '1.º Jogo de pratos (fundos e rasos) · 2.º Copos e xícaras · 3.º Faqueiro completo'
   },
   w12: {
-    title: '🕯️ Vela aromática "Cheiro de casa limpa mesmo sem termos varrido"',
-    desc: 'Truque infalível quando chegam visitas sem avisar.',
-    hint: '1.º Aroma baunilha · 2.º Aroma bosque · 3.º Aroma café fresco'
+    title: '☕ Combo café da manhã "Manhãs com boa energia"',
+    desc: 'Para preparar café, chá, torradas ou sucos naturais em poucos minutos.',
+    hint: '1.º Chaleira elétrica de inox · 2.º Torradeira elétrica · 3.º Liquidificador para sucos e vitaminas'
   },
   w13: {
-    title: '🧊 Combo prático "Detalhes que sempre faltam em casa"',
-    desc: 'Aquelas pequenas coisas que a gente percebe que faltam bem na hora que precisa.',
-    hint: '1.º Formas de gelo gigantes · 2.º Porta-copos antimanchas · 3.º Cabides reforçados'
+    title: '🍲 Jogo de panelas antiaderentes "À prova de receitas caseiras"',
+    desc: 'Panelas e frigideiras resistentes para cozinhar de tudo sem grudar nada.',
+    hint: '1.º Panela grande e média · 2.º Frigideira antiaderente · 3.º Assadeira e escorredor'
   },
   w14: {
-    title: '🧺 Saco de lavanderia "Escudo protetor de roupas delicadas"',
-    desc: 'Evita que os suéteres saiam tamanho boneca depois da lavagem.',
-    hint: '1.º Roupas brancas · 2.º Roupas coloridas · 3.º Peças delicadas'
+    title: '🍟 Air Fryer ou micro-ondas "Cozinha prática e sem esforço"',
+    desc: 'Nosso melhor aliado para resolver almoços e jantares rápidos em minutos.',
+    group: '👥 Sozinho ou em grupo (a partir de 325 Bs cada entre 2)'
   },
   w15: {
-    title: '🆘 Kit de sobrevivência "Crises domésticas resolvidas"',
-    desc: 'Resgate imediato para chaves perdidas, visitas surpresa e quedas de luz.',
-    hint: '1.º Localizador de chaves perdidas · 2.º Cesto organizador de roupas · 3.º Lanterna de emergência'
+    title: '👔 Organização de roupas "Cada peça no seu lugar"',
+    desc: 'Complementos ideais para aproveitar o guarda-roupa e manter tudo em ordem.',
+    hint: '1.º Kit de cabides antiderrapantes · 2.º Cesto de roupa com tampa · 3.º Caixas organizadoras'
   },
   w16: {
-    title: '🪴 Planta resistente a donos distraídos',
-    desc: 'Sobrevive a secas extremas, esquecimentos de rega e mudanças de humor.',
-    hint: '1.º Para a sala · 2.º Para a varanda · 3.º Para a escrivaninha'
+    title: '🛏️ Edredom ou cobreleito "Noites quentinhas e aconchegantes"',
+    desc: 'Edredom térmico e macio para dormir bem o ano inteiro.',
+    group: '👥 Sozinho ou em grupo (a partir de 260 Bs cada entre 2)'
   },
   w17: {
-    title: '📘 Manual "A arte milenar de dizer \'Sim, meu amor\' para a patroa" (Perfeito para o noivo)',
-    desc: 'Enciclopédia matrimonial com respostas aprovadas para manter a paz mundial.',
-    hint: '1.º Volume I: Nível Iniciante · 2.º Volume II: Viva Feliz (Nível Master)'
+    title: '😴 Kit de travesseiros e lençóis "Só mais cinco minutinhos"',
+    desc: 'Roupa de cama fresca e confortável. Você pode presentear uma parte ou o kit completo.',
+    hint: '1.º Par de travesseiros ergonômicos · 2.º Jogo de lençóis de algodão · 3.º Jogo de lençóis reserva'
   },
   w18: {
-    title: '🍷 Kit gourmet anfitrião "Petiscos, brindes e zero culpa"',
-    desc: 'Tudo o que é necessário para receber amigos e pesar as calorias depois.',
-    hint: '1.º Tábua de frios gigante · 2.º Taças de vinho para celebrar · 3.º Balança de cozinha ("a dieta começa na segunda")'
+    title: '🪑 Par de mesas de cabeceira "Tudo à mão ao lado da cama"',
+    desc: 'Criados-mudos práticos para livros, luminárias e o despertador.',
+    group: '👥 Sozinho ou em grupo (a partir de 370 Bs cada entre 2)'
   },
   w19: {
-    title: '🛠️ Caixa de ferramentas "Sim, amor, eu conserto"',
-    desc: 'Para pendurar quadros retos na terceira tentativa (ou tampar os furos anteriores).'
+    title: '🚪 Guarda-roupa ou cômoda "Espaço de sobra para as roupas"',
+    desc: 'Móvel amplo para guardar roupas dobradas e manter o quarto organizado.',
+    group: '👥 Sozinho ou em grupo (a partir de 392 Bs cada entre 3)'
   },
   w20: {
-    title: '🛁 Jogo de toalhas extra macias "Modo spa em casa"',
-    desc: 'Abraçam melhor que um cobertor no inverno.',
-    hint: '1.º Jogo para ela · 2.º Jogo para ele · 3.º Jogo para praia e piscina'
+    title: '🌱 Kit de jardinagem "Mãos na terra"',
+    desc: 'Ferramentas básicas para plantar, podar e cuidar do nosso jardim.',
+    hint: '1.º Pá e rastelo de mão · 2.º Tesoura de poda · 3.º Luvas de trabalho e borrifador'
   },
   w21: {
-    title: '🛌 Combo descanso "Só mais 5 minutinhos"',
-    desc: 'Tão macios que desligar o alarme na segunda-feira será esporte radical.',
-    hint: '1.º Lençóis de algodão fresco · 2.º Lençóis de inverno quentinho · 3.º Travesseiros nuvem antitorcicolo'
+    title: '💧 Kit de irrigação "Jardim sempre verde"',
+    desc: 'Tudo o que precisamos para regar fácil sem nós na mangueira.',
+    hint: '1.º Mangueira flexível · 2.º Esguicho regulável · 3.º Regador e conectores'
   },
   w22: {
-    title: '☕ Cafeteira salva-manhãs "Não fale comigo antes do primeiro gole"',
-    desc: 'Garante a paz mundial no café da manhã todos os dias do ano.',
-    group: '👥 Sozinho ou em grupo (a partir de 275 Bs cada entre 2)'
+    title: '🌿 Vasos e plantas "Um toque natural em casa"',
+    desc: 'Para começar nosso pequeno jardim com plantas ornamentales ou temperos.',
+    hint: '1.º Conjunto de vasos · 2.º Terra vegetal e adubo · 3.º Plantas de jardim e sementes'
   },
   w23: {
-    title: '🍚 Panela elétrica de arroz multifunção "Arroz perfeito sem grudar nem queimar"',
-    desc: 'Acompanhamento garantido sem precisar vigiar a panela a cada dois minutos.',
-    group: '👥 Sozinho ou em grupo (a partir de 310 Bs cada entre 2)'
+    title: '☀️ Área externa "Tardes de sol y descanso lá fora"',
+    desc: 'Mesa externa com cadeiras ou churrasqueira portátil para aproveitar ao ar livre.',
+    group: '👥 Sozinho ou em grupo (a partir de 340 Bs cada entre 3)'
   },
   w24: {
-    title: '🔥 Passadeira a vapor vertical "Adeus às roupas amassadas em 2 minutos"',
-    desc: 'Porque ninguém tem tempo (nem paciência) para armar a tábua de passar.',
-    group: '👥 Sozinho ou em grupo (a partir de 284 Bs cada entre 3)'
+    title: '🗂️ Organização de escritório "Zero papéis perdidos"',
+    desc: 'Pequenos aliados para manter a mesa de trabalho sempre livre.',
+    hint: '1.º Porta-canetas e cadernos · 2.º Bandeja organizadora · 3.º Organizador de cabos'
   },
   w25: {
-    title: '🍟 Air Fryer "Chef sem esforço"',
-    desc: 'Para cozinhar gostoso sem queimar a cozinha nem lavar três panelas.',
-    group: '👥 Sozinho ou em grupo (a partir de 330 Bs cada entre 3)'
+    title: '💡 Iluminação de leitura "Luz perfeita para focar"',
+    desc: 'Luminária articulada ou de chão para ler e trabalhar sem cansar a vista.'
   },
   w26: {
-    title: '🧹 Robô aspirador "O pet que realmente limpa"',
-    desc: 'Trabalha em silêncio enquanto a gente finge que está arrumando a casa.',
-    group: '👥 Sozinho ou em grupo (a partir de 550 Bs cada entre 3)'
+    title: '💻 Acessórios ergonômicos "Conforto em frente à tela"',
+    desc: 'Detalhes práticos para cuidar da postura e ligar os equipamentos com segurança.',
+    hint: '1.º Suporte elevador para notebook · 2.º Mousepad ergonômico · 3.º Filtro de linha com proteção'
   },
   w27: {
-    title: '🛋️ Sofá-cama "Anticastigo no sofá"',
-    desc: 'Se algum dia precisar dormir na sala, que seja com conforto de hotel.',
-    group: '👥 Sozinho ou em grupo (a partir de 550 Bs cada entre 4)'
+    title: '💺 Cadeira ergonômica "Suporte total para longas jornadas"',
+    desc: 'Com apoio lombar e altura regulável para trabalhar com conforto em casa.',
+    group: '👥 Sozinho ou em grupo (a partir de 334 Bs cada entre 3)'
   },
   w28: {
-    title: '🧺 Máquina de lavar automática "Fim das montanhas de roupa suja"',
-    desc: 'Nossa aliada definitiva para nunca mais lavar nada na mão.',
-    group: '👥 Sozinho ou em grupo (a partir de 870 Bs cada entre 4)'
+    title: '📚 Escrivaninha ou estante "Nosso cantinho de leitura e trabalho"',
+    desc: 'Móvel firme para organizar nossos livros, pastas e computador.',
+    group: '👥 Sozinho ou em grupo (a partir de 464 Bs cada entre 3)'
   },
   w29: {
-    title: '📺 Smart TV 50" para maratonas de séries "Sem brigar pelo controle"',
-    desc: 'Tela gigante para noites de filme, cobertor e delivery.',
-    group: '👥 Sozinho ou em grupo (a partir de 923 Bs cada entre 4)'
+    title: '🚿 Coluna de ducha (Shower) "Banho tipo chuva renovador"',
+    desc: 'Painel moderno com ducha superior e chuveirinho para começar o dia com energia.',
+    group: '👥 Sozinho ou em grupo (a partir de 377 Bs cada entre 3)'
   },
   w30: {
-    title: '🧊 Geladeira "Onde finalmente vai caber toda a comida da semana"',
-    desc: 'Espaço de sobra para frutas, bebidas geladas e potes de domingo.',
-    group: '👥 Sozinho ou em grupo (a partir de 945 Bs cada entre 4)'
+    title: '🪑 Jogo de jantar "O ponto de encontro da casa"',
+    desc: 'Mesa firme com 4 cadeiras para compartilhar almoços, conversas e boas risadas.',
+    group: '👥 Sozinho ou em grupo (a partir de 424 Bs cada entre 4)'
+  },
+  w31: {
+    title: '🧺 Máquina de lavar automática "Adeus à roupa lavada na mão"',
+    desc: 'Nossa grande aliada semanal para manter tudo limpo sem esforço.',
+    group: '👥 Sozinho ou em grupo (a partir de 512 Bs cada entre 4)'
+  },
+  w32: {
+    title: '🔥 Fogão 4 bocas com forno "O coração gastronômico do lar"',
+    desc: 'Quatro queimadores e forno amplo para preparar desde o café até um belo assado.',
+    group: '👥 Sozinho ou em grupo (a partir de 544 Bs cada entre 4)'
+  },
+  w33: {
+    title: '🛋️ Sofá de sala "O cantinho favorito para descansar"',
+    desc: 'Confortável e acolhedor para tardes de filme, leitura e receber visitas.',
+    group: '👥 Sozinho ou em grupo (a partir de 598 Bs cada entre 4)'
+  },
+  w34: {
+    title: '🧊 Geladeira Frost Free "Espaço de sobra para toda a semana"',
+    desc: 'Duas portas com amplo espaço para frutas, bebidas geladas e compras do mês.',
+    group: '👥 Sozinho ou em grupo (a partir de 653 Bs cada entre 4)'
+  },
+  w35: {
+    title: '🛌 Cama completa (Base + colchão) "O descanso que merecemos"',
+    desc: 'Base firme e colchón confortável para recargar as energias todas as noites.',
+    group: '👥 Sozinho ou em grupo (a partir de 695 Bs cada entre 4)'
   }
 };
 
@@ -2781,12 +2876,13 @@ const WISHES_PT = {
       setText('back-3', t.back);
   // Traducción de las pestañas de categorías y controles nuevos
   const isPt = (lang === 'pt');
-  setText('tab-lbl-1', isPt ? 'Contribuição Livre' : 'Aporte Libre');
-  setText('tab-lbl-2', isPt ? 'Cozinha' : 'Cocina');
-  setText('tab-lbl-3', isPt ? 'Ordem e Casa' : 'Orden y Casa');
-  setText('tab-lbl-4', isPt ? 'Quarto e Banho' : 'Dormitorio');
-  setText('tab-lbl-5', isPt ? 'Eletro' : 'Electro');
-  setText('tab-lbl-6', isPt ? 'Os Grandes' : 'Los Grandes');
+   setText('tab-lbl-1', isPt ? 'Contribuição Livre' : 'Aporte Libre');
+  setText('tab-lbl-2', isPt ? 'Banho e Limpeza' : 'Baño y Limpieza');
+  setText('tab-lbl-3', isPt ? 'Cozinha' : 'Cocina');
+  setText('tab-lbl-4', isPt ? 'Quarto' : 'Dormitorio');
+  setText('tab-lbl-5', isPt ? 'Jardim' : 'Jardín');
+  setText('tab-lbl-6', isPt ? 'Escritório e Biblioteca' : 'Oficina y Biblioteca');
+  setText('tab-lbl-7', isPt ? 'Os Grandes' : 'Los Grandes');
   setText('tab-lbl-all', isPt ? 'Ver todos' : 'Ver todos');
   setText('btn-save-claim', isPt ? 'Reservar este presente' : 'Anotarme en este regalo');
   setText('btn-cancel-claim', isPt ? 'Cancelar' : 'Cancelar');
@@ -2798,34 +2894,65 @@ const WISHES_PT = {
     guestInput.placeholder = isPt ? 'Seu nome (ex: Carlos Silva)' : 'Tu nombre (ej: Carlos Pérez)';
   }
          window.currentLang = lang;
-  setText('cat-title-1', isPt ? '✨ 1. Contribuição Livre (Sempre disponível)' : '✨ 1. Aporte Libre (Siempre disponible)');
-  setText('cat-sub-1', isPt ? 'Para detalhes de última hora na casa.' : 'Para detalles de última hora en la casa.');
-  setText('cat-title-2', isPt ? '🍳 2. Cozinha e Sala de Jantar' : '🍳 2. Cocina y Comedor');
-  setText('cat-sub-2', isPt ? 'Tudo o que é indispensável para sobreviver ao primeiro mês sem pedir delivery todos os dias.' : 'Todo lo indispensable para sobrevivir al primer mes sin pedir delivery todos os días.');
-  setText('cat-title-3', isPt ? '🏡 3. Ordem, Limpeza e Sobrevivência em Casa' : '🏡 3. Orden, Limpieza y Supervivencia en Casa');
-  setText('cat-sub-3', isPt ? 'Detalhes práticos, humor matrimonial e resgate para o dia a dia.' : 'Detalles prácticos, humor matrimonial y rescate para el día a día.');
-  setText('cat-title-4', isPt ? '🛌 4. Quarto e Banho' : '🛌 4. Dormitorio y Baño');
-  setText('cat-sub-4', isPt ? 'Para descansar bem depois de arrumar a casa.' : 'Para descansar bien después de armar la casa.');
-  setText('cat-title-5', isPt ? '⚡ 5. Eletrodomésticos e Ajudantes do Lar' : '⚡ 5. Electrodomésticos y Ayudantes del Hogar');
-  setText('cat-sub-5', isPt ? 'Você pode presentear sozinho ou dividir entre vários amigos.' : 'Puedes regalarlos solo o dividirlos entre varios amigos.');
-  setText('cat-title-6', isPt ? '🌟 6. Os Grandes do Lar — Presentes Estelares' : '🌟 6. Los Grandes del Hogar — Regalos Estelares');
-  setText('cat-sub-6', isPt ? 'Preços reais de loja: ideais para presentear entre vários amigos ou padrinhos (1 unidade c/u).' : 'Precios reales de tienda: ideales para regalar entre varios amigos o padrinos (1 unidad c/u).');
-   const catHeaders = document.querySelectorAll('.wish-category-header');
-  const ptHeaders = [
-    ['✨ 1. Contribuição Livre ', 'Para detalhes de última hora na casa.'],
-    ['🍳 2. Cozinha e Sala de Jantar ', 'Tudo o que é indispensável para sobreviver ao primeiro mês sem pedir delivery todos os dias.'],
-    ['🏡 3. Ordem, Limpeza e Sobrevivência em Casa ', 'Detalhes práticos, humor matrimonial e resgate para o dia a dia.'],
-    ['🛌 4. Quarto e Banho ', 'Para descansar bem depois de arrumar a casa.'],
-    ['⚡ 5. Eletrodomésticos e Ajudantes do Lar ', 'Você pode presentear sozinho ou dividir entre vários amigos.'],
-    ['🌟 6. Os Grandes do Lar — Presentes Estelares ', 'Preços reais de loja: ideais para presentear entre vários amigos ou padrinhos (1 unidade c/u).']
+  const catHeadersData = [
+    {
+      id: 'grupo-1',
+      esTitle: '✨ 1. Aporte Libre (Siempre disponible)',
+      esSub: 'Para detalles de última hora y gustos varios en nuestro nuevo hogar.',
+      ptTitle: '✨ 1. Contribuição Livre (Sempre disponível)',
+      ptSub: 'Para detalhes de última hora e gostos variados no nosso novo lar.'
+    },
+    {
+      id: 'grupo-2',
+      esTitle: '🛁 2. Baño, Limpieza y Seguridad',
+      esSub: 'Todo lo esencial para mantener la casa impecable y lista para cualquier imprevisto.',
+      ptTitle: '🛁 2. Banho, Limpeza e Segurança',
+      ptSub: 'Tudo o que é essencial para manter a casa impecável e pronta para qualquer imprevisto.'
+    },
+    {
+      id: 'grupo-3',
+      esTitle: '🍳 3. Cocina',
+      esSub: 'Todo lo necesario para cocinar rico, organizar la despensa y disfrutar cada comida.',
+      ptTitle: '🍳 3. Cozinha',
+      ptSub: 'Tudo o que precisamos para cozinhar bem, organizar a despensa e aproveitar cada refeição.'
+    },
+    {
+      id: 'grupo-4',
+      esTitle: '🛌 4. Dormitorio y Descanso',
+      esSub: 'Detalles acogedores para descansar bien y mantener la habitación ordenada.',
+      ptTitle: '🛌 4. Quarto e Descanso',
+      ptSub: 'Detalhes aconchegantes para descansar bem e manter o quarto organizado.'
+    },
+    {
+      id: 'grupo-5',
+      esTitle: '🪴 5. Jardín y Exterior',
+      esSub: 'Para darle vida verde a nuestro rinconcito al aire libre.',
+      ptTitle: '🪴 5. Jardim e Área Externa',
+      ptSub: 'Para dar vida verde ao nosso cantinho ao ar livre.'
+    },
+    {
+      id: 'grupo-6',
+      esTitle: '📚 6. Oficina en Casa y Biblioteca',
+      esSub: 'Un espacio cómodo y ordenado para trabajar, estudiar y leer tranquilos.',
+      ptTitle: '📚 6. Escritório em Casa e Biblioteca',
+      ptSub: 'Um espaço confortável e organizado para trabalhar, estudar e ler tranquilos.'
+    },
+    {
+      id: 'grupo-7',
+      esTitle: '🌟 7. Los Grandes — Regalos Estelares',
+      esSub: 'Los pilares de nuestro hogar: ideales para regalar entre varios amigos, familia o padrinos.',
+      ptTitle: '🌟 7. Os Grandes — Presentes Estelares',
+      ptSub: 'Os pilares do nosso lar: ideais para presentear entre vários amigos, família ou padrinhos.'
+    }
   ];
-  catHeaders.forEach((hdr, i) => {
-    const tEl = hdr.querySelector('.wish-category-title');
-    const sEl = hdr.querySelector('.wish-category-sub');
-    if (tEl && !tEl.dataset.es) tEl.dataset.es = tEl.textContent;
-    if (sEl && !sEl.dataset.es) sEl.dataset.es = sEl.textContent;
-    if (tEl && ptHeaders[i]) tEl.textContent = isPt ? ptHeaders[i][0] : tEl.dataset.es;
-    if (sEl && ptHeaders[i]) sEl.textContent = isPt ? ptHeaders[i][1] : sEl.dataset.es;
+
+  catHeadersData.forEach(cat => {
+    const groupEl = document.getElementById(cat.id);
+    if (!groupEl) return;
+    const titleEl = groupEl.querySelector('.wish-category-title');
+    const subEl = groupEl.querySelector('.wish-category-sub');
+    if (titleEl) titleEl.textContent = isPt ? cat.ptTitle : cat.esTitle;
+    if (subEl) subEl.textContent = isPt ? cat.ptSub : cat.esSub;
   });
 
   // Traduce también el placeholder de "Tu nombre" al cambiar de idioma
@@ -2947,55 +3074,51 @@ const WISHES_PT = {
       if (num >= 26) return 1;
       return 3;
     }
+const WISH_VARIANTS = {
+  w3: ["1.º Toallas de cuerpo", "2.º Toallas de manos", "3.º Toallas de rostro y visitas"],
+  w4: ["1.º Papel higiénico y dispensadores", "2.º Jabones y champú", "3.º Desinfectantes y aromatizantes"],
+  w5: ["1.º Escoba y pala con goma", "2.º Mopa giratoria", "3.º Balde escurridor y paños"],
+  w6: ["1.º Tendedero plegable de aluminio", "2.º Plancha a vapor", "3.º Pinzas y cesto de ropa"],
+  w7: ["1.º Caja de herramientas básica", "2.º Botiquín de primeros auxilios", "3.º Alargador y linterna"],
+  w9: ["1.º Recipientes herméticos (tápers)", "2.º Frascos organizadores", "3.º Organizador de refrigerador"],
+  w10: ["1.º Set de cuchillos de cocina", "2.º Tabla de picar reforzada", "3.º Espátulas, cucharón y pelador"],
+  w11: ["1.º Juego de platos (hondos y planos)", "2.º Vasos y tazas", "3.º Juego de cubiertos completo"],
+  w12: ["1.º Hervidor eléctrico de acero", "2.º Tostadora eléctrica", "3.º Licuadora para jugos y batidos"],
+  w13: ["1.º Olla grande y mediana", "2.º Sartén antiadherente", "3.º Fuente para horno y colador"],
+  w15: ["1.º Set de colgadores antideslizantes", "2.º Cesto de ropa con tapa", "3.º Cajas organizadoras"],
+  w17: ["1.º Par de almohadas ergonómicas", "2.º Juego de sábanas de algodón", "3.º Juego de sábanas de recambio"],
+  w20: ["1.º Pala y rastrillo de mano", "2.º Tijera de podar", "3.º Guantes de trabajo y pulverizador"],
+  w21: ["1.º Manguera flexible", "2.º Pistola de riego regulable", "3.º Regadera y conectores"],
+  w22: ["1.º Set de maceteros", "2.º Tierra de hoja y compost", "3.º Plantas de exterior y semillas"],
+  w24: ["1.º Portalápices y libretas", "2.º Bandeja organizadora", "3.º Organizador de cables"],
+  w26: ["1.º Soporte elevador para notebook", "2.º Pad mouse ergonómico", "3.º Regleta con protección"]
+};
 
-    const WISH_VARIANTS = {
-      w2: new Array("1.º Para platos", "2.º Para ollas quemadas", "3.º Para vasos delicados"),
-      w3: new Array("1.º Imanes de refri", "2.º Juego de cubiertos", "3.º Set de tuppers herméticos"),
-      w4: new Array("1.º Tazas XXL de café", "2.º Vasos para jugo", "3.º Vasos altos para visitas"),
-      w5: new Array("1.º Gaveta de frutas", "2.º Bandeja de lácteos", "3.º Contenedor de snacks"),
-      w6: new Array("1.º Sartén de los huevos estrellados", "2.º Sartén para sellar carnes", "3.º Sartén para las verduras"),
-      w7: new Array("1.º Olla sopera grande", "2.º Olla mediana arrocera", "3.º Cacerola para salsas"),
-      w8: new Array("1.º Hervidor eléctrico rápido", "2.º Termo gigante", "3.º Set de individuales elegantes"),
-      w9: new Array("1.º Condimentos básicos", "2.º Hierbas aromáticas", "3.º Picantes secretos"),
-      w10: new Array("1.º Tomo I: Almuerzos sin humo", "2.º Tomo II: Postres comestibles"),
-      w12: new Array("1.º Aroma vainilla", "2.º Aroma bosque", "3.º Aroma café recién hecho"),
-      w13: new Array("1.º Moldes de hielo gigantes", "2.º Posavasos anti-manchas", "3.º Colgadores reforzados"),
-      w14: new Array("1.º Ropa blanca", "2.º Ropa de color", "3.º Prendas delicadas"),
-      w15: new Array("1.º Localizador de llaves", "2.º Canasto organizador", "3.º Lámpara de emergencia"),
-      w16: new Array("1.º Para la sala", "2.º Para el balcón", "3.º Para el escritorio"),
-      w17: new Array("1.º Tomo I: Nivel Principiante", "2.º Tomo II: Vive Feliz (Nivel Máster)"),
-       w18: new Array("1.º Tabla de picar gigante", "2.º Copas de vino", "3.º Balanza de cocina"),
-  w20: new Array("1.º Juego para ella", "2.º Juego para él", "3.º Juego para playa y piscina"),
-  w21: new Array("1.º Sábanas de algodón fresco", "2.º Sábanas de invierno", "3.º Almohadas nube"),
-  w22: new Array("1.º Cafetera espresso / filtro", "2.º Molinillo de café", "3.º Pack tazas y café gourmet"),
-  w23: new Array("1.º Arrocera eléctrica", "2.º Vaporera de verduras", "3.º Olla multiuso"),
-  w24: new Array("1.º Plancha a vapor vertical", "2.º Tabla compacta", "3.º Quitapelusas eléctrico"),
-  w25: new Array("1.º Freidora de aire digital", "2.º Moldes de silicona", "3.º Pinzas y accesorios")
+const WISH_VARIANTS_PT = {
+  w3: ["1.º Toalhas de banho", "2.º Toalhas de mão", "3.º Toalhas de rosto e visitas"],
+  w4: ["1.º Papel higiênico e suportes", "2.º Sabonetes e shampoo", "3.º Desinfetantes e aromatizadores"],
+  w5: ["1.º Vassoura e pá com borracha", "2.º Mop giratório", "3.º Balde espremedor e panos"],
+  w6: ["1.º Varal dobrável de alumínio", "2.º Ferro a vapor", "3.º Pregadores e cesto de roupa"],
+  w7: ["1.º Caixa de ferramentas básica", "2.º Kit de primeiros socorros", "3.º Extensão elétrica e lanterna"],
+  w9: ["1.º Potes herméticos", "2.º Potes organizadores", "3.º Organizador de geladeira"],
+  w10: ["1.º Jogo de facas de cozinha", "2.º Tábua de corte reforçada", "3.º Espátulas, concha e descascador"],
+  w11: ["1.º Jogo de pratos (fundos e rasos)", "2.º Copos e xícaras", "3.º Faqueiro completo"],
+  w12: ["1.º Chaleira elétrica de inox", "2.º Torradeira elétrica", "3.º Liquidificador para sucos e vitaminas"],
+  w13: ["1.º Panela grande e média", "2.º Frigideira antiaderente", "3.º Assadeira e escorredor"],
+  w15: ["1.º Kit de cabides antiderrapantes", "2.º Cesto de roupa com tampa", "3.º Caixas organizadoras"],
+  w17: ["1.º Par de travesseiros ergonômicos", "2.º Jogo de lençóis de algodão", "3.º Jogo de lençóis reserva"],
+  w20: ["1.º Pá e rastelo de mão", "2.º Tesoura de poda", "3.º Luvas de trabalho e borrifador"],
+  w21: ["1.º Mangueira flexível", "2.º Esguicho regulável", "3.º Regador e conectores"],
+  w22: ["1.º Conjunto de vasos", "2.º Terra vegetal e adubo", "3.º Plantas de jardim e sementes"],
+  w24: ["1.º Porta-canetas e cadernos", "2.º Bandeja organizadora", "3.º Organizador de cabos"],
+  w26: ["1.º Suporte elevador para notebook", "2.º Mousepad ergonômico", "3.º Filtro de linha com proteção"]
 };
-        const WISH_VARIANTS_PT = {
-  w2: ["1.º Para pratos", "2.º Para panelas queimadas", "3.º Para copos delicados"],
-  w3: ["1.º Ímãs de geladeira", "2.º Jogo de talheres", "3.º Kit de potes herméticos"],
-  w4: ["1.º Canecas XXL de café", "2.º Copos para suco", "3.º Copos altos para visitas"],
-  w5: ["1.º Gaveta de frutas", "2.º Bandeja de laticínios", "3.º Pote de snacks"],
-  w6: ["1.º Frigideira dos ovos", "2.º Frigideira para carnes", "3.º Frigideira para legumes"],
-  w7: ["1.º Panela de sopa grande", "2.º Panela de arroz", "3.º Caçarola para molhos"],
-  w8: ["1.º Chaleira elétrica", "2.º Garrafa térmica", "3.º Jogo de americanos"],
-  w9: ["1.º Temperos básicos", "2.º Ervas aromáticas", "3.º Pimentas secretas"],
-  w10: ["1.º Vol. I: Almoços sem fumaça", "2.º Vol. II: Sobremesas"],
-  w12: ["1.º Aroma baunilha", "2.º Aroma bosque", "3.º Aroma café fresco"],
-  w13: ["1.º Formas de gelo", "2.º Porta-copos", "3.º Cabides reforçados"],
-  w14: ["1.º Roupas brancas", "2.º Roupas coloridas", "3.º Peças delicadas"],
-  w15: ["1.º Localizador de chaves", "2.º Cesto de roupas", "3.º Lanterna de emergência"],
-  w16: ["1.º Para a sala", "2.º Para a varanda", "3.º Para a escrivaninha"],
-  w17: ["1.º Vol. I: Iniciante", "2.º Vol. II: Nível Master"],
-  w18: ["1.º Tábua de frios gigante", "2.º Taças de vinho", "3.º Balança de cozinha"],
-  w20: ["1.º Jogo para ela", "2.º Jogo para ele", "3.º Jogo para praia e piscina"],
-  w21: ["1.º Lençóis de algodão fresco", "2.º Lençóis de inverno", "3.º Travesseiros nuvem"],
-  w22: ["1.º Cafeteira espresso / filtro", "2.º Moedor de café", "3.º Kit canecas e café gourmet"],
-  w23: ["1.º Panela elétrica de arroz", "2.º Cozi-vapore de legumes", "3.º Panela multiuso"],
-  w24: ["1.º Passadeira a vapor vertical", "2.º Tábua compacta", "3.º Papa-bolinhas elétrico"],
-  w25: ["1.º Air Fryer digital", "2.º Formas de silicone", "3.º Pegadores e acessórios"]
-};
+
+function getMaxUnits(id) {
+  if (id === "w1") return 999;
+  if (WISH_VARIANTS[id]) return WISH_VARIANTS[id].length;
+  return 1;
+}
 
     let wishesState = {};
     let activeWishId = null;
