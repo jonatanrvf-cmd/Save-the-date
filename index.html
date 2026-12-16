@@ -3369,35 +3369,59 @@ function formatMultiCurrency(bs) {
   return `${num.toLocaleString('es-CL')} Bs · $${usd} USD · $${clp} CLP · R$ ${brl}`;
 }
 
-let selectedVariantText = "";
+let selectedVariantsList = [];
 
-function selectWishVariant(btnEl, variantName, variantPrice) {
-  selectedVariantText = variantName;
-  if (typeof variantPrice === "number" && variantPrice > 0) {
-    activeWishPrice = variantPrice;
-  }
-
-  document.querySelectorAll(".variant-tab-btn").forEach(b => {
-    b.style.background = "rgba(255,255,255,0.8)";
-    b.style.color = "var(--texto-oscuro, #354f52)";
-    b.style.fontWeight = "500";
-  });
-  if (btnEl) {
-    btnEl.style.background = "var(--verde-salvia, #84a59d)";
-    btnEl.style.color = "#ffffff";
-    btnEl.style.fontWeight = "700";
-  }
-
+function updateSelectedVariantsUI() {
   const titleEl = document.getElementById("claim-selected-title");
-  if (titleEl && activeWishName) {
-    const info = wishesState[activeWishId] || { locked: false };
-    const prefix = info.locked ? "🔒 [DEPÓSITO CONFIRMADO] " : "";
-    titleEl.innerHTML = `${prefix}${activeWishName}${activeWishPrice > 0 ? `<br><span style="font-size:0.83rem; color:#5C6454; font-weight:600;">${formatMultiCurrency(activeWishPrice)}</span>` : ""}`;
-  }
+  if (!titleEl || !activeWishName) return;
+
+  const info = wishesState[activeWishId] || { locked: false };
+  const prefix = info.locked ? "🔒 [DEPÓSITO CONFIRMADO] " : "";
+  const currencyLine = activeWishPrice > 0
+    ? `<br><span style="font-size:0.83rem; color:#5C6454; font-weight:600;">${formatMultiCurrency(activeWishPrice)}</span>`
+    : "";
+  titleEl.innerHTML = `${prefix}${activeWishName}${currencyLine}`;
 
   if (typeof claimMode !== "undefined" && claimMode === "grupo" && typeof setClaimMode === "function") {
     setClaimMode("grupo");
   }
+}
+
+function toggleWishVariant(btnEl, variantName, variantPrice) {
+  const idx = selectedVariantsList.findIndex(v => v.name === variantName);
+
+  if (idx > -1) {
+    // Evita dejar 0 seleccionadas si hay más opciones elegidas
+    if (selectedVariantsList.length === 1) return;
+    selectedVariantsList.splice(idx, 1);
+    if (btnEl) {
+      btnEl.style.background = "rgba(255,255,255,0.85)";
+      btnEl.style.color = "var(--texto-oscuro, #354f52)";
+      btnEl.style.fontWeight = "500";
+      btnEl.dataset.selected = "false";
+    }
+  } else {
+    selectedVariantsList.push({ name: variantName, price: Number(variantPrice) || 0 });
+    if (btnEl) {
+      btnEl.style.background = "var(--verde-salvia, #84a59d)";
+      btnEl.style.color = "#ffffff";
+      btnEl.style.fontWeight = "700";
+      btnEl.dataset.selected = "true";
+    }
+  }
+
+  // Suma el precio de todas las opciones marcadas
+  activeWishPrice = selectedVariantsList.reduce((acc, item) => acc + item.price, 0);
+  updateSelectedVariantsUI();
+}
+
+function selectAllWishVariants() {
+  const buttons = document.querySelectorAll(".variant-tab-btn:not(:disabled)");
+  buttons.forEach(btn => {
+    if (btn.dataset.selected !== "true") {
+      btn.click();
+    }
+  });
 }
 
 function openClaimPanel(id, name, price) {
@@ -3420,11 +3444,9 @@ function openClaimPanel(id, name, price) {
     : name;
   activeWishName = displayTitle;
   activeWishPrice = Number(price) || 0;
-  selectedVariantText = "";
+  selectedVariantsList = [];
 
-  const prefix = info.locked ? "🔒 [DEPÓSITO CONFIRMADO] " : "";
-  document.getElementById("claim-selected-title").innerHTML =
-    `${prefix}${displayTitle}${activeWishPrice > 0 ? `<br><span style="font-size:0.83rem; color:#5C6454; font-weight:600;">${formatMultiCurrency(activeWishPrice)}</span>` : ""}`;
+  updateSelectedVariantsUI();
 
   const guestInput = document.getElementById("claim-guest-name");
   if (guestInput) {
@@ -3481,8 +3503,25 @@ function openClaimPanel(id, name, price) {
 
     if (variantsList && variantsList.length > 0 && !isFullOrLocked) {
       optionsTabsEl.style.display = "flex";
-      const chooseTitle = isPt ? "Escolha qual opção deseja presentear:" : "Elige qué opción deseas regalar:";
-      optionsTabsEl.innerHTML = `<div style="width:100%; font-size:0.75rem; font-weight:700; color:#5C6454; margin-bottom:0.15rem;">${chooseTitle}</div>`;
+      const chooseTitle = isPt
+        ? "Escolha 1, 2 ou todas as opções do kit:"
+        : "Elige 1, 2 o todas las opciones del set:";
+
+      const availableCount = variantsList.filter((optText, idx) => {
+        const cleanOpt = optText.replace(/^\d+\.º\s*/, "");
+        const cleanEsOpt = (esVariants[idx] || "").replace(/^\d+\.º\s*/, "");
+        return !namesArr.some(n => n.includes(cleanOpt) || (cleanEsOpt && n.includes(cleanEsOpt)));
+      }).length;
+
+      const selectAllBtnHtml = availableCount > 1
+        ? `<button type="button" onclick="selectAllWishVariants()" style="background:#e9f5db; color:#2d6a4f; border:1px solid #84a59d; border-radius:8px; padding:0.25rem 0.6rem; font-size:0.72rem; font-weight:700; cursor:pointer;">🎁 ${isPt ? "Asegurar kit completo" : "Asegurar set completo"} (${price} Bs)</button>`
+        : "";
+
+      optionsTabsEl.innerHTML = `
+        <div style="width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.25rem;">
+          <span style="font-size:0.75rem; font-weight:700; color:#5C6454;">${chooseTitle}</span>
+          ${selectAllBtnHtml}
+        </div>`;
 
       variantsList.forEach((optText, idx) => {
         const cleanOpt = optText.replace(/^\d+\.º\s*/, "");
@@ -3493,16 +3532,17 @@ function openClaimPanel(id, name, price) {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "variant-tab-btn";
+        btn.dataset.selected = "false";
         btn.textContent = isTaken
           ? `✓ ${optText} (Reservado)`
           : `${optText} (${optPrice} Bs)`;
         btn.disabled = isTaken;
-        btn.style.cssText = `flex:1 1 auto; min-width:120px; padding:0.42rem 0.65rem; border-radius:10px; border:1px solid var(--verde-salvia, #84a59d); font-size:0.76rem; cursor:${isTaken ? "not-allowed" : "pointer"}; opacity:${isTaken ? "0.5" : "1"}; background:rgba(255,255,255,0.8); color:var(--texto-oscuro, #354f52); transition:all 0.2s;`;
+        btn.style.cssText = `flex:1 1 auto; min-width:120px; padding:0.42rem 0.65rem; border-radius:10px; border:1px solid var(--verde-salvia, #84a59d); font-size:0.76rem; cursor:${isTaken ? "not-allowed" : "pointer"}; opacity:${isTaken ? "0.5" : "1"}; background:rgba(255,255,255,0.85); color:var(--texto-oscuro, #354f52); transition:all 0.2s;`;
 
         if (!isTaken) {
-          btn.onclick = () => selectWishVariant(btn, cleanOpt, optPrice);
-          if (!selectedVariantText) {
-            selectWishVariant(btn, cleanOpt, optPrice);
+          btn.onclick = () => toggleWishVariant(btn, cleanOpt, optPrice);
+          if (selectedVariantsList.length === 0) {
+            toggleWishVariant(btn, cleanOpt, optPrice);
           }
         }
         optionsTabsEl.appendChild(btn);
@@ -3593,32 +3633,48 @@ async function saveWishClaim() {
     closeClaimPanel();
     return;
   }
-
   const savedWishId = activeWishId;
   const savedWishName = activeWishName;
-  const chosenOption = selectedVariantText ? ` · ${selectedVariantText}` : "";
+  const variantNames = selectedVariantsList.map(v => v.name);
+  const combinedVariants = variantNames.join(" + ");
+  const chosenOption = combinedVariants ? ` · ${combinedVariants}` : "";
 
   let contributionType = "";
-  let labelToSave = guestName;
 
   if (savedWishId === "w1") {
     contributionType = isPt ? "contribuição livre para detalhes do lar" : "aporte libre para detalles del hogar";
+    current.names.push(guestName);
+  } else if (variantNames.length > 0) {
+    const groupSuffix = (claimMode === "grupo")
+      ? (isPt
+          ? `em grupo de ${Math.max(2, parseInt(document.getElementById("claim-split-people").value, 10) || 2)}`
+          : `en grupo de ${Math.max(2, parseInt(document.getElementById("claim-split-people").value, 10) || 2)}`)
+      : "";
+
+    variantNames.forEach(vName => {
+      const entryLabel = groupSuffix
+        ? `${guestName} (${groupSuffix} · ${vName})`
+        : `${guestName} (${vName})`;
+      current.names.push(entryLabel);
+    });
+
+    contributionType = (claimMode === "grupo")
+      ? (isPt ? `apoio em grupo${chosenOption}` : `aporte grupal${chosenOption}`)
+      : (isPt ? `apoio individual${chosenOption}` : `aporte individual${chosenOption}`);
   } else if (claimMode === "grupo") {
     const people = Math.max(2, parseInt(document.getElementById("claim-split-people").value, 10) || 2);
-    labelToSave = isPt
-      ? `${guestName} (em grupo de ${people}${chosenOption})`
-      : `${guestName} (en grupo de ${people}${chosenOption})`;
-        contributionType = isPt
-      ? `apoio em grupo entre ${people} pessoas${chosenOption}`
-      : `aporte grupal entre ${people} personas${chosenOption}`;
-  } else {
-    labelToSave = selectedVariantText ? `${guestName} (${selectedVariantText})` : guestName;
+    const labelToSave = isPt
+      ? `${guestName} (em grupo de ${people})`
+      : `${guestName} (en grupo de ${people})`;
     contributionType = isPt
-      ? `apoio individual${chosenOption}`
-      : `aporte individual${chosenOption}`;
+      ? `apoio em grupo entre ${people} pessoas`
+      : `aporte grupal entre ${people} personas`;
+    current.names.push(labelToSave);
+  } else {
+    contributionType = isPt ? "apoio individual" : "aporte individual";
+    current.names.push(guestName);
   }
 
-  current.names.push(labelToSave);
   wishesState[savedWishId] = current;
 
   renderWishBadges();
