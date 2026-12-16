@@ -6505,25 +6505,30 @@ setInterval(() => {
                 </p>
             </div>
 
-                       <div style="background: rgba(0,0,0,0.03); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);">
-                <label for="rsvp-ninos" style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #333;"
-                       data-es="¿Asistirás con niños? (Tendremos guardería):"
-                       data-pt="Você irá com crianças? (Teremos recreação/babá):">
-                    ¿Asistirás con niños? (Tendremos guardería):
+                                   <div style="background: rgba(0,0,0,0.03); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);">
+                <p style="font-size: 13px; margin: 0 0 8px 0; color: #555; line-height: 1.4;"
+                   data-es="<strong>Nota sobre niños:</strong> Nuestros cupos infantiles ya están reservados. Si por alguna emergencia necesitas consultar por disponibilidad para un niño, márcalo abajo:"
+                   data-pt="<strong>Nota sobre crianças:</strong> Nossas vagas infantis já estão reservadas. Se por alguma emergência precisar consultar disponibilidade para uma criança, marque abaixo:">
+                   <strong>Nota sobre niños:</strong> Nuestros cupos infantiles ya están reservados. Si por alguna emergencia necesitas consultar por disponibilidad para un niño, márcalo abajo:
+                </p>
+
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; color: #555; cursor: pointer;">
+                    <input type="checkbox" id="check-emergencia-ninos" onchange="document.getElementById('rsvp-ninos').value = this.checked ? '1' : '0'; document.getElementById('rsvp-ninos-detalle').style.display = this.checked ? 'block' : 'none'; if(!this.checked) document.getElementById('rsvp-ninos-detalle').value = '';">
+                    <span data-es="Consultar disponibilidad por caso de emergencia"
+                          data-pt="Consultar disponibilidade por caso de emergência">
+                          Consultar disponibilidad por caso de emergencia
+                    </span>
                 </label>
-                <select id="rsvp-ninos" class="select-after" style="width: 100%; margin-bottom: 6px;">
-                    <option value="0" data-es="No asisto con niños" data-pt="Não vou com crianças">No asisto con niños</option>
-                    <option value="1" data-es="Sí, 1 niño/a" data-pt="Sim, 1 criança">Sí, 1 niño/a</option>
-                    <option value="2" data-es="Sí, 2 niños/as" data-pt="Sim, 2 crianças">Sí, 2 niños/as</option>
-                    <option value="3" data-es="Sí, 3 o más niños/as" data-pt="Sim, 3 ou mais crianças">Sí, 3 o más niños/as</option>
-                </select>
-                <input type="text" 
-                       id="rsvp-ninos-detalle" 
-                       class="input-after" 
-                       style="width: 100%;"
-                       placeholder="Edades y si usarán guardería (ej. 4 años, sí usa guardería)" 
-                       data-placeholder-es="Edades y si usarán guardería (ej. 4 años, sí usa guardería)" 
-                       data-placeholder-pt="Idades e se usarão recreação (ex. 4 anos, sim)">
+
+                <input type="hidden" id="rsvp-ninos" value="0">
+
+                <input type="text"
+                       id="rsvp-ninos-detalle"
+                       class="input-after"
+                       style="width: 100%; display: none; margin-top: 8px;"
+                       placeholder="Indícanos la edad del niño y el motivo de emergencia..."
+                       data-placeholder-es="Indícanos la edad del niño y el motivo de emergencia..."
+                       data-placeholder-pt="Informe a idade da criança e o motivo de emergência...">
             </div>
 
             <input type="text" 
