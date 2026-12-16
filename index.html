@@ -3340,10 +3340,43 @@ window.addEventListener("load", () => {
   }
 });
       
+const WISH_VARIANT_PRICES = {
+  w3: new Array(110, 70, 60),    // Total 240 Bs (Toallas)
+  w4: new Array(95, 100, 90),    // Total 285 Bs (Aseo inicial)
+  w5: new Array(85, 130, 90),    // Total 305 Bs (Limpieza pisos)
+  w6: new Array(180, 165, 70),   // Total 415 Bs (Lavandería)
+  w7: new Array(220, 150, 110),  // Total 480 Bs (Herramientas, botiquín, alargador)
+  w9: new Array(90, 85, 85),     // Total 260 Bs (Orden y almacenaje)
+  w10: new Array(135, 85, 85),   // Total 305 Bs (Utensilios y corte)
+  w11: new Array(195, 110, 130), // Total 435 Bs (Vajilla y cubiertos)
+  w12: new Array(160, 140, 180), // Total 480 Bs (Desayuno rápido)
+  w13: new Array(310, 190, 130), // Total 630 Bs (Batería de cocina)
+  w15: new Array(95, 115, 95),   // Total 305 Bs (Organización ropa)
+  w17: new Array(145, 210, 210), // Total 565 Bs (Almohadas y sábanas)
+  w20: new Array(90, 80, 70),    // Total 240 Bs (Jardinería)
+  w21: new Array(145, 85, 75),   // Total 305 Bs (Set de riego)
+  w22: new Array(150, 100, 120), // Total 370 Bs (Maceteros y plantas)
+  w24: new Array(65, 75, 55),    // Total 195 Bs (Organización escritorio)
+  w26: new Array(130, 75, 100)   // Total 305 Bs (Accesorios ergonómicos)
+};
+
+function formatMultiCurrency(bs) {
+  const num = Number(bs) || 0;
+  if (num <= 0) return "";
+  const usd = (num / 12).toFixed(2).replace('.', ',');
+  const clp = Math.round((num / 10) * 1150).toLocaleString('es-CL');
+  const brl = (num / 1.95).toFixed(2).replace('.', ',');
+  return `${num.toLocaleString('es-CL')} Bs · $${usd} USD · $${clp} CLP · R$ ${brl}`;
+}
+
 let selectedVariantText = "";
 
-function selectWishVariant(btnEl, variantName) {
+function selectWishVariant(btnEl, variantName, variantPrice) {
   selectedVariantText = variantName;
+  if (typeof variantPrice === "number" && variantPrice > 0) {
+    activeWishPrice = variantPrice;
+  }
+
   document.querySelectorAll(".variant-tab-btn").forEach(b => {
     b.style.background = "rgba(255,255,255,0.8)";
     b.style.color = "var(--texto-oscuro, #354f52)";
@@ -3354,7 +3387,19 @@ function selectWishVariant(btnEl, variantName) {
     btnEl.style.color = "#ffffff";
     btnEl.style.fontWeight = "700";
   }
+
+  const titleEl = document.getElementById("claim-selected-title");
+  if (titleEl && activeWishName) {
+    const info = wishesState[activeWishId] || { locked: false };
+    const prefix = info.locked ? "🔒 [DEPÓSITO CONFIRMADO] " : "";
+    titleEl.innerHTML = `${prefix}${activeWishName}${activeWishPrice > 0 ? `<br><span style="font-size:0.83rem; color:#5C6454; font-weight:600;">${formatMultiCurrency(activeWishPrice)}</span>` : ""}`;
+  }
+
+  if (typeof claimMode !== "undefined" && claimMode === "grupo" && typeof setClaimMode === "function") {
+    setClaimMode("grupo");
+  }
 }
+
 function openClaimPanel(id, name, price) {
   const isPt = (window.currentLang === 'pt');
   const maxUnits = getMaxUnits(id);
@@ -3370,7 +3415,6 @@ function openClaimPanel(id, name, price) {
   }
 
   activeWishId = id;
-  // Toma el nombre traducido si está en portugués
   const displayTitle = (isPt && WISHES_PT[id] && WISHES_PT[id].title)
     ? WISHES_PT[id].title.replace(/^[^\w\s"]+\s*/, "")
     : name;
@@ -3378,10 +3422,10 @@ function openClaimPanel(id, name, price) {
   activeWishPrice = Number(price) || 0;
   selectedVariantText = "";
 
-  document.getElementById("claim-selected-title").textContent =
-    (info.locked ? "🔒 [DEPÓSITO CONFIRMADO] " : "") + displayTitle + (activeWishPrice > 0 ? ` (${activeWishPrice} Bs)` : "");
+  const prefix = info.locked ? "🔒 [DEPÓSITO CONFIRMADO] " : "";
+  document.getElementById("claim-selected-title").innerHTML =
+    `${prefix}${displayTitle}${activeWishPrice > 0 ? `<br><span style="font-size:0.83rem; color:#5C6454; font-weight:600;">${formatMultiCurrency(activeWishPrice)}</span>` : ""}`;
 
-  // Asegura que el placeholder del nombre cambie según el idioma activo
   const guestInput = document.getElementById("claim-guest-name");
   if (guestInput) {
     guestInput.placeholder = isPt ? "Seu nome (ex: Carlos Silva)" : "Tu nombre (ej: Carlos Pérez)";
@@ -3393,7 +3437,6 @@ function openClaimPanel(id, name, price) {
   const splitBoxEl = document.getElementById("claim-split-box");
   const retractListEl = document.getElementById("claim-retract-list");
 
-  // Mostrar lista de reservas actuales
   if (retractListEl) {
     if (namesArr.length > 0) {
       retractListEl.style.display = "block";
@@ -3431,10 +3474,10 @@ function openClaimPanel(id, name, price) {
 
   const isFullOrLocked = (id !== "w1" && (given >= maxUnits || info.locked));
 
-  // Renderizar pestañas de opciones en el idioma activo
   if (optionsTabsEl) {
     const variantsList = (isPt && WISH_VARIANTS_PT[id]) ? WISH_VARIANTS_PT[id] : WISH_VARIANTS[id];
     const esVariants = WISH_VARIANTS[id] || [];
+    const variantPrices = WISH_VARIANT_PRICES[id] || [];
 
     if (variantsList && variantsList.length > 0 && !isFullOrLocked) {
       optionsTabsEl.style.display = "flex";
@@ -3444,19 +3487,22 @@ function openClaimPanel(id, name, price) {
       variantsList.forEach((optText, idx) => {
         const cleanOpt = optText.replace(/^\d+\.º\s*/, "");
         const cleanEsOpt = (esVariants[idx] || "").replace(/^\d+\.º\s*/, "");
+        const optPrice = variantPrices[idx] || activeWishPrice;
         const isTaken = namesArr.some(n => n.includes(cleanOpt) || (cleanEsOpt && n.includes(cleanEsOpt)));
 
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "variant-tab-btn";
-        btn.textContent = isTaken ? `✓ ${optText} (Reservado)` : optText;
+        btn.textContent = isTaken
+          ? `✓ ${optText} (Reservado)`
+          : `${optText} (${optPrice} Bs)`;
         btn.disabled = isTaken;
         btn.style.cssText = `flex:1 1 auto; min-width:120px; padding:0.42rem 0.65rem; border-radius:10px; border:1px solid var(--verde-salvia, #84a59d); font-size:0.76rem; cursor:${isTaken ? "not-allowed" : "pointer"}; opacity:${isTaken ? "0.5" : "1"}; background:rgba(255,255,255,0.8); color:var(--texto-oscuro, #354f52); transition:all 0.2s;`;
 
         if (!isTaken) {
-          btn.onclick = () => selectWishVariant(btn, cleanOpt);
+          btn.onclick = () => selectWishVariant(btn, cleanOpt, optPrice);
           if (!selectedVariantText) {
-            selectWishVariant(btn, cleanOpt);
+            selectWishVariant(btn, cleanOpt, optPrice);
           }
         }
         optionsTabsEl.appendChild(btn);
@@ -3651,32 +3697,27 @@ async function toggleDepositLock(id, lockState) {
     setInterval(loadWishesFromDB, 15000);
 
     // Convierte automáticamente cualquier precio en "Bs" a USD, CLP y BRL en una sola línea
-    function convertirMonedasEnLista() {
-      const precios = document.querySelectorAll('.wish-item');
+   function convertirMonedasEnLista() {
+  const precios = document.querySelectorAll('.wish-price');
 
-      precios.forEach(item => {
-        if (item.dataset.monedasConvertidas === "true") return;
+  precios.forEach(el => {
+    if (el.dataset.monedasConvertidas === "true") return;
 
-        const elementosTexto = item.querySelectorAll('div, span, p');
-        elementosTexto.forEach(el => {
-          if (el.children.length === 0 && /\b\d+(?:[.,]\d+)?\s*Bs\b/i.test(el.textContent)) {
-            const match = el.textContent.match(/(\d+(?:[.,]\d+)?)\s*Bs/i);
-            if (match) {
-              const bs = parseFloat(match[1].replace(',', '.'));
-              
-              // Tasas definidas: 1 USD = 12 Bs | 10 Bs = 1150 CLP | 1 BRL = 1.95 Bs
-              const usd = (bs / 12).toFixed(2).replace('.', ',');
-              const clp = Math.round((bs / 10) * 1150).toLocaleString('es-CL');
-              const brl = (bs / 1.95).toFixed(2).replace('.', ',');
+    const match = el.textContent.trim().match(/^([\d.]+)\s*Bs$/i);
+    if (match) {
+      const bs = parseFloat(match[1].replace(/\./g, ''));
+      if (!isNaN(bs) && bs > 0) {
+        const usd = (bs / 12).toFixed(2).replace('.', ',');
+        const clp = Math.round((bs / 10) * 1150).toLocaleString('es-CL');
+        const brl = (bs / 1.95).toFixed(2).replace('.', ',');
 
-              // Todo en la misma línea
-              el.innerHTML = `${bs} Bs <span style="font-size:0.85rem; color:#6b705c; font-weight:500;">· $${usd} USD · $${clp} CLP · R$ ${brl}</span>`;
-              item.dataset.monedasConvertidas = "true";
-            }
-          }
-        });
-      });
+        el.innerHTML = `${bs.toLocaleString('es-CL')} Bs <span style="font-size:0.82rem; color:#6b705c; font-weight:500;">· $${usd} USD · $${clp} CLP · R$ ${brl}</span>`;
+        el.dataset.monedasConvertidas = "true";
+      }
+    }
+  });
 }
+
       function filterWishCategory(event, groupId) {
   const groups = document.querySelectorAll('.wish-group');
   const buttons = document.querySelectorAll('.wish-tab-btn');
