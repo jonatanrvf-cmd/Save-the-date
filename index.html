@@ -2046,17 +2046,24 @@ Solo la boda es aquí 🇧🇴, después nos iremos de Luna de Miel a Santiago �
   <div class="programa-imagen-wrapper">
     
     <!-- Imagen centrada con el botón "Confirma aquí" superpuesto -->
-    <div class="hoja-img-container">
-      <img id="img-programa-hoja" src="programa-hoja.jpg" alt="Programa de la boda" class="img-programa-hoja">
+   <div class="hoja-img-container">
+  <img id="img-programa-hoja"
+       src="programa-hoja-es.png"
+       data-src-es="programa-hoja-es.png"
+       data-src-pt="programa-hoja-pt.png"
+       alt="Programa de la boda"
+       class="img-programa-hoja">
 
-      
-      <button type="button" 
-              id="btn-toggle-after" 
-              class="btn-overlay-after" 
-              onclick="abrirModalAfter()"
-              aria-label="Confirma aquí">
-      </button>
-    </div>
+  <button type="button"
+          id="btn-toggle-after"
+          class="btn-overlay-after"
+          onclick="abrirModalAfter()"
+          data-es="✨ Anótate al After"
+          data-pt="✨ Inscreva-se no After"
+          aria-label="Confirma aquí">
+    ✨ Anótate al After
+  </button>
+</div>
 
   </div>
 
@@ -5658,10 +5665,10 @@ setInterval(() => {
 
 .btn-overlay-after {
   position: absolute;
-  bottom: 12.6%;
-  left: 60.8%;
-  width: 12.2%;
-  height: 2.3%;
+  bottom: 12.5%;
+  left: 53.5%;
+  width: 36%;
+  height: 12.5%;
   background-color: rgba(255, 255, 255, 0.15);
   border: 2px solid #6b8e64;
   border-radius: 20px;
