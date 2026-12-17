@@ -2047,22 +2047,19 @@ Solo la boda es aquí 🇧🇴, después nos iremos de Luna de Miel a Santiago �
     
     <!-- Imagen centrada con el botón "Confirma aquí" superpuesto -->
    <div class="hoja-img-container">
-  <img id="img-programa-hoja"
-       src="programa-hoja-es.png"
-       data-src-es="programa-hoja-es.png"
-       data-src-pt="programa-hoja-pt.png"
-       alt="Programa de la boda"
-       class="img-programa-hoja">
+ <img id="img-programa-hoja"
+     src="Itinerario español 2.0.jpg"
+     data-src-es="Itinerario español 2.0.jpg"
+     data-src-pt="itinerario portugués 2.0.jpg"
+     alt="Programa de la boda"
+     class="img-programa-hoja">
 
-  <button type="button"
-          id="btn-toggle-after"
-          class="btn-overlay-after"
-          onclick="abrirModalAfter()"
-          data-es="✨ Anótate al After"
-          data-pt="✨ Inscreva-se no After"
-          aria-label="Confirma aquí">
-    ✨ Anótate al After
-  </button>
+<button type="button"
+        id="btn-toggle-after"
+        class="btn-overlay-after"
+        onclick="abrirModalAfter()"
+        aria-label="Confirma aquí">
+</button>
 </div>
 
   </div>
@@ -2962,29 +2959,17 @@ const WISHES_PT = {
     if (titleEl) titleEl.textContent = isPt ? cat.ptTitle : cat.esTitle;
     if (subEl) subEl.textContent = isPt ? cat.ptSub : cat.esSub;
   });
-  const imgPrograma = document.getElementById("img-programa-hoja");
-  if (imgPrograma) {
-    imgPrograma.src = isPt ? "programa-hoja-pt.png" : "programa-hoja.jpg";
-    imgPrograma.alt = isPt ? "Programa do casamento" : "Programa de la boda";
-  }
+ const imgPrograma = document.getElementById("img-programa-hoja");
+if (imgPrograma) {
+  imgPrograma.src = isPt ? "itinerario portugués 2.0.jpg" : "Itinerario español 2.0.jpg";
+  imgPrograma.alt = isPt ? "Programa do casamento" : "Programa de la boda";
+}
 
-  const btnAfter = document.getElementById("btn-toggle-after");
-  if (btnAfter) {
-    btnAfter.setAttribute("aria-label", isPt ? "Confirme aqui" : "Confirma aquí");
-    btnAfter.textContent = isPt ? "Confirme aqui" : "";
-    if (isPt) {
-      btnAfter.style.background = "#95a58d";
-      btnAfter.style.color = "#ffffff";
-      btnAfter.style.fontSize = "0.72rem";
-      btnAfter.style.fontWeight = "600";
-      btnAfter.style.borderRadius = "999px";
-    } else {
-      btnAfter.style.background = "";
-      btnAfter.style.color = "";
-      btnAfter.style.fontSize = "";
-      btnAfter.style.fontWeight = "";
-    }
-  }
+const btnAfter = document.getElementById("btn-toggle-after");
+if (btnAfter) {
+  btnAfter.setAttribute("aria-label", isPt ? "Confirme aqui" : "Confirma aquí");
+  btnAfter.textContent = "";
+}
 
   // Traduce también el placeholder de "Tu nombre" al cambiar de idioma
   const nameBox = document.getElementById('claim-guest-name');
