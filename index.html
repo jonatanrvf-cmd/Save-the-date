@@ -1468,7 +1468,7 @@ body.admin-mode .wish-item {
       </div>
 
       <div class="dress-code" id="dc-text">
-        ✦ Dress Code: <strong>Cocktail</strong> ✦
+        ✦ Dress Code: <strong>GARDEN PARTY COCKTAIL</strong> ✦
       </div>
 
       <div class="actions">
@@ -2590,7 +2590,7 @@ function openTab(tabId, btn) {
         quote: "“Fronteras, distancias y caminos diferentes nos llevaron hasta este momento. Porque algunas historias simplemente estaban destinadas a encontrarse.”",
         lblDays: "Días",
         date: "09 de enero, 2027", location: "Cochabamba - Bolivia",
-        dc: "✦ Dress Code: <strong>Cocktail</strong> ✦",
+        dc: "✦ Dress Code: <strong>GARDEN PARTY COCKTAIL</strong> ✦",
         btn: "Próximamente...", map: "📍 Ubicación del evento",
         hDeseos: "🎁 Lista de deseos",
         d1: "Vuestra presencia en Cochabamba es nuestro mejor regalo. Si además desean tener un detalle con nosotros para esta nueva etapa, pronto compartiremos aquí nuestras opciones.",
@@ -2637,7 +2637,7 @@ updateBtn: "Recargar",
         quote: "“Fronteiras, distâncias e caminhos diferentes nos trouxeram até este momento. Porque algumas histórias simplesmente estavam destinadas a se encontrar.”",
         lblDays: "Dias",
         date: "09 de janeiro, 2027", location: "Cochabamba - Bolívia",
-        dc: "✦ Dress Code: <strong>Cocktail</strong> ✦",
+        dc: "✦ Dress Code: <strong>GARDEN PARTY COCKTAIL</strong> ✦",
         btn: "Em breve...", map: "📍 Local do evento",
         hDeseos: "🎁 Lista de desejos",
         d1: "A presença de vocês em Cochabamba é o nosso maior presente. Se desejarem nos presentear nesta nova etapa, em breve compartilharemos nossas opções aqui.",
@@ -4565,8 +4565,8 @@ function iniciarFestejo() {
 function abrirDressCode() {
     const esPortugues = document.documentElement.lang === "pt" || document.body.innerText.includes("Lista de desejos");
   document.getElementById("dc-titulo").textContent = esPortugues
-    ? "✦ Guia Dress Code: Passeio Completo / Cocktail ✦"
-    : "✦ Guía Dress Code: Cocktail ✦";
+    ? "✦ Guia Dress Code: GARDEN PARTY COCKTAIL ✦"
+    : "✦ Guía Dress Code: GARDEN PARTY COCKTAIL ✦";
   document.getElementById("dc-mujeres-t").textContent = esPortugues ? "👗 Mulheres" : "👗 Mujeres";
     document.getElementById("dc-mujeres-d").innerHTML = esPortugues
     ? "Propõem-se vestidos leves e fluidos, longos ou midi, que permitam brincar com cores, estampas e texturas; o tailleur e o macacão (jumpsuit) também são ótimas opções. Recomendam-se flats para o terreno irregular, mas saltos com plataforma de ampla superfície de apoio são excelentes para quem prefere sapatos altos."
@@ -4587,7 +4587,7 @@ function cerrarDressCode() {
   document.getElementById("modal-dress-code").style.display = "none";
 }
 
-// Inserta el botón automáticamente debajo de "Dress Code: Cocktail"
+// Inserta el botón automáticamente debajo de "Dress Code: GARDEN PARTY COCKTAIL"
 window.addEventListener("DOMContentLoaded", () => {
   const elementos = document.querySelectorAll("p, div, span");
   for (const el of elementos) {
@@ -6365,7 +6365,7 @@ setInterval(() => {
 
 <div id="modal-dress-code" class="dress-modal-overlay" onclick="if(event.target===this) cerrarDressCode()">
   <div class="dress-modal-card">
-    <h3 id="dc-titulo">✦ Guía Dress Code: Cocktail ✦</h3>
+    <h3 id="dc-titulo">✦ Guía Dress Code: GARDEN PARTY COCKTAIL ✦</h3>
     <div class="dress-item">
       <strong id="dc-mujeres-t">👗 Mujeres</strong>
       <span id="dc-mujeres-d">Vestido midi, corto elegante, enterizo (jumpsuit) o conjunto de dos piezas. Tacón cómodo o plataformas. <em>(Evitar blanco, marfil o beige muy claro).</em></span>
