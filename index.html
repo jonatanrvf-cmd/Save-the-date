@@ -4674,78 +4674,78 @@ function cerrarModalAfter() {
     eliminarPresenciaFirebase();
   }
 }
-        // --- LISTA OFICIAL DE INVITADOS (EDITABLE) ---
+   // --- LISTA OFICIAL DE INVITADOS (EDITABLE) ---
 const LISTA_OFICIAL_INVITADOS = [
     // --- NOVIOS ---
-    { nombre: "Melissa Peres de Meneses", tieneAcompanante: false },
-    { nombre: "Jonatan Ricardo Vasquez Fica", tieneAcompanante: false },
+    { nombre: "Melissa Peres de Meneses", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Jonatan Ricardo Vasquez Fica", categoria: "adulto", tieneAcompanante: false },
 
     // --- FAMILIA Y AMIGOS NOVIO (JONATAN) ---
-    { nombre: "Silvia Karina Fica Rivera", tieneAcompanante: false },
-    { nombre: "Ricardo Dagoberto Vasquez Mendez", tieneAcompanante: false },
-    { nombre: "Javiera Emilia Vasquez Olmos", tieneAcompanante: false },
-  { nombre: "Isabella Pascal Guzman Jeldes", tieneAcompanante: false },
-    { nombre: "Karina Estrella Vasquez Fica", tieneAcompanante: false },
-  { nombre: "Gaia Ayalén Castillo Vásquez", tieneAcompanante: false },
-    { nombre: "Roberto Antonio Santander Gonzáles", tieneAcompanante: false },
-    { nombre: "Baithiare Magdalena Sarmiento Ayala", tieneAcompanante: false },
-    { nombre: "Ricardo Esteban Vasquez Fica", tieneAcompanante: false },
-    { nombre: "Julio Terrazas Claros", tieneAcompanante: false },
-    { nombre: "Ariel Nicolás Pérez Araya", tieneAcompanante: false },
-    { nombre: "Kevin axel Cantellano Navarrete", tieneAcompanante: false },
-    { nombre: "Jaime Andres Cardozo Caballero", tieneAcompanante: false },
-    { nombre: "Iris Lucero Alvarez Gonzales", tieneAcompanante: false },
-    { nombre: "alexandra pinochet conejeros", tieneAcompanante: false },
-  { nombre: "renán alejandro gonzález araos", tieneAcompanante: false },
-    { nombre: "Walter Rodriguez Araya", tieneAcompanante: true },
-    { nombre: "Livia de Oliveira", tieneAcompanante: true },
-    { nombre: "José Ignacio Varela Varela", tieneAcompanante: false },
-    { nombre: "Felipe Andres Torres Jara", tieneAcompanante: false },
-    { nombre: "Carlos Alberto Ale Tapia", tieneAcompanante: false },
-  { nombre: "Naomi Alondra Ovando Torrico", tieneAcompanante: false },
-    { nombre: "CAMILA ANTONIA NAKAGAWA VENEGAS", tieneAcompanante: true },
-  { nombre: "VÍCTOR HUGO WISNIEWSKI FERMINO DA SILVA", tieneAcompanante: true },
-    { nombre: "Cristian Andrés García Ingala", tieneAcompanante: true },
-    { nombre: "Juan Pablo Yuraszeck", tieneAcompanante: true },
-    { nombre: "Erwin Andre Bonilla Graña", tieneAcompanante: false },
-    { nombre: "Damariz Susana Lopez Garnica", tieneAcompanante: false },
-    { nombre: "javiera constanza venegas araya", tieneAcompanante: true },
-    { nombre: "Yeihko Paolo Yordanno Cabrera Henríquez", tieneAcompanante: true },
-    { nombre: "Alexander Ariel Chiang-Jiusan Cortés", tieneAcompanante: true },
-  { nombre: "Stephany Monserrat Poma Aica", tieneAcompanante: true },
-    { nombre: "Cristobal Ignacio Morales Rodriguez", tieneAcompanante: true },
-    { nombre: "I Kai Lam", tieneAcompanante: false },
+    { nombre: "Silvia Karina Fica Rivera", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Ricardo Dagoberto Vasquez Mendez", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Javiera Emilia Vasquez Olmos", categoria: "joven", tieneAcompanante: false },
+    { nombre: "Isabella Pascal Guzman Jeldes", categoria: "joven", tieneAcompanante: false },
+    { nombre: "Karina Estrella Vasquez Fica", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Gaia Ayalén Castillo Vásquez", categoria: "guarderia", tieneAcompanante: false },
+    { nombre: "Roberto Antonio Santander Gonzáles", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Baithiare Magdalena Sarmiento Ayala", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Ricardo Esteban Vasquez Fica", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Julio Terrazas Claros", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Ariel Nicolás Pérez Araya", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Kevin axel Cantellano Navarrete", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Jaime Andres Cardozo Caballero", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Iris Lucero Alvarez Gonzales", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "alexandra pinochet conejeros", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "renán alejandro gonzález araos", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Walter Rodriguez Araya", categoria: "adulto", tieneAcompanante: true },
+    { nombre: "Livia de Oliveira", categoria: "adulto", tieneAcompanante: true },
+    { nombre: "José Ignacio Varela Varela", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Felipe Andres Torres Jara", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Carlos Alberto Ale Tapia", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Naomi Alondra Ovando Torrico", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "CAMILA ANTONIA NAKAGAWA VENEGAS", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "VÍCTOR HUGO WISNIEWSKI FERMINO DA SILVA", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Cristian Andrés García Ingala", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Juan Pablo Yuraszeck", categoria: "adulto", tieneAcompanante: true },
+    { nombre: "Erwin Andre Bonilla Graña", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Damariz Susana Lopez Garnica", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "javiera constanza venegas araya", categoria: "adulto", tieneAcompanante: true },
+    { nombre: "Yeihko Paolo Yordanno Cabrera Henríquez", categoria: "adulto", tieneAcompanante: true },
+    { nombre: "Alexander Ariel Chiang-Jiusan Cortés", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Stephany Monserrat Poma Aica", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Cristobal Ignacio Morales Rodriguez", categoria: "adulto", tieneAcompanante: true },
+    { nombre: "I Kai Lam", categoria: "adulto", tieneAcompanante: false },
 
     // --- FAMILIA Y AMIGOS NOVIA (MELISSA) ---
-    { nombre: "Oscar Sérgio de Menezes Oliveira", tieneAcompanante: false },
-  { nombre: "Catarina Sérgio Brito", tieneAcompanante: false },
-    { nombre: "Antonia Jarlene Brito Silva", tieneAcompanante: false },
-    { nombre: "Cristieli Sérgio de Menzes Oliveira", tieneAcompanante: false },
-  { nombre: "Cecília Sérgio de Araújo", tieneAcompanante: false },
-  { nombre: "Pedro Isaac Sérgio de Araújo", tieneAcompanante: false },
-    { nombre: "Thiago Santos de Araújo", tieneAcompanante: false },
-    { nombre: "Nicole de Lima Menezes", tieneAcompanante: false },
-    { nombre: "Carina de Lima Menezes", tieneAcompanante: false },
-    { nombre: "Maria Elisa Brandão Menezes", tieneAcompanante: false },
-    { nombre: "Camila Peres de Meneses", tieneAcompanante: true },
-    { nombre: "Marifran Peres de Lima", tieneAcompanante: false },
-  { nombre: "Pedro Valentim Peres de Deus", tieneAcompanante: false },
-    { nombre: "Maria Margarida Peres de Lima", tieneAcompanante: false },
-    { nombre: "Alcinete Sá Jesus Araújo", tieneAcompanante: true },
-    { nombre: "Kativânia Silva Feitosa", tieneAcompanante: false },
-    { nombre: "Marissandra Peres de Lima Cardoso", tieneAcompanante: false },
-  { nombre: "Lorenzo Peres Cardoso", tieneAcompanante: false },
-    { nombre: "Hamilton Cardoso Junior", tieneAcompanante: false },
-    { nombre: "Daniel Bernardes Vasconcelos", tieneAcompanante: false },
-    { nombre: "Schawany Najara Machado Brito", tieneAcompanante: false },
-    { nombre: "Ricardo Camargo Zenteno", tieneAcompanante: false },
-    { nombre: "Paola Salinas Inglan", tieneAcompanante: false },
-    { nombre: "Hediguel Lucas Reis Alves Teixeira", tieneAcompanante: false },
-  { nombre: "Annie Murphy Reis de la Torre", tieneAcompanante: false },
-    { nombre: "Adriana Nicole de la Torre Liao", tieneAcompanante: false },
-    { nombre: "Nuria Gantier Badani", tieneAcompanante: true },
-    { nombre: "Miguel Gonzáles Prada", tieneAcompanante: false },
-    { nombre: "Nancy Piérola Valdez", tieneAcompanante: false }
+    { nombre: "Oscar Sérgio de Menezes Oliveira", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Catarina Sérgio Brito", categoria: "guarderia", tieneAcompanante: false },
+    { nombre: "Antonia Jarlene Brito Silva", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Cristieli Sérgio de Menzes Oliveira", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Cecília Sérgio de Araújo", categoria: "guarderia", tieneAcompanante: false },
+    { nombre: "Pedro Isaac Sérgio de Araújo", categoria: "guarderia", tieneAcompanante: false },
+    { nombre: "Thiago Santos de Araújo", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Nicole de Lima Menezes", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Carina de Lima Menezes", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Maria Elisa Brandão Menezes", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Camila Peres de Meneses", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Marifran Peres de Lima", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Pedro Valentim Peres de Deus", categoria: "guarderia", tieneAcompanante: false },
+    { nombre: "Maria Margarida Peres de Lima", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Alcinete Sá Jesus Araújo", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Kativânia Silva Feitosa", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Marissandra Peres de Lima Cardoso", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Lorenzo Peres Cardoso", categoria: "guarderia", tieneAcompanante: false },
+    { nombre: "Hamilton Cardoso Junior", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Daniel Bernardes Vasconcelos", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Schawany Najara Machado Brito", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Ricardo Camargo Zenteno", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Paola Salinas Inglan", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Hediguel Lucas Reis Alves Teixeira", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Annie Murphy Reis de la Torre", categoria: "guarderia", tieneAcompanante: false },
+    { nombre: "Adriana Nicole de la Torre Liao", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Nuria Gantier Badani", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Miguel Gonzáles Prada", categoria: "adulto", tieneAcompanante: false },
+    { nombre: "Nancy Piérola Valdez", categoria: "adulto", tieneAcompanante: false }
 ];
 
 function normalizarTextoRsvp(texto) {
@@ -4763,16 +4763,20 @@ function esModoNoviosActivo() {
     return params.get('meliyjona2027') === '1';
 }
 
+function poblarDatalistInvitados() {
+    const dl = document.getElementById('datalist-invitados-oficial');
+    if (!dl || dl.children.length > 0) return;
+    LISTA_OFICIAL_INVITADOS.forEach(inv => {
+        const opt = document.createElement('option');
+        opt.value = inv.nombre;
+        dl.appendChild(opt);
+    });
+}
+
 function verificarCupoAcompananteEnVivo() {
-    const tipo = document.getElementById('rsvp-tipo').value;
     const nombre = document.getElementById('rsvp-nombre-completo').value;
     const bloqueAcomp = document.getElementById('bloque-acompanante-titular');
     if (!bloqueAcomp) return;
-
-    if (tipo !== 'titular') {
-        bloqueAcomp.style.display = 'none';
-        return;
-    }
 
     const clave = normalizarTextoRsvp(nombre);
     const encontrado = LISTA_OFICIAL_INVITADOS.find(inv => normalizarTextoRsvp(inv.nombre) === clave);
@@ -4780,12 +4784,11 @@ function verificarCupoAcompananteEnVivo() {
 }
 
 function toggleCamposRsvpTipo() {
-    const tipo = document.getElementById('rsvp-tipo').value;
-    document.getElementById('bloque-quien-acompana').style.display = (tipo === 'acompanante') ? 'block' : 'none';
     verificarCupoAcompananteEnVivo();
 }
 
 function abrirModalRsvp() {
+    poblarDatalistInvitados();
     const modal = document.getElementById('modal-rsvp-overlay');
     const mensajeExito = document.getElementById('mensaje-exito-rsvp');
     if (mensajeExito) mensajeExito.style.display = 'none';
@@ -4804,15 +4807,11 @@ function cerrarModalRsvp() {
 }
 
 async function guardarRsvpPrivado() {
-    const tipo = document.getElementById('rsvp-tipo').value;
     const nombreCompleto = document.getElementById('rsvp-nombre-completo').value.trim();
-    const titularAsociado = document.getElementById('rsvp-titular-asociado').value.trim();
     const correo = document.getElementById('rsvp-correo').value.trim();
     const whatsapp = document.getElementById('rsvp-whatsapp').value.trim();
     const asistencia = document.getElementById('rsvp-asistencia').value;
-    const acompananteDeclarado = document.getElementById('rsvp-compania').value.trim();
-    const ninosCantidad = parseInt(document.getElementById('rsvp-ninos').value) || 0;
-    const ninosDetalle = document.getElementById('rsvp-ninos-detalle').value.trim();
+    const acompananteDeclarado = (document.getElementById('rsvp-compania')?.value || '').trim();
     const dieta = document.getElementById('rsvp-dieta').value.trim();
     const botonEnviar = document.getElementById('btn-enviar-rsvp');
     const mensajeExito = document.getElementById('mensaje-exito-rsvp');
@@ -4824,49 +4823,69 @@ async function guardarRsvpPrivado() {
         return;
     }
 
-    if (tipo === 'acompanante' && !titularAsociado) {
-        alert(esPt ? 'Por favor, informe o nome completo de quem te convidou.' : 'Por favor, escribe el nombre completo del invitado a quien acompañas.');
-        return;
-    }
-
-    const tragosSeleccionados = Array.from(document.querySelectorAll('input[name="rsvp-trago"]:checked')).map(cb => cb.value);
     const clavePersona = normalizarTextoRsvp(nombreCompleto);
-    if (!clavePersona) return;
-
-    let enListaOficial = false;
-    let cupoAcompananteOficial = false;
-
-    if (tipo === 'titular') {
-        const encontrado = LISTA_OFICIAL_INVITADOS.find(inv => normalizarTextoRsvp(inv.nombre) === clavePersona);
-        if (encontrado) {
-            enListaOficial = true;
-            cupoAcompananteOficial = encontrado.tieneAcompanante;
-        }
-    } else {
-        const claveTitular = normalizarTextoRsvp(titularAsociado);
-        const titularEncontrado = LISTA_OFICIAL_INVITADOS.find(inv => normalizarTextoRsvp(inv.nombre) === claveTitular);
-        if (titularEncontrado && titularEncontrado.tieneAcompanante) {
-            enListaOficial = true;
-        }
-    }
+    const encontrado = LISTA_OFICIAL_INVITADOS.find(inv => normalizarTextoRsvp(inv.nombre) === clavePersona);
 
     botonEnviar.disabled = true;
 
+    let tipoFinal = 'titular';
+    let categoriaFinal = 'adulto';
+    let nombreFinal = nombreCompleto;
+    let titularAsociadoClave = '';
+    let titularAsociadoNombre = '';
+    let cupoAcomp = false;
+
+    if (encontrado) {
+        categoriaFinal = encontrado.categoria || 'adulto';
+        nombreFinal = encontrado.nombre;
+        cupoAcomp = encontrado.tieneAcompanante;
+    } else {
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados.json`);
+            const data = (await res.json()) || {};
+                        const titularQueLoDeclaro = LISTA_OFICIAL_INVITADOS.find(inv => {
+                if (!inv.tieneAcompanante) return false;
+                const regTit = data[normalizarTextoRsvp(inv.nombre)];
+                return regTit && regTit.claveAcompananteDeclarado === clavePersona;
+            });
+
+            if (titularQueLoDeclaro) {
+                tipoFinal = 'acompanante';
+                titularAsociadoNombre = titularQueLoDeclaro.nombre;
+                titularAsociadoClave = normalizarTextoRsvp(titularQueLoDeclaro.nombre);
+            } else {
+                botonEnviar.disabled = false;
+                alert(esPt
+                    ? '⚠️ O nome informado não consta na lista oficial de convidados (ou seu titular ainda não registrou seu nome como acompanhante).'
+                    : '⚠️ El nombre ingresado no está en la lista oficial (si eres acompañante +1, pídele primero a quien te invitó que envíe su registro con tu nombre completo).'
+                );
+                return;
+            }
+        } catch (e) {
+            botonEnviar.disabled = false;
+            alert('Error de conexión al verificar la lista. Intenta nuevamente.');
+            return;
+        }
+    }
+
+    const tragosSeleccionados = Array.from(document.querySelectorAll('input[name="rsvp-trago"]:checked')).map(cb => cb.value);
+
     const registro = {
-        tipo: tipo,
-        nombreCompleto: nombreCompleto,
+        tipo: tipoFinal,
+        categoria: categoriaFinal,
+        nombreCompleto: nombreFinal,
         claveNormalizada: clavePersona,
-        titularAsociado: tipo === 'acompanante' ? titularAsociado : '',
-        claveTitularAsociado: tipo === 'acompanante' ? normalizarTextoRsvp(titularAsociado) : '',
+        titularAsociado: titularAsociadoNombre,
+        claveTitularAsociado: titularAsociadoClave,
         correo: correo,
         whatsapp: whatsapp,
         asistencia: asistencia,
-        acompananteDeclarado: tipo === 'titular' ? acompananteDeclarado : '',
-        claveAcompananteDeclarado: tipo === 'titular' ? normalizarTextoRsvp(acompananteDeclarado) : '',
-        enListaOficial: enListaOficial,
-        cupoAcompananteOficial: cupoAcompananteOficial,
-        ninosCantidad: ninosCantidad,
-        ninosDetalle: ninosDetalle || 'Ninguno',
+        acompananteDeclarado: cupoAcomp ? acompananteDeclarado : '',
+        claveAcompananteDeclarado: cupoAcomp ? normalizarTextoRsvp(acompananteDeclarado) : '',
+        enListaOficial: true,
+        cupoAcompananteOficial: cupoAcomp,
+        ninosCantidad: 0,
+        ninosDetalle: 'Ninguno',
         dieta: dieta || 'Ninguna',
         tragos: tragosSeleccionados.length > 0 ? tragosSeleccionados : ['No especificado'],
         fechaActualizacion: new Date().toLocaleString()
@@ -4901,32 +4920,35 @@ async function cargarPanelAdminRsvp() {
     try {
         const res = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados.json`);
         const data = (await res.json()) || {};
-        const registros = Object.values(data);
 
-        let confirmadosValidos = 0;
-        let totalNinos = 0;
+        let confirmadosAdultos = 0;
+        let confirmadosJovenes = 0;
+        let confirmadosGuarderia = 0;
         const conteoTragos = { Vodka: 0, Ron: 0, Pisco: 0, Vino: 0, Whisky: 0, "Sin alcohol": 0 };
         let htmlTarjetas = '';
 
         LISTA_OFICIAL_INVITADOS.forEach(oficial => {
             const claveOf = normalizarTextoRsvp(oficial.nombre);
             const regTitular = data[claveOf];
+            const cat = oficial.categoria || 'adulto';
+            const etiquetaCat = cat === 'guarderia' ? '👶 Guardería' : (cat === 'joven' ? '🧑 Joven 12-17 (Cena)' : '🥂 Adulto');
 
             if (regTitular) {
                 const asiste = regTitular.asistencia === 'Asistire';
                 const listaTragosTitular = Array.isArray(regTitular.tragos) ? regTitular.tragos : [];
                 if (asiste) {
-                    confirmadosValidos++;
-                    totalNinos += (regTitular.ninosCantidad || 0);
+                    if (cat === 'guarderia') confirmadosGuarderia++;
+                    else if (cat === 'joven') confirmadosJovenes++;
+                    else confirmadosAdultos++;
+
                     listaTragosTitular.forEach(t => { if (conteoTragos[t] !== undefined) conteoTragos[t]++; });
                 }
 
                 htmlTarjetas += `<div style="background: #fff; padding: 8px 10px; border-radius: 8px; border-left: 4px solid ${asiste ? '#2e7d32' : '#c62828'};">
-                    <strong>${oficial.nombre}</strong> — ${asiste ? '✅ Asiste' : '❌ No asiste'}<br>
+                    <strong>${oficial.nombre}</strong> <small>(${etiquetaCat})</small> — ${asiste ? '✅ Asiste' : '❌ No asiste'}<br>
                     <span style="color:#555;">📱 ${regTitular.whatsapp} | ✉️ ${regTitular.correo}</span><br>
-                    <span style="color:#555;">👶 Niños: ${regTitular.ninosCantidad} (${regTitular.ninosDetalle}) | 🍽 Dieta: ${regTitular.dieta}</span><br>
-                    <span style="color:#555;">🍹 Tragos: ${listaTragosTitular.join(', ')}</span>
-                    ${oficial.tieneAcompanante ? `<br>👥 Acompañante declarado: <b>${regTitular.acompananteDeclarado || 'Aún sin definir'}</b>` : ''}
+                    <span style="color:#555;">🍽 Dieta: ${regTitular.dieta} | 🍹 Tragos: ${listaTragosTitular.join(', ')}</span>
+                    ${oficial.tieneAcompanante ? `<br>👥 Pareja (+1): <b>${regTitular.acompananteDeclarado || 'Aún sin definir'}</b>` : ''}
                 </div>`;
 
                 if (oficial.tieneAcompanante && regTitular.claveAcompananteDeclarado) {
@@ -4935,43 +4957,31 @@ async function cargarPanelAdminRsvp() {
                         const acompAsiste = regAcomp.asistencia === 'Asistire';
                         const listaTragosAcomp = Array.isArray(regAcomp.tragos) ? regAcomp.tragos : [];
                         if (acompAsiste) {
-                            confirmadosValidos++;
-                            totalNinos += (regAcomp.ninosCantidad || 0);
+                            confirmadosAdultos++;
                             listaTragosAcomp.forEach(t => { if (conteoTragos[t] !== undefined) conteoTragos[t]++; });
                         }
                         htmlTarjetas += `<div style="background: #f4f8ff; padding: 8px 10px; border-radius: 8px; margin-left: 14px; border-left: 4px solid #1565c0;">
-                            <strong>↳ Acompañante vigente: ${regAcomp.nombreCompleto}</strong> (de ${oficial.nombre}) — ${acompAsiste ? '✅ Asiste' : '❌ No asiste'}<br>
+                            <strong>↳ Pareja (+1): ${regAcomp.nombreCompleto}</strong> (de ${oficial.nombre}) — ${acompAsiste ? '✅ Asiste' : '❌ No asiste'}<br>
                             <span style="color:#555;">📱 ${regAcomp.whatsapp} | 🍽 Dieta: ${regAcomp.dieta} | 🍹 Tragos: ${listaTragosAcomp.join(', ')}</span>
                         </div>`;
                     } else {
                         htmlTarjetas += `<div style="background: #fff8e1; padding: 6px 10px; border-radius: 8px; margin-left: 14px; border-left: 4px solid #f9a825;">
-                            ↳ Acompañante <b>${regTitular.acompananteDeclarado}</b> aún no llena su registro individual.
+                            ↳ Pareja <b>${regTitular.acompananteDeclarado}</b> aún no llena su registro individual.
                         </div>`;
                     }
                 }
             } else {
                 htmlTarjetas += `<div style="background: #f5f5f5; padding: 6px 10px; border-radius: 8px; color: #777;">
-                    ⏳ <strong>${oficial.nombre}</strong> ${oficial.tieneAcompanante ? '(+1)' : ''} — Pendiente de respuesta
+                    ⏳ <strong>${oficial.nombre}</strong> <small>(${etiquetaCat})</small> ${oficial.tieneAcompanante ? '(+1 pareja)' : ''} — Pendiente de respuesta
                 </div>`;
             }
         });
 
-        registros.forEach(reg => {
-            const clave = reg.claveNormalizada;
-            const esOficial = LISTA_OFICIAL_INVITADOS.some(o => normalizarTextoRsvp(o.nombre) === clave);
-            if (!esOficial) {
-                const titular = data[reg.claveTitularAsociado];
-                const esAcompVigente = titular && titular.claveAcompananteDeclarado === clave;
-                if (!esAcompVigente) {
-                    htmlTarjetas += `<div style="background: #ffebee; padding: 6px 10px; border-radius: 8px; border-left: 4px solid #c62828; color: #b71c1c;">
-                        ⚠️ <strong>${reg.nombreCompleto}</strong> — No vigente / Reemplazado o fuera de lista oficial (no suma en estadísticas).
-                    </div>`;
-                }
-            }
-        });
+        const totalGeneral = confirmadosAdultos + confirmadosJovenes + confirmadosGuarderia;
 
-        resumenDiv.innerHTML = `<strong>📊 Confirmados válidos:</strong> ${confirmadosValidos} adultos | <strong>👶 Niños guardería:</strong> ${totalNinos}<br>
-            <strong>🍹 Preferencias de tragos:</strong> Vodka (${conteoTragos.Vodka}) · Ron (${conteoTragos.Ron}) · Pisco (${conteoTragos.Pisco}) · Vino (${conteoTragos.Vino}) · Whisky (${conteoTragos.Whisky}) · Sin alcohol (${conteoTragos["Sin alcohol"]})`;
+        resumenDiv.innerHTML = `<strong>📊 Total confirmados: ${totalGeneral} personas</strong><br>
+            🥂 Adultos: <b>${confirmadosAdultos}</b> | 🧑 Jóvenes 12–17 (Cena): <b>${confirmadosJovenes}</b> | 👶 Niños/Bebés (Guardería): <b>${confirmadosGuarderia}</b><br>
+            <strong>🍹 Tragos:</strong> Vodka (${conteoTragos.Vodka}) · Ron (${conteoTragos.Ron}) · Pisco (${conteoTragos.Pisco}) · Vino (${conteoTragos.Vino}) · Whisky (${conteoTragos.Whisky}) · Sin alcohol (${conteoTragos["Sin alcohol"]})`;
         listaDiv.innerHTML = htmlTarjetas;
     } catch (e) {
         resumenDiv.textContent = 'Error al cargar el panel administrador.';
@@ -6388,39 +6398,27 @@ setInterval(() => {
             Registro de Invitados / RSVP
         </h2>
         
-        <p style="text-align: center; font-size: 13.5px; margin-bottom: 14px; color: #555;" 
-           data-es="Completa tus datos de forma individual. Si luego necesitas cambiar tu acompañante o preferencias, vuelve a enviar el formulario con tu mismo nombre completo." 
-           data-pt="Preencha seus dados individualmente. Se precisar alterar seu acompanhante ou preferências depois, envie o formulário novamente com seu mesmo nome completo.">
-            Completa tus datos de forma individual. Si luego necesitas cambiar tu acompañante o preferencias, vuelve a enviar el formulario con tu mismo nombre completo.
+               <p style="text-align: center; font-size: 13.5px; margin-bottom: 14px; color: #555;" 
+           data-es="Completa tu registro de forma individual. Si necesitas modificar algo después, vuelve a enviarlo con el mismo nombre." 
+           data-pt="Preencha seu registro individualmente. Se precisar alterar algo depois, envie novamente com o mesmo nome.">
+            Completa tu registro de forma individual. Si necesitas modificar algo después, vuelve a enviarlo con el mismo nombre.
         </p>
 
         <div style="display: flex; flex-direction: column; gap: 10px;">
-            <select id="rsvp-tipo" class="select-after" onchange="toggleCamposRsvpTipo()">
-                <option value="titular" data-es="Soy invitado(a) titular" data-pt="Sou convidado(a) titular">Soy invitado(a) titular</option>
-                <option value="acompanante" data-es="Soy acompañante de un invitado(a)" data-pt="Sou acompanhante de um convidado(a)">Soy acompañante de un invitado(a)</option>
-            </select>
+            <input type="hidden" id="rsvp-tipo" value="titular">
+            <input type="hidden" id="rsvp-titular-asociado" value="">
+            <input type="hidden" id="rsvp-ninos" value="0">
+            <input type="hidden" id="rsvp-ninos-detalle" value="">
+
             <input type="text" 
                    id="rsvp-nombre-completo" 
+                   list="datalist-invitados-oficial"
                    class="input-after" 
                    oninput="verificarCupoAcompananteEnVivo()"
-                   placeholder="Tu Nombre Completo (sin tildes, ej. Osvaldo Rojas) *" 
-                   data-placeholder-es="Tu Nombre Completo (ej. Osvaldo Rojas) *" 
-                   data-placeholder-pt="Seu Nome Completo (ex. Osvaldo Rojas) *">
-            
-            <div id="bloque-quien-acompana" style="display: none; background: #fff8e7; padding: 10px 12px; border-radius: 10px; border: 1px solid #f0d999;">
-                <label for="rsvp-titular-asociado" style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #6b4e00;"
-                       data-es="¿De quién eres acompañante? (Nombre completo del invitado titular) *:"
-                       data-pt="De quem você é acompanhante? (Nome completo do convidado titular) *:">
-                    ¿De quién eres acompañante? (Nombre completo del invitado titular) *:
-                </label>
-                <input type="text" 
-                       id="rsvp-titular-asociado" 
-                       class="input-after" 
-                       style="width: 100%;"
-                       placeholder="Nombre completo de quien te invitó" 
-                       data-placeholder-es="Nombre completo de quien te invitó" 
-                       data-placeholder-pt="Nome completo de quem te convidou">
-            </div>
+                   placeholder="Escribe y selecciona tu Nombre Completo *" 
+                   data-placeholder-es="Escribe y selecciona tu Nombre Completo *" 
+                   data-placeholder-pt="Digite e selecione seu Nome Completo *">
+            <datalist id="datalist-invitados-oficial"></datalist>
 
             <input type="email" 
                    id="rsvp-correo" 
@@ -6440,6 +6438,7 @@ setInterval(() => {
                 <option value="Asistire" data-es="¡Sí, allí estaré!" data-pt="Sim, estarei lá!">¡Sí, allí estaré!</option>
                 <option value="No podre asistir" data-es="No podré asistir" data-pt="Não poderei ir">No podré asistir</option>
             </select>
+
             <div id="bloque-acompanante-titular" style="display: none; background: rgba(46, 125, 50, 0.06); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(46, 125, 50, 0.25);">
                 <label for="rsvp-compania" style="display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #2e7d32;"
                        data-es="✨ Tienes cupo de acompañante (+1). Escribe su nombre completo:"
@@ -6454,36 +6453,10 @@ setInterval(() => {
                        data-placeholder-es="Nombre completo de tu acompañante" 
                        data-placeholder-pt="Nome completo do acompanhante">
                 <p style="font-size: 11.5px; line-height: 1.35; color: #555; margin: 0;"
-                   data-es="(Nota: Anotar aquí a tu acompañante NO reemplaza su registro individual; él o ella también debe llenar este formulario)."
-                   data-pt="(Nota: Indicar aqui seu acompanhante NÃO substitui o registro individual dele(a); ele(a) também deve preencher este formulário).">
-                    (Nota: Anotar aquí a tu acompañante NO reemplaza su registro individual; él o ella también debe llenar este formulario).
+                   data-es="(Nota: Anotar aquí a tu acompañante no reemplaza su registro; él o ella también debe llenar este formulario con sus propios datos)."
+                   data-pt="(Nota: Indicar aqui seu acompanhante não substitui o registro dele(a); ele(a) também deve preencher este formulário com seus próprios dados).">
+                    (Nota: Anotar aquí a tu acompañante no reemplaza su registro; él o ella también debe llenar este formulario con sus propios datos).
                 </p>
-            </div>
-
-                                   <div style="background: rgba(0,0,0,0.03); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);">
-                <p style="font-size: 13px; margin: 0 0 8px 0; color: #555; line-height: 1.4;"
-                   data-es="<strong>Nota sobre niños:</strong> Nuestros cupos infantiles ya están reservados. Si por alguna emergencia necesitas consultar por disponibilidad para un niño, márcalo abajo:"
-                   data-pt="<strong>Nota sobre crianças:</strong> Nossas vagas infantis já estão reservadas. Se por alguma emergência precisar consultar disponibilidade para uma criança, marque abaixo:">
-                   <strong>Nota sobre niños:</strong> Nuestros cupos infantiles ya están reservados. Si por alguna emergencia necesitas consultar por disponibilidad para un niño, márcalo abajo:
-                </p>
-
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; color: #555; cursor: pointer;">
-                    <input type="checkbox" id="check-emergencia-ninos" onchange="document.getElementById('rsvp-ninos').value = this.checked ? '1' : '0'; document.getElementById('rsvp-ninos-detalle').style.display = this.checked ? 'block' : 'none'; if(!this.checked) document.getElementById('rsvp-ninos-detalle').value = '';">
-                    <span data-es="Consultar disponibilidad por caso de emergencia"
-                          data-pt="Consultar disponibilidade por caso de emergência">
-                          Consultar disponibilidad por caso de emergencia
-                    </span>
-                </label>
-
-                <input type="hidden" id="rsvp-ninos" value="0">
-
-                <input type="text"
-                       id="rsvp-ninos-detalle"
-                       class="input-after"
-                       style="width: 100%; display: none; margin-top: 8px;"
-                       placeholder="Indícanos la edad del niño y el motivo de emergencia..."
-                       data-placeholder-es="Indícanos la edad del niño y el motivo de emergencia..."
-                       data-placeholder-pt="Informe a idade da criança e o motivo de emergência...">
             </div>
 
             <input type="text" 
@@ -6508,6 +6481,7 @@ setInterval(() => {
                     <label><input type="checkbox" name="rsvp-trago" value="Sin alcohol"> Sin alcohol / Jugos</label>
                 </div>
             </div>
+
             <button type="button" 
                     id="btn-enviar-rsvp" 
                     class="btn-after" 
@@ -6533,6 +6507,7 @@ setInterval(() => {
         </div>
     </div>
 </div>
+
 <!-- Banner de Nueva Actualización -->
 <div id="updateBanner" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#2c3e50; color:#fff; padding:14px 20px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.25); z-index:99999; font-family:inherit; font-size:14px; align-items:center; gap:12px; max-width:90%; width:max-content;">
   <span id="update-text">✨ ¡La página tiene una nueva actualización!</span>
