@@ -2363,7 +2363,16 @@ Solo la boda es aquí 🇧🇴, después nos iremos de Luna de Miel a Santiago �
         </p>
       </div>
     </div>
-
+<div style="margin-bottom: 16px;">
+    <button type="button"
+            onclick="contactarCambistaAriel()"
+            class="btn-wsp-cambista"
+            data-es="💬 Contacta con él"
+            data-pt="💬 Entre em contato com ele">
+        💬 Contacta con él
+    </button>
+</div>
+    
     <div class="contacto-cambista-box">
       <div class="cambista-info">
         <span class="cambista-nombre">👤 Alexander Ariel Chiang-Jiusan Cortés</span>
@@ -4622,6 +4631,14 @@ const MI_SESION_AFTER_ID = 'guest_' + Math.random().toString(36).substring(2, 10
 let timerEscribirAfter = null;
 
 // --- FUNCIONES DE ENLACES EXTERNOS (EXTRAS / AYUDAS) ---
+       function contactarCambistaAriel() {
+    const s = String.fromCharCode(47);
+    const num = "56989173522";
+    const texto = "Hola Ariel! Vengo de parte de Jonatan (la boda en Cochabamba) y me gustaría cotizar cambio de CLP a Bs.";
+    const url = "https:" + s + s + "wa.me" + s + num + "?text=" + encodeURIComponent(texto);
+    window.open(url, "_blank");
+}
+
 function contactarCambistaAlexander() {
   const s = String.fromCharCode(47);
   const num = "56946793445";
