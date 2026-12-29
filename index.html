@@ -3787,46 +3787,48 @@ async function retractWishClaim(id, index) {
 
   if (!confirm(msg)) return;
 
+  // Copia de respaldo por si Firebase falla
+  const backupInfo = JSON.parse(JSON.stringify(info));
   info.names.splice(index, 1);
-  wishesState[id] = info;
 
-  renderWishBadges();
-  closeClaimPanel();
+  try {
+    let res;
+    if (info.names.length === 0) {
+      // Si ya no quedan nombres, borra el nodo completo en Firebase
+      delete wishesState[id];
+      res = await fetch(`${FIREBASE_DB_URL}/deseos/${id}.json`, {
+        method: "DELETE"
+      });
+    } else {
+      // Si aún quedan otros nombres (ej: en regalos múltiples), actualiza la lista
+      wishesState[id] = info;
+      res = await fetch(`${FIREBASE_DB_URL}/deseos/${id}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(info)
+      });
+    }
 
-  await fetch(`${FIREBASE_DB_URL}/deseos/${id}.json`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(info)
-  });
+    if (!res.ok) {
+      throw new Error(`Firebase rechazó la operación (Código ${res.status})`);
+    }
 
-  alert(isPt
-    ? "✅ Reserva cancelada. O presente está disponível novamente."
-    : "✅ Reserva anulada. El regalo vuelve a estar disponible.");
+    renderWishBadges();
+    closeClaimPanel();
+    await loadWishesFromDB();
+
+    alert(isPt
+      ? "✅ Reserva cancelada. O presente está disponível novamente."
+      : "✅ Reserva anulada. El regalo vuelve a estar disponible.");
+  } catch (err) {
+    // Si falló en Firebase, restaura el estado real en pantalla y avisa
+    wishesState[id] = backupInfo;
+    renderWishBadges();
+    console.error("Error al anular reserva:", err);
+    alert("❌ No se pudo guardar el cambio en la base de datos: " + err.message);
+  }
 }
-async function toggleDepositLock(id, lockState) {
-  if (!IS_ADMIN_NOVIOS) return;
-  const info = wishesState[id] || { names: [], locked: false };
 
-  const msg = lockState
-    ? "🔒 ¿Confirmas que ya recibiste el depósito en tu cuenta? El regalo quedará cerrado definitivamente para otros invitados."
-    : "🔓 ¿Seguro que deseas reabrir este regalo para que otros invitados puedan elegirlo?";
-
-  if (!confirm(msg)) return;
-
-  info.locked = lockState;
-  wishesState[id] = info;
-
-  renderWishBadges();
-  closeClaimPanel();
-
-  await fetch(`${FIREBASE_DB_URL}/deseos/${id}.json`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(info)
-  });
-
-  alert(lockState ? "🔒 ¡Depósito confirmado y regalo cerrado!" : "🔓 Regalo reabierto.");
-}
     loadWishesFromDB();
     setInterval(loadWishesFromDB, 15000);
 
