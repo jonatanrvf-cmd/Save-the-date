@@ -4866,68 +4866,71 @@ async function guardarRsvpPrivado() {
 
     botonEnviar.disabled = true;
 
-    let tipoFinal = 'titular';
-    let categoriaFinal = 'adulto';
-    let nombreFinal = nombreCompleto;
-    let titularAsociadoClave = '';
-    let titularAsociadoNombre = '';
-    let cupoAcomp = false;
+           let tipoFinal = 'titular';
+        let categoriaFinal = 'adulto';
+        let nombreFinal = nombreCompleto;
+        let titularAsociadoClave = '';
+        let titularAsociadoNombre = '';
+        let cupoAcomp = false;
+        let estaEnLista = false;
+        let estadoAprob = 'pendiente';
 
-    if (encontrado) {
-        categoriaFinal = encontrado.categoria || 'adulto';
-        nombreFinal = encontrado.nombre;
-        cupoAcomp = encontrado.tieneAcompanante;
-    } else {
-        try {
-            const res = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados.json`);
-            const data = (await res.json()) || {};
-                        const titularQueLoDeclaro = LISTA_OFICIAL_INVITADOS.find(inv => {
-                if (!inv.tieneAcompanante) return false;
-                const regTit = data[normalizarTextoRsvp(inv.nombre)];
-                return regTit && regTit.claveAcompananteDeclarado === clavePersona;
-            });
+        if (encontrado) {
+            estaEnLista = true;
+            estadoAprob = 'aprobado';
+            categoriaFinal = encontrado.categoria || 'adulto';
+            nombreFinal = encontrado.nombre;
+            cupoAcomp = encontrado.tieneAcompanante;
+        } else {
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados.json`);
+                const data = (await res.json()) || {};
+                const titularQueLoDeclaro = LISTA_OFICIAL_INVITADOS.find(inv => {
+                    if (!inv.tieneAcompanante) return false;
+                    const regTit = data[normalizarTextoRsvp(inv.nombre)];
+                    return regTit && regTit.claveAcompananteDeclarado === clavePersona;
+                });
 
-            if (titularQueLoDeclaro) {
-                tipoFinal = 'acompanante';
-                titularAsociadoNombre = titularQueLoDeclaro.nombre;
-                titularAsociadoClave = normalizarTextoRsvp(titularQueLoDeclaro.nombre);
-            } else {
-                botonEnviar.disabled = false;
-                alert(esPt
-                    ? '⚠️ O nome informado não consta na lista oficial de convidados (ou seu titular ainda não registrou seu nome como acompanhante).'
-                    : '⚠️ El nombre ingresado no está en la lista oficial (si eres acompañante +1, pídele primero a quien te invitó que envíe su registro con tu nombre completo).'
-                );
-                return;
+                if (titularQueLoDeclaro) {
+                    estaEnLista = true;
+                    estadoAprob = 'aprobado';
+                    tipoFinal = 'acompanante';
+                    titularAsociadoNombre = titularQueLoDeclaro.nombre;
+                    titularAsociadoClave = normalizarTextoRsvp(titularQueLoDeclaro.nombre);
+                } else {
+                    // NO estaba en la lista: lo dejamos pasar en silencio como pendiente
+                    estaEnLista = false;
+                    estadoAprob = 'pendiente';
+                }
+            } catch (e) {
+                estaEnLista = false;
+                estadoAprob = 'pendiente';
             }
-        } catch (e) {
-            botonEnviar.disabled = false;
-            alert('Error de conexión al verificar la lista. Intenta nuevamente.');
-            return;
         }
-    }
 
-    const tragosSeleccionados = Array.from(document.querySelectorAll('input[name="rsvp-trago"]:checked')).map(cb => cb.value);
+        const tragosSeleccionados = Array.from(document.querySelectorAll('input[name="rsvp-trago"]:checked')).map(cb => cb.value);
 
-    const registro = {
-        tipo: tipoFinal,
-        categoria: categoriaFinal,
-        nombreCompleto: nombreFinal,
-        claveNormalizada: clavePersona,
-        titularAsociado: titularAsociadoNombre,
-        claveTitularAsociado: titularAsociadoClave,
-        correo: correo,
-        whatsapp: whatsapp,
-        asistencia: asistencia,
-        acompananteDeclarado: cupoAcomp ? acompananteDeclarado : '',
-        claveAcompananteDeclarado: cupoAcomp ? normalizarTextoRsvp(acompananteDeclarado) : '',
-        enListaOficial: true,
-        cupoAcompananteOficial: cupoAcomp,
-        ninosCantidad: 0,
-        ninosDetalle: 'Ninguno',
-        dieta: dieta || 'Ninguna',
-        tragos: tragosSeleccionados.length > 0 ? tragosSeleccionados : ['No especificado'],
-        fechaActualizacion: new Date().toLocaleString()
-    };
+        const registro = {
+            tipo: tipoFinal,
+            categoria: categoriaFinal,
+            nombreCompleto: nombreFinal,
+            claveNormalizada: clavePersona,
+            titularAsociado: titularAsociadoNombre,
+            claveTitularAsociado: titularAsociadoClave,
+            correo: correo,
+            whatsapp: whatsapp,
+            asistencia: asistencia,
+            acompananteDeclarado: cupoAcomp ? acompananteDeclarado : '',
+            claveAcompananteDeclarado: cupoAcomp ? normalizarTextoRsvp(acompananteDeclarado) : '',
+            enListaOficial: estaEnLista,
+            estadoAprobacion: estadoAprob,
+            cupoAcompananteOficial: cupoAcomp,
+            ninosCantidad: 0,
+            ninosDetalle: 'Ninguno',
+            dieta: dieta || 'Ninguna',
+            tragos: tragosSeleccionados.length > 0 ? tragosSeleccionados : ['No especificado'],
+            fechaActualizacion: new Date().toLocaleString()
+        };
 
     try {
         const respuesta = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados/${clavePersona}.json`, {
@@ -5014,17 +5017,141 @@ async function cargarPanelAdminRsvp() {
                 </div>`;
             }
         });
+            // --- NUEVOS REGISTROS FUERA DE LA LISTA OFICIAL ---
+            const clavesOficiales = new Set(LISTA_OFICIAL_INVITADOS.map(inv => normalizarTextoRsvp(inv.nombre)));
+            let htmlExternos = '';
+            let pendientesExternos = 0;
 
-        const totalGeneral = confirmadosAdultos + confirmadosJovenes + confirmadosGuarderia;
+            Object.keys(data).forEach(clave => {
+                const reg = data[clave];
+                if (!reg || clavesOficiales.has(clave) || reg.tipo === 'acompanante') return;
 
-        resumenDiv.innerHTML = `<strong>📊 Total confirmados: ${totalGeneral} personas</strong><br>
-            🥂 Adultos: <b>${confirmadosAdultos}</b> | 🧑 Jóvenes 12–17 (Cena): <b>${confirmadosJovenes}</b> | 👶 Niños/Bebés (Guardería): <b>${confirmadosGuarderia}</b><br>
-            <strong>🍹 Tragos:</strong> Vodka (${conteoTragos.Vodka}) · Ron (${conteoTragos.Ron}) · Pisco (${conteoTragos.Pisco}) · Vino (${conteoTragos.Vino}) · Whisky (${conteoTragos.Whisky}) · Sin alcohol (${conteoTragos["Sin alcohol"]})`;
-        listaDiv.innerHTML = htmlTarjetas;
-    } catch (e) {
-        resumenDiv.textContent = 'Error al cargar el panel administrador.';
+                const estado = reg.estadoAprobacion || (reg.enListaOficial ? 'aprobado' : 'pendiente');
+                const telLimpio = (reg.whatsapp || '').replace(/\D/g, '');
+                const msgWa = encodeURIComponent(`Hola ${reg.nombreCompleto}, te escribimos por tu registro a nuestra boda...`);
+                const btnWa = telLimpio 
+                   ? `<a href="https://wa.me{telLimpio}?text=${msgWa}" target="_blank" style="background:#25D366; color:#fff; padding:3px 8px; border-radius:5px; text-decoration:none; font-size:12px; margin-left:6px;">💬 WhatsApp</a>`
+                    : '';
+
+                if (estado === 'pendiente') pendientesExternos++;
+
+                if (estado === 'aprobado' && reg.asistencia === 'Asistire') {
+                    confirmadosAdultos++;
+                    const listaTragosExt = Array.isArray(reg.tragos) ? reg.tragos : [];
+                    listaTragosExt.forEach(t => { if (conteoTragos[t] !== undefined) conteoTragos[t]++; });
+                }
+
+                let controles = '';
+                if (estado === 'pendiente') {
+                    controles = `
+                        <button onclick="actualizarAprobacionRsvp('${clave}', 'aprobado')" style="background:#198754; color:#fff; border:none; padding:4px 10px; border-radius:5px; cursor:pointer; margin-right:5px;">✔ Permitir</button>
+                        <button onclick="actualizarAprobacionRsvp('${clave}', 'rechazado')" style="background:#dc3545; color:#fff; border:none; padding:4px 10px; border-radius:5px; cursor:pointer;">✖ No permitir</button>
+                    `;
+                } else if (estado === 'aprobado') {
+                    controles = `
+                        <span style="color:#198754; font-weight:bold; font-size:12px;">✅ Permitido</span>
+                        <button onclick="actualizarAprobacionRsvp('${clave}', 'rechazado')" style="background:#6c757d; color:#fff; border:none; padding:2px 7px; border-radius:4px; cursor:pointer; font-size:11px; margin-left:6px;">Quitar</button>
+                    `;
+                } else {
+                    controles = `
+                        <span style="color:#dc3545; font-weight:bold; font-size:12px;">❌ No permitido</span>
+                        <button onclick="actualizarAprobacionRsvp('${clave}', 'aprobado')" style="background:#6c757d; color:#fff; border:none; padding:2px 7px; border-radius:4px; cursor:pointer; font-size:11px; margin-left:6px;">Permitir</button>
+                    `;
+                }
+
+                htmlExternos += `
+                    <div style="background:${estado === 'pendiente' ? '#fff8e1' : '#fff'}; padding:10px; border-radius:8px; border-left:4px solid ${estado === 'pendiente' ? '#ffc107' : (estado === 'aprobado' ? '#198754' : '#dc3545')}; margin-bottom:8px;">
+                        <span style="background:#f8d7da; color:#842029; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold;">⚠️ Fuera de lista</span>
+                        <strong> ${reg.nombreCompleto}</strong> – ${reg.asistencia === 'Asistire' ? '✅ Asiste' : '❌ No asiste'} ${btnWa}<br>
+                        <span style="color:#555; font-size:13px;">📱 ${reg.whatsapp} | ✉️ ${reg.correo} | 🍽️ Dieta: ${reg.dieta}</span><br>
+                        <div style="margin-top:6px;">${controles}</div>
+                    </div>
+                `;
+            });
+
+            const totalGeneral = confirmadosAdultos + confirmadosJovenes + confirmadosGuarderia;
+            const avisoBanner = pendientesExternos > 0 
+                ? `<div style="background:#fff3cd; border:1px solid #ffeeba; color:#856404; padding:10px; border-radius:8px; margin-bottom:10px; font-weight:bold;">🔔 Aviso: Tienes ${pendientesExternos} persona(s) fuera de la lista oficial esperando aprobación.</div>` 
+                : '';
+
+            resumenDiv.innerHTML = `
+                ${avisoBanner}
+                <strong>📊 Total confirmados (aprobados): ${totalGeneral} personas</strong><br>
+                🧑 Adultos: <b>${confirmadosAdultos}</b> | 🧒 Jóvenes 12-17: <b>${confirmadosJovenes}</b> | 👶 Niños: <b>${confirmadosGuarderia}</b><br>
+                <strong>🍹 Tragos:</strong> Vodka (${conteoTragos.Vodka}) · Ron (${conteoTragos.Ron}) · Pisco (${conteoTragos.Pisco}) · Vino (${conteoTragos.Vino}) · Whisky (${conteoTragos.Whisky}) · Sin alcohol (${conteoTragos["Sin alcohol"]})<br>
+                <button onclick="imprimirListaRsvpFinal()" style="margin-top:10px; background:#222; color:#fff; border:none; padding:8px 14px; border-radius:6px; cursor:pointer; font-weight:bold;">🖨️ Imprimir Lista Final (Solo Permitidos)</button>
+            `;
+
+            listaDiv.innerHTML = (htmlExternos ? `<h4 style="margin:10px 0 6px; color:#856404;">Nuevos Registros (Fuera de Lista)</h4>` + htmlExternos + `<h4 style="margin:14px 0 6px;">Lista Oficial</h4>` : '') + htmlTarjetas;
+
+        } catch (e) {
+            console.error(e);
+            resumenDiv.textContent = 'Error al cargar el panel administrador.';
+        }
     }
-}
+
+    async function actualizarAprobacionRsvp(clave, nuevoEstado) {
+        try {
+            await fetch(`${FIREBASE_DB_URL}/rsvp_invitados/${clave}.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ estadoAprobacion: nuevoEstado })
+            });
+            cargarPanelAdminRsvp();
+        } catch (e) {
+            alert('Error al actualizar estado.');
+        }
+    }
+
+    async function imprimirListaRsvpFinal() {
+        try {
+            const res = await fetch(`${FIREBASE_DB_URL}/rsvp_invitados.json`);
+            const data = (await res.json()) || {};
+            const ventana = window.open('', '_blank');
+            let filas = '';
+            let n = 1;
+
+            Object.keys(data).forEach(clave => {
+                const reg = data[clave];
+                if (!reg) return;
+                const estado = reg.estadoAprobacion || (reg.enListaOficial !== false ? 'aprobado' : 'pendiente');
+                if (estado === 'aprobado' && reg.asistencia === 'Asistire') {
+                    filas += `
+                        <tr>
+                            <td style="border:1px solid #ccc; padding:6px;">${n++}</td>
+                            <td style="border:1px solid #ccc; padding:6px;">${reg.nombreCompleto}</td>
+                            <td style="border:1px solid #ccc; padding:6px;">${reg.enListaOficial === false ? 'Agregado (Aprobado)' : 'Lista Oficial'}</td>
+                            <td style="border:1px solid #ccc; padding:6px;">${reg.whatsapp || '-'}</td>
+                            <td style="border:1px solid #ccc; padding:6px;">${reg.dieta || 'Ninguna'}</td>
+                        </tr>
+                    `;
+                }
+            });
+
+            ventana.document.write(`
+                <html><head><title>Lista Final Confirmados</title></head>
+                <body style="font-family:Arial,sans-serif; padding:20px;">
+                    <h2>Lista Final de Invitados Confirmados y Permitidos</h2>
+                    <table style="width:100%; border-collapse:collapse; margin-top:12px;">
+                        <thead>
+                            <tr style="background:#eee;">
+                                <th style="border:1px solid #ccc; padding:6px;">#</th>
+                                <th style="border:1px solid #ccc; padding:6px;">Nombre</th>
+                                <th style="border:1px solid #ccc; padding:6px;">Origen</th>
+                                <th style="border:1px solid #ccc; padding:6px;">WhatsApp</th>
+                                <th style="border:1px solid #ccc; padding:6px;">Dieta</th>
+                            </tr>
+                        </thead>
+                        <tbody>${filas}</tbody>
+                    </table>
+                    <script>window.onload = function() { window.print(); }<\/script>
+                </body></html>
+            `);
+            ventana.document.close();
+        } catch (e) {
+            alert('Error al generar la vista de impresión.');
+        }
+    }
 
 function actualizarIdiomaPrograma(idioma) {
   idiomaActualPrograma = idioma;
