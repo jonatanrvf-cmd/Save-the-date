@@ -3289,12 +3289,18 @@ function renderWishBadges() {
       stockEl.style.display = "none";
     }
 
-    names.forEach((entry) => {
-      const span = document.createElement("span");
-      span.className = "guest-badge";
-      span.textContent = (isClosed ? "✓ " : "⏳ ") + entry;
-      tagsEl.appendChild(span);
-    });
+           names.forEach((entry, idx) => {
+            const span = document.createElement("span");
+            span.className = "guest-badge";
+            const yaPago = isClosed || (Array.isArray(info.paid) && info.paid[idx] === true);
+            span.textContent = (yaPago ? "✅ " : "⏳ ") + entry;
+            if (yaPago) {
+                span.style.background = "#e6f6ec";
+                span.style.borderColor = "#95d5b2";
+                span.style.color = "#1b4332";
+            }
+            tagEl.appendChild(span);
+        });
 
     if (isClosed) {
       itemEl.classList.add("locked");
@@ -3542,23 +3548,35 @@ function openClaimPanel(id, name, price) {
       retractListEl.style.display = "block";
       const headerTxt = info.locked
         ? (isPt ? "Presente fechado (depósito recebido):" : "Regalo cerrado (depósito recibido):")
-        : (isPt ? "Reservas atuais (aguardando depósito):" : "Reservas actuales (esperando depósito):");
+        : (isPt ? "Reservas atuais:" : "Reservas actuales:");
       let html = `<div style="font-size:0.76rem; font-weight:700; color:#5C6454; margin-bottom:0.35rem;">📋 ${headerTxt}</div>`;
 
-      namesArr.forEach((entry, idx) => {
-                const miDeviceId = localStorage.getItem('boda_device_id');
-        const puedeRetractar = (info.owners && info.owners[idx] === miDeviceId) || IS_ADMIN_NOVIOS;
-        const btnLabel = IS_ADMIN_NOVIOS
-          ? "🗑️ Liberar"
-          : (isPt ? "❌ Cancelar reserva" : "❌ Retractarme");
-        html += `
-          <div style="display:flex; justify-content:space-between; align-items:center; background:#f4f7f5; border:1px solid #d8e2dc; border-radius:8px; padding:0.35rem 0.6rem; margin-bottom:0.3rem; font-size:0.78rem;">
-            <span>👤 ${entry}</span>
-            <div style="display:flex; gap:0.3rem;">
-            ${(!info.locked && puedeRetractar) ? `<button type="button" onclick="retractWishClaim('${id}', ${idx})" style="background:#e63946; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:0.72rem; cursor:pointer;">${btnLabel}</button>` : ''}
-            </div>
-          </div>`;
-      });
+              namesArr.forEach((entry, idx) => {
+            const miDeviceId = localStorage.getItem('boda_device_id');
+            const puedeRetractar = (info.owners && info.owners[idx] === miDeviceId) || IS_ADMIN_NOVIOS;
+            const yaPago = Array.isArray(info.paid) && info.paid[idx] === true;
+
+            const btnLabel = IS_ADMIN_NOVIOS
+                ? "🗑️ Liberar"
+                : (isPt ? "❌ Cancelar reserva" : "❌ Retractarme");
+
+            const btnPagoAdmin = IS_ADMIN_NOVIOS
+                ? `<button type="button" onclick="togglePersonDeposit('${id}', ${idx})" style="background:${yaPago ? '#6c757d' : '#198754'}; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:0.72rem; cursor:pointer;">${yaPago ? '↩️ Quitar pago' : '💰 Confirmar depósito'}</button>`
+                : '';
+
+            const estadoBadge = yaPago
+                ? `<span style="color:#198754; font-weight:700; font-size:0.75rem; margin-left:6px;">✅ Depósito confirmado</span>`
+                : `<span style="color:#856404; font-size:0.74rem; margin-left:6px;">⏳ Esperando depósito</span>`;
+
+            html += `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; background:${yaPago ? '#eefaf1' : '#f4f7f5'}; border:1px solid ${yaPago ? '#b7e4c7' : '#dce5df'}; border-radius:8px; padding:6px 10px; margin-bottom:5px; font-size:0.82rem;">
+                    <span>👤 <strong>${entry}</strong> ${estadoBadge}</span>
+                    <div style="display:flex; gap:0.3rem;">
+                        ${btnPagoAdmin}
+                        ${(!info.locked && !yaPago && puedeRetractar) ? `<button type="button" onclick="retractWishClaim('${id}', ${idx})" style="background:#e63946; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:0.72rem; cursor:pointer;">${btnLabel}</button>` : ''}
+                    </div>
+                </div>`;
+        });
 
       if (IS_ADMIN_NOVIOS && id !== "w1") {
         if (!info.locked) {
@@ -3808,6 +3826,7 @@ async function retractWishClaim(id, index) {
   const backupInfo = JSON.parse(JSON.stringify(info));
   info.names.splice(index, 1);
     if (info.owners) info.owners.splice(index, 1);
+    if (Array.isArray(info.paid)) info.paid.splice(index, 1);
 
   try {
     let res;
@@ -3845,6 +3864,27 @@ async function retractWishClaim(id, index) {
     console.error("Error al anular reserva:", err);
     alert("❌ No se pudo guardar el cambio en la base de datos: " + err.message);
   }
+}
+async function togglePersonDeposit(id, idx) {
+    const info = wishesState[id];
+    if (!info || !info.names || !info.names[idx] || !IS_ADMIN_NOVIOS) return;
+
+    info.paid = Array.isArray(info.paid) ? info.paid : [];
+    const nuevoEstado = !(info.paid[idx] === true);
+    info.paid[idx] = nuevoEstado;
+
+    try {
+        await fetch(`${FIREBASE_DB_URL}/deseos/${id}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(info)
+        });
+        renderWishBadges();
+        openClaimPanel(id, activeWishName, activeWishPrice);
+        if (typeof actualizarResumenAdmin === "function") actualizarResumenAdmin();
+    } catch (e) {
+        alert("No se pudo actualizar el estado del depósito.");
+    }
 }
 
     loadWishesFromDB();
