@@ -3874,16 +3874,25 @@ async function togglePersonDeposit(id, idx) {
     info.paid[idx] = nuevoEstado;
 
     try {
-        await fetch(`${FIREBASE_DB_URL}/deseos/${id}.json`, {
+        const res = await fetch(`${FIREBASE_DB_URL}/deseos/${id}.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(info)
         });
+        if (!res.ok) throw new Error("Firebase código " + res.status);
+
         renderWishBadges();
-        openClaimPanel(id, activeWishName, activeWishPrice);
+        const tituloEl = document.getElementById("claim-title");
+        const precioEl = document.getElementById("claim-price");
+        openClaimPanel(
+            id,
+            tituloEl ? tituloEl.textContent : "",
+            precioEl ? precioEl.textContent : ""
+        );
         if (typeof actualizarResumenAdmin === "function") actualizarResumenAdmin();
     } catch (e) {
-        alert("No se pudo actualizar el estado del depósito.");
+        console.error(e);
+        alert("No se pudo actualizar: " + e.message);
     }
 }
 
