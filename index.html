@@ -3546,6 +3546,8 @@ function openClaimPanel(id, name, price) {
       let html = `<div style="font-size:0.76rem; font-weight:700; color:#5C6454; margin-bottom:0.35rem;">📋 ${headerTxt}</div>`;
 
       namesArr.forEach((entry, idx) => {
+                const miDeviceId = localStorage.getItem('boda_device_id');
+        const puedeRetractar = (info.owners && info.owners[idx] === miDeviceId) || IS_ADMIN_NOVIOS;
         const btnLabel = IS_ADMIN_NOVIOS
           ? "🗑️ Liberar"
           : (isPt ? "❌ Cancelar reserva" : "❌ Retractarme");
@@ -3553,7 +3555,7 @@ function openClaimPanel(id, name, price) {
           <div style="display:flex; justify-content:space-between; align-items:center; background:#f4f7f5; border:1px solid #d8e2dc; border-radius:8px; padding:0.35rem 0.6rem; margin-bottom:0.3rem; font-size:0.78rem;">
             <span>👤 ${entry}</span>
             <div style="display:flex; gap:0.3rem;">
-              ${!info.locked ? `<button type="button" onclick="retractWishClaim('${id}', ${idx})" style="background:#e63946; color:#fff; border:none; border-radius:6px; padding:0.22rem 0.5rem; font-size:0.7rem; cursor:pointer;">${btnLabel}</button>` : ""}
+            ${(!info.locked && puedeRetractar) ? `<button type="button" onclick="retractWishClaim('${id}', ${idx})" style="background:#e63946; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:0.72rem; cursor:pointer;">${btnLabel}</button>` : ''}
             </div>
           </div>`;
       });
@@ -3700,8 +3702,15 @@ async function saveWishClaim() {
   }
 
   const maxUnits = getMaxUnits(activeWishId);
-  const current = wishesState[activeWishId] || { names: [], locked: false };
-  current.names = current.names || [];
+          let miDeviceId = localStorage.getItem('boda_device_id');
+        if (!miDeviceId) {
+            miDeviceId = 'dev_' + Math.random().toString(36).substring(2, 12) + Date.now();
+            localStorage.setItem('boda_device_id', miDeviceId);
+        }
+
+        const current = wishesState[activeWishId] || { names: [], owners: [], locked: false };
+        current.names = current.names || [];
+        current.owners = current.owners || [];
 
   if (activeWishId !== "w1" && (current.locked || current.names.length >= maxUnits)) {
     alert(isPt
@@ -3722,6 +3731,7 @@ async function saveWishClaim() {
   if (savedWishId === "w1") {
     contributionType = isPt ? "contribuição livre para detalhes do lar" : "aporte libre para detalles del hogar";
     current.names.push(guestName);
+    current.owners.push(miDeviceId);
   } else if (variantNames.length > 0) {
     const groupSuffix = (claimMode === "grupo")
       ? (isPt
@@ -3734,6 +3744,7 @@ async function saveWishClaim() {
         ? `${guestName} (${groupSuffix} · ${vName})`
         : `${guestName} (${vName})`;
       current.names.push(entryLabel);
+      current.owners.push(miDeviceId);
     });
 
     contributionType = (claimMode === "grupo")
@@ -3748,9 +3759,12 @@ async function saveWishClaim() {
       ? `apoio em grupo entre ${people} pessoas`
       : `aporte grupal entre ${people} personas`;
     current.names.push(labelToSave);
+    current.owners.push(miDeviceId);
+
   } else {
     contributionType = isPt ? "apoio individual" : "aporte individual";
     current.names.push(guestName);
+    current.owners.push(miDeviceId);
   }
 
   wishesState[savedWishId] = current;
@@ -3770,6 +3784,9 @@ async function retractWishClaim(id, index) {
   const isPt = (window.currentLang === 'pt');
   const info = wishesState[id];
   if (!info || !info.names || !info.names[index]) return;
+      const miDeviceId = localStorage.getItem('boda_device_id');
+    const esDueno = info.owners && info.owners[index] === miDeviceId;
+    if (!esDueno && !IS_ADMIN_NOVIOS) return;
 
   if (info.locked && !IS_ADMIN_NOVIOS) {
     alert(isPt
@@ -3790,6 +3807,7 @@ async function retractWishClaim(id, index) {
   // Copia de respaldo por si Firebase falla
   const backupInfo = JSON.parse(JSON.stringify(info));
   info.names.splice(index, 1);
+    if (info.owners) info.owners.splice(index, 1);
 
   try {
     let res;
